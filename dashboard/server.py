@@ -1496,9 +1496,17 @@ class DashboardServer:
         _probe.close()
 
         self._is_online = True
+        self._bind_error = ""
         try:
+            class _EmbeddedUvicorn(uvicorn.Server):
+                def install_signal_handlers(self) -> None:
+                    pass
+
             print(f"[Dashboard] {self.get_url()}")
             print("[Dashboard] Press 'Remote Control' in JARVIS UI to get the QR code.")
-            await uvicorn.Server(cfg).serve()
+            await _EmbeddedUvicorn(cfg).serve()
+        except BaseException as exc:
+            self._bind_error = f"Dashboard server stopped: {exc}"
+            print(f"[Dashboard] {self._bind_error}")
         finally:
             self._is_online = False

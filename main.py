@@ -1225,6 +1225,12 @@ class JarvisLive:
                              daemon=True, name="dashboard-firewall").start()
         except Exception as e:
             print(f"[Dashboard] Firewall check skipped: {e}")
+        if not getattr(self._dashboard, "_is_online", False) and not getattr(self._dashboard, "_bind_error", "") and self._loop:
+            try:
+                asyncio.run_coroutine_threadsafe(self._dashboard.serve(), self._loop)
+                time.sleep(0.4)
+            except Exception as e:
+                print(f"[Dashboard] Auto-start retry failed: {e}")
         key    = self._dashboard.new_key()
         url    = self._dashboard.get_url()
         manual = self._dashboard.get_manual_url()
