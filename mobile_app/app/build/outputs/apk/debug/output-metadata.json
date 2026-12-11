@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 12,
-      "versionName": "1.4.7",
+      "versionCode": 13,
+      "versionName": "1.4.8",
       "outputFile": "app-debug.apk"
     }
   ],

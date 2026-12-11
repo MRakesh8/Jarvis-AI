@@ -837,6 +837,9 @@ class DashboardServer:
             return self._device_sessions[dev_tok]["session_key"]
         h = hashlib.sha256(dev_tok.encode("utf-8")).hexdigest()
         rec = self._trusted_hashes.get(h)
+        if not rec:
+            self._trusted_hashes = self._load_trusted_devices()
+            rec = self._trusted_hashes.get(h)
         if isinstance(rec, dict) and rec.get("session_key"):
             return str(rec["session_key"])
         return None

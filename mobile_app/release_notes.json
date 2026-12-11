@@ -1,10 +1,9 @@
 {
-  "versionName": "1.4.7",
+  "versionName": "1.4.8",
   "notes": [
-    "Mobile Biometric Security Gate: Fingerprint/Face/PIN required for Lock, Power, Alarm, Lost Mode, Start JARVIS, Cloud Queue, Security PIN & Alert Channel settings",
-    "Silent vs Show Screen Start JARVIS: Choose Stealth (hidden background) or Visible HUD from mobile",
-    "Render Cloud Relay + GitHub OTA Updates: Check & install updates from anywhere (local Wi-Fi OR Render)",
-    "Zero-QR Auto-Pairing: Laptop & Phone reconnect automatically across restarts without scanning QR",
-    "UI Inset & Landscape Fullscreen Fix + Live Tamil (தமிழ்) & English toggle"
+    "Zero-QR Auto-Pair via Render: Mobile automatically pairs with Laptop on Wi-Fi without scanning QR code",
+    "Live Telemetry & Remote Input via Render: See CPU/RAM/Battery/Active Window and send Mouse/Keyboard even over Mobile Data",
+    "Mobile Biometric Security Gate: Fingerprint/Face/PIN required for all sensitive & cloud actions",
+    "Silent vs Show Screen Start JARVIS + Render OTA Updates + Live Tamil (தமிழ்) & English toggle"
   ]
 }

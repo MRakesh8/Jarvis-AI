@@ -121,6 +121,40 @@ def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
         if kind == "PING":
             return True, {"pong": True, "jarvis_running": is_jarvis_running(), "ts": time.time()}
 
+        if kind == "PAIR_DEVICE":
+            import hashlib
+            import secrets
+            dev_tok = secrets.token_urlsafe(32)
+            sess_key = secrets.token_hex(4).upper()
+            td_path = BASE_DIR / "config" / "trusted_devices.json"
+            td_data: dict[str, Any] = {}
+            try:
+                if td_path.exists():
+                    td_data = json.loads(td_path.read_text(encoding="utf-8-sig"))
+                    if not isinstance(td_data, dict):
+                        td_data = {}
+            except Exception:
+                td_data = {}
+            h = hashlib.sha256(dev_tok.encode("utf-8")).hexdigest()
+            td_data[h] = {"session_key": sess_key, "created_at": time.time()}
+            td_path.parent.mkdir(parents=True, exist_ok=True)
+            td_path.write_text(json.dumps(td_data, indent=2), encoding="utf-8")
+
+            lan_url = ""
+            try:
+                from dashboard.server import _local_ip, SECURE_PORT
+                ip = _local_ip()
+                if ip and not ip.startswith("127."):
+                    lan_url = f"https://{ip}:{SECURE_PORT}"
+            except Exception:
+                pass
+            return True, {"device_token": dev_tok, "lan_url": lan_url}
+
+        if kind == "REMOTE_INPUT":
+            from dashboard.remote_control import _execute_input
+            res = _execute_input(payload)
+            return bool(res.get("ok")), res
+
         if kind == "START_JARVIS":
             mode = str(payload.get("mode") or "stealth").strip().lower()
             return True, start_jarvis_process(mode=mode)
@@ -186,12 +220,19 @@ def _build_heartbeat_payload(include_location: bool = False) -> dict[str, Any]:
             lan_url = f"https://{ip}:{SECURE_PORT}"
     except Exception:
         pass
+    telemetry: dict[str, Any] = {}
+    try:
+        from dashboard.remote_control import _collect_telemetry
+        telemetry = _collect_telemetry()
+    except Exception:
+        pass
     hb: dict[str, Any] = {
         "type": "heartbeat",
         "jarvis_running": is_jarvis_running(),
         "hostname": socket.gethostname(),
         "wifi_ssid": wifi.get("ssid", ""),
         "lan_url": lan_url,
+        "telemetry": telemetry,
     }
     if include_location:
         try:

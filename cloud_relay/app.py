@@ -33,6 +33,8 @@ RELAY_SECRET = os.environ.get("RELAY_SECRET", "").strip()
 
 _ALLOWED_KINDS = {
     "START_JARVIS",
+    "PAIR_DEVICE",
+    "REMOTE_INPUT",
     "FIND_LOCATION",
     "RING_ALARM",
     "STOP_ALARM",
@@ -77,12 +79,17 @@ def _init_db() -> None:
                 hostname TEXT NOT NULL DEFAULT '',
                 wifi_ssid TEXT NOT NULL DEFAULT '',
                 lan_url TEXT NOT NULL DEFAULT '',
-                location_json TEXT NOT NULL DEFAULT '{}'
+                location_json TEXT NOT NULL DEFAULT '{}',
+                telemetry_json TEXT NOT NULL DEFAULT '{}'
             )
             """
         )
         try:
             conn.execute("ALTER TABLE laptop_state ADD COLUMN lan_url TEXT NOT NULL DEFAULT ''")
+        except sqlite3.OperationalError:
+            pass
+        try:
+            conn.execute("ALTER TABLE laptop_state ADD COLUMN telemetry_json TEXT NOT NULL DEFAULT '{}'")
         except sqlite3.OperationalError:
             pass
         conn.execute(
@@ -165,6 +172,7 @@ def _get_laptop_state() -> dict[str, Any]:
             "wifi_ssid": row["wifi_ssid"],
             "lan_url": row["lan_url"] if "lan_url" in row.keys() else "",
             "location": json.loads(row["location_json"] or "{}"),
+            "telemetry": json.loads(row["telemetry_json"] or "{}") if "telemetry_json" in row.keys() else {},
         }
 
 
@@ -176,6 +184,7 @@ def _update_laptop_state(
     wifi_ssid: str | None = None,
     lan_url: str | None = None,
     location: dict[str, Any] | None = None,
+    telemetry: dict[str, Any] | None = None,
 ) -> bool:
     """Update laptop state and return True if laptop transitioned offline -> online."""
     now = time.time()
@@ -199,6 +208,9 @@ def _update_laptop_state(
         if location is not None:
             fields.append("location_json = ?")
             vals.append(json.dumps(location))
+        if telemetry is not None:
+            fields.append("telemetry_json = ?")
+            vals.append(json.dumps(telemetry))
         conn.execute(f"UPDATE laptop_state SET {', '.join(fields)} WHERE id = 1", vals)
         conn.commit()
     return online and not was_online
@@ -390,6 +402,7 @@ async def laptop_heartbeat(req: Request):
         wifi_ssid=str(body.get("wifi_ssid") or ""),
         lan_url=str(body.get("lan_url") or ""),
         location=body.get("location") if isinstance(body.get("location"), dict) else None,
+        telemetry=body.get("telemetry") if isinstance(body.get("telemetry"), dict) else None,
     )
     pending = _pending_commands()
     state = _get_laptop_state()
@@ -454,6 +467,7 @@ async def ws_laptop(websocket: WebSocket, token: str = ""):
                     wifi_ssid=str(msg.get("wifi_ssid") or ""),
                     lan_url=str(msg.get("lan_url") or ""),
                     location=msg.get("location") if isinstance(msg.get("location"), dict) else None,
+                    telemetry=msg.get("telemetry") if isinstance(msg.get("telemetry"), dict) else None,
                 )
                 if became:
                     st = _get_laptop_state()

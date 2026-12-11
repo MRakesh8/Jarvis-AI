@@ -58,6 +58,11 @@ public class JarvisClient {
     public String getDeviceToken() { return deviceToken; }
     public boolean hasSession() { return !baseUrl.isEmpty() && !token.isEmpty(); }
     public boolean hasDeviceToken() { return !deviceToken.isEmpty(); }
+
+    public void saveDeviceToken(String devTok) {
+        this.deviceToken = devTok == null ? "" : devTok.trim();
+        prefs.edit().putString("device_token", this.deviceToken).apply();
+    }
     public String getRelayUrl() { return relayUrl; }
     public String getRelaySecret() { return relaySecret; }
     public boolean hasRelay() { return !relayUrl.isEmpty() && !relaySecret.isEmpty(); }

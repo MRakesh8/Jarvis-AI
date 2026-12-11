@@ -247,7 +247,7 @@ public class MainActivity extends AppCompatActivity {
         if (client.hasSession()) {
             pairOverlay.setVisibility(View.GONE);
             connectSockets();
-        } else if (client.hasDeviceToken()) {
+        } else if (client.hasDeviceToken() || client.hasRelay()) {
             pairOverlay.setVisibility(View.GONE);
             tryAutoReconnect(true);
         } else {
@@ -2001,21 +2001,50 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void tryAutoReconnect(boolean force) {
-        if (!client.hasDeviceToken() || autoReconnecting) return;
+        if ((!client.hasDeviceToken() && !client.hasRelay()) || autoReconnecting) return;
         long now = System.currentTimeMillis();
         if (!force && (now - lastAutoReconnectMs) < 12000L) return;
         lastAutoReconnectMs = now;
         autoReconnecting = true;
         io.execute(() -> {
             try {
-                boolean ok = client.autoReconnectWithDeviceToken(client.getBaseUrl());
+                boolean ok = client.hasDeviceToken() && client.autoReconnectWithDeviceToken(client.getBaseUrl());
+                String discoveredLanUrl = "";
                 if (!ok && client.hasRelay()) {
                     try {
                         JSONObject res = client.relayGetJson("/api/relay/status");
                         JSONObject lap = res.optJSONObject("laptop");
-                        String lanUrl = lap != null ? lap.optString("lan_url", "") : "";
-                        if (!lanUrl.isEmpty() && !lanUrl.equals(client.getBaseUrl())) {
-                            ok = client.autoReconnectWithDeviceToken(lanUrl);
+                        discoveredLanUrl = lap != null ? lap.optString("lan_url", "") : "";
+                        if (client.hasDeviceToken() && !discoveredLanUrl.isEmpty() && !discoveredLanUrl.equals(client.getBaseUrl())) {
+                            ok = client.autoReconnectWithDeviceToken(discoveredLanUrl);
+                        }
+                        // Zero-QR auto-pair via Render if device_token missing or rejected
+                        if (!ok && lap != null && lap.optBoolean("online", false)) {
+                            JSONObject enq = client.relayPostJson("/api/relay/commands",
+                                    new JSONObject().put("kind", "PAIR_DEVICE").put("payload", new JSONObject()));
+                            String cmdId = enq.optString("id", "");
+                            for (int attempt = 0; attempt < 8 && !ok && !cmdId.isEmpty(); attempt++) {
+                                Thread.sleep(500);
+                                JSONObject st = client.relayGetJson("/api/relay/status");
+                                JSONArray arr = st.optJSONArray("commands");
+                                if (arr != null) {
+                                    for (int i = 0; i < arr.length(); i++) {
+                                        JSONObject c = arr.getJSONObject(i);
+                                        if (cmdId.equals(c.optString("id")) && "completed".equals(c.optString("status"))) {
+                                            JSONObject rObj = c.optJSONObject("result");
+                                            if (rObj != null) {
+                                                String newDevTok = rObj.optString("device_token", "");
+                                                String newLan = rObj.optString("lan_url", discoveredLanUrl);
+                                                if (!newDevTok.isEmpty() && !newLan.isEmpty()) {
+                                                    client.saveDeviceToken(newDevTok);
+                                                    ok = client.autoReconnectWithDeviceToken(newLan);
+                                                }
+                                            }
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
                         }
                     } catch (Exception ignored) {}
                 }
@@ -2062,9 +2091,17 @@ public class MainActivity extends AppCompatActivity {
                         jarvisUp ? "RUNNING" : "STOPPED",
                         queued,
                         wifi.isEmpty() ? "" : " · Wi-Fi: " + wifi);
+                JSONObject tel = lap != null ? lap.optJSONObject("telemetry") : null;
                 ui.post(() -> {
                     tvRelayStatus.setText(txt);
                     tvRelayStatus.setTextColor(getColor(online ? R.color.green_ok : R.color.amber_warn));
+                    if (online && tel != null && tel.has("cpu_percent") && !client.hasSession()) {
+                        String bat = tel.isNull("battery_percent") ? "AC" : (tel.optInt("battery_percent") + "%");
+                        tvTelemetry.setText(String.format(Locale.US, "CPU: %.0f%%  |  RAM: %.0f%%  |  DISK: %.0f%%  |  BAT: %s",
+                                tel.optDouble("cpu_percent"), tel.optDouble("ram_percent"),
+                                tel.optDouble("disk_percent"), bat));
+                        tvActiveWin.setText("Active Window: " + tel.optString("active_window", "--"));
+                    }
                 });
             } catch (Exception e) {
                 ui.post(() -> {
@@ -2317,7 +2354,12 @@ public class MainActivity extends AppCompatActivity {
         }
         io.execute(() -> {
             try {
-                client.postJson("/api/remote/input", new JSONObject(rawJson));
+                if (client.hasSession()) {
+                    client.postJson("/api/remote/input", new JSONObject(rawJson));
+                } else if (client.hasRelay()) {
+                    client.relayPostJson("/api/relay/commands",
+                            new JSONObject().put("kind", "REMOTE_INPUT").put("payload", new JSONObject(rawJson)));
+                }
             } catch (Exception ignored) {}
         });
     }
