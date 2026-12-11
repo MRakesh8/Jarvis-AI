@@ -98,6 +98,7 @@ class MainWindow(QMainWindow):
     _log_sig        = pyqtSignal(str)
     _state_sig      = pyqtSignal(str)
     _content_sig    = pyqtSignal(str, str)   # (title, text) — thread-safe content display
+    _opacity_sig    = pyqtSignal(float)      # thread-safe window opacity [0.35..1.0]
     _pm_center_sig  = pyqtSignal(object)     # open/refresh Project Control Center
     _codejob_sig    = pyqtSignal(object)     # dev_agent job state — live coding panel
     _reconfig_sig   = pyqtSignal()           # trigger setup overlay from any thread
@@ -398,6 +399,7 @@ class MainWindow(QMainWindow):
         self._log_sig.connect(self._log.append_log)
         self._state_sig.connect(self._apply_state)
         self._content_sig.connect(self._show_content)
+        self._opacity_sig.connect(self._set_opacity)
         self._pm_center_sig.connect(self._open_project_center)
         self._codejob_sig.connect(self._show_code_job)
         self._reconfig_sig.connect(self._show_setup)
@@ -1867,6 +1869,11 @@ class MainWindow(QMainWindow):
         new[0] = max(total - want, 120)
         new[idx] = want
         split.setSizes(new)
+
+    def _set_opacity(self, level: float):
+        """Slot — runs on Qt main thread. Sets window opacity clamped to [0.35, 1.0]."""
+        clamped = max(0.35, min(1.0, float(level)))
+        self.setWindowOpacity(clamped)
 
     def _show_content(self, title: str, text: str):
         """Slot — runs on Qt main thread. Updates and shows the content panel."""

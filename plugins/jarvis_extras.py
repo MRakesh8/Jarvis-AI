@@ -21,9 +21,10 @@ PLUGIN = {
                 "description": (
                     "Action to run: create_note, append_note, search_notes, set_vault, "
                     "register_webhook, list_webhooks, trigger_webhook, "
-                    "set_mode, get_mode, check_connectivity."
+                    "set_mode, get_mode, check_connectivity, set_opacity."
                 ),
             },
+            "opacity": {"type": "NUMBER", "description": "Window opacity between 0.35 and 1.0 (for set_opacity)."},
             "title": {"type": "STRING", "description": "Note title (for note actions)."},
             "content": {"type": "STRING", "description": "Markdown note body (for create_note / append_note)."},
             "tags": {"type": "ARRAY", "items": {"type": "STRING"}, "description": "Optional tags for note."},
@@ -133,9 +134,17 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
             res = jarvis_extras.check_connectivity_mode()
             return f"Connectivity mode is {res['mode']} using {res['brain_provider']}."
 
+        if action == "set_opacity":
+            level = float(params.get("opacity") if params.get("opacity") is not None else 0.92)
+            clamped = max(0.35, min(1.0, level))
+            if player is not None and hasattr(player, "set_opacity"):
+                player.set_opacity(clamped)
+                return f"Set JARVIS window opacity to {int(clamped * 100)}%."
+            return "Window opacity control is only available when the desktop HUD is running."
+
         return (
             "Unknown jarvis_extras action. Use create_note, append_note, search_notes, set_vault, "
-            "register_webhook, list_webhooks, trigger_webhook, set_mode, get_mode, or check_connectivity."
+            "register_webhook, list_webhooks, trigger_webhook, set_mode, get_mode, check_connectivity, or set_opacity."
         )
     except Exception as exc:
         return f"Jarvis extras error: {exc}"

@@ -1011,6 +1011,36 @@ def register_remote_routes(
         _audit("webhook", "webhook:trigger", command[:80], ok=bool(res.get("ok")))
         return JSONResponse(res)
 
+    @app.get("/api/remote/autonomous")
+    async def remote_autonomous_list(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        from core.autonomous_agent import get_global_queue
+        tasks = get_global_queue().list_tasks()
+        return JSONResponse({"ok": True, "tasks": tasks})
+
+    @app.post("/api/remote/autonomous")
+    async def remote_autonomous_action(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        body = await req.json()
+        action = str(body.get("action") or "submit").strip().lower()
+        from core.autonomous_agent import TaskPriority, get_global_queue
+        q = get_global_queue()
+        if action == "cancel":
+            tid = str(body.get("task_id") or "").strip()
+            ok = q.cancel(tid)
+            _audit(who_fn(req), "autonomous:cancel", tid, ok=ok)
+            return JSONResponse({"ok": ok, "task_id": tid})
+        goal = str(body.get("goal") or "").strip()
+        if not goal:
+            return JSONResponse({"error": "Missing 'goal' field"}, status_code=400)
+        p_raw = str(body.get("priority") or "normal").strip().lower()
+        prio = TaskPriority.HIGH if p_raw == "high" else (TaskPriority.LOW if p_raw == "low" else TaskPriority.NORMAL)
+        task = q.submit(goal, priority=prio)
+        _audit(who_fn(req), "autonomous:submit", goal[:80])
+        return JSONResponse({"ok": True, "task": task.to_dict()})
+
     def _read_apk_metadata() -> tuple[int, str]:
         try:
             if APK_META_PATH.exists():

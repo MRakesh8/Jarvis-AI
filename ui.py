@@ -275,6 +275,10 @@ class JarvisUI:
         """Thread-safe: display content in the panel below the HUD."""
         self._win._content_sig.emit(title[:48], text[:4000])
 
+    def set_opacity(self, level: float):
+        """Thread-safe: adjust main window opacity (0.35 to 1.0)."""
+        self._win._opacity_sig.emit(float(level))
+
     def open_project_center(self, payload=None) -> None:
         """Thread-safe: open or refresh the Project Control Center overlay."""
         self._win._pm_center_sig.emit(payload)
