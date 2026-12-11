@@ -479,6 +479,9 @@ def _default_alert_config() -> dict[str, Any]:
         "telegram_chat_id": "",
         "whatsapp_phone": "",
         "whatsapp_callmebot_apikey": "",
+        "wifi_guard_enabled": False,
+        "trusted_ssids": [],
+        "battery_guard_enabled": True,
     }
 
 
@@ -803,3 +806,152 @@ def deactivate_lost_mode() -> dict[str, Any]:
         _LOST_ACTIVE = False
         _LOST_STOP.set()
     return {"ok": True, "lost_mode_active": False}
+
+
+# ── Trusted Wi-Fi Guard, Battery Guard & On-Demand Webcam Snap ──
+
+_GUARD_STATE: dict[str, Any] = {
+    "last_wifi_alert": {},
+    "bat_full_notified": False,
+    "bat_low_notified": False,
+}
+
+
+def get_wifi_guard_config() -> dict[str, Any]:
+    cfg = get_alert_config(masked=False)
+    wifi = get_wifi_info()
+    return {
+        "wifi_guard_enabled": bool(cfg.get("wifi_guard_enabled", False)),
+        "trusted_ssids": list(cfg.get("trusted_ssids") or []),
+        "battery_guard_enabled": bool(cfg.get("battery_guard_enabled", True)),
+        "current_ssid": wifi.get("ssid", ""),
+    }
+
+
+def save_wifi_guard_config(updates: dict[str, Any]) -> dict[str, Any]:
+    cfg = get_alert_config(masked=False)
+    if "wifi_guard_enabled" in updates:
+        cfg["wifi_guard_enabled"] = bool(updates["wifi_guard_enabled"])
+    if "battery_guard_enabled" in updates:
+        cfg["battery_guard_enabled"] = bool(updates["battery_guard_enabled"])
+    if "trusted_ssids" in updates and isinstance(updates["trusted_ssids"], list):
+        cfg["trusted_ssids"] = [str(s).strip() for s in updates["trusted_ssids"] if str(s).strip()]
+    if updates.get("trust_current_wifi"):
+        cur = get_wifi_info().get("ssid", "").strip()
+        if cur and cur not in cfg["trusted_ssids"]:
+            cfg["trusted_ssids"].append(cur)
+    _ALERTS_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    _ALERTS_CONFIG_PATH.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+    return get_wifi_guard_config()
+
+
+def check_unknown_wifi_and_guard(broadcast_fn=None) -> dict[str, Any]:
+    """If Wi-Fi Guard is active and laptop connects to an untrusted SSID, lock & alert."""
+    cfg = get_alert_config(masked=False)
+    if not cfg.get("wifi_guard_enabled", False):
+        return {"checked": True, "triggered": False}
+    trusted = [str(s).strip().lower() for s in (cfg.get("trusted_ssids") or []) if str(s).strip()]
+    if not trusted:
+        return {"checked": True, "triggered": False}
+    ssid = get_wifi_info().get("ssid", "").strip()
+    if not ssid or ssid.lower() in trusted:
+        return {"checked": True, "triggered": False, "ssid": ssid}
+
+    now = time.time()
+    last_ts = float(_GUARD_STATE["last_wifi_alert"].get(ssid, 0.0))
+    if (now - last_ts) < 600.0:
+        return {"checked": True, "triggered": False, "cooldown": True, "ssid": ssid}
+
+    _GUARD_STATE["last_wifi_alert"][ssid] = now
+    if os.name == "nt":
+        try:
+            import ctypes
+            ctypes.windll.user32.LockWorkStation()
+        except Exception:
+            pass
+    rec = trigger_intruder_alert(
+        f"Unknown Wi-Fi Connected ({ssid})",
+        "wifi_guard",
+        "Auto-locked workstation",
+        capture_photo=True,
+        broadcast_fn=broadcast_fn,
+    )
+    return {"checked": True, "triggered": True, "ssid": ssid, "alert_id": rec.get("id")}
+
+
+def check_battery_and_thermal_guard(broadcast_fn=None) -> dict[str, Any]:
+    """Notify mobile/Telegram/WhatsApp when battery is critical (<=15%) or full (>=98%)."""
+    cfg = get_alert_config(masked=False)
+    if not cfg.get("battery_guard_enabled", True):
+        return {"checked": False}
+    try:
+        import psutil
+        bat = psutil.sensors_battery()
+    except Exception:
+        bat = None
+    if not bat:
+        return {"checked": True, "battery": None}
+
+    pct = float(bat.percent)
+    plugged = bool(bat.power_plugged)
+
+    if plugged:
+        _GUARD_STATE["bat_low_notified"] = False
+        if pct >= 98.0 and not _GUARD_STATE["bat_full_notified"]:
+            _GUARD_STATE["bat_full_notified"] = True
+            trigger_intruder_alert(
+                f"Battery Full ({int(pct)}%) — Unplug Charger",
+                "battery_guard",
+                "Laptop battery fully charged",
+                capture_photo=False,
+                broadcast_fn=broadcast_fn,
+            )
+            return {"checked": True, "event": "battery_full", "percent": pct}
+    else:
+        _GUARD_STATE["bat_full_notified"] = False
+        if pct <= 15.0 and not _GUARD_STATE["bat_low_notified"]:
+            _GUARD_STATE["bat_low_notified"] = True
+            trigger_intruder_alert(
+                f"Battery Critical ({int(pct)}%) — Location Saved",
+                "battery_guard",
+                "Laptop battery low while unplugged",
+                capture_photo=False,
+                broadcast_fn=broadcast_fn,
+            )
+            return {"checked": True, "event": "battery_critical", "percent": pct}
+    return {"checked": True, "percent": pct, "plugged": plugged}
+
+
+def capture_webcam_jpeg_bytes() -> bytes | None:
+    """Capture a single webcam frame and return JPEG bytes in memory."""
+    try:
+        import cv2
+    except Exception:
+        return None
+    cap = None
+    try:
+        backend = getattr(cv2, "CAP_DSHOW", 0) if os.name == "nt" else 0
+        cap = cv2.VideoCapture(0, backend) if backend else cv2.VideoCapture(0)
+        if not cap or not cap.isOpened():
+            if cap:
+                cap.release()
+            cap = cv2.VideoCapture(0)
+        if not cap or not cap.isOpened():
+            return None
+        frame = None
+        for _ in range(3):
+            ok, f = cap.read()
+            if ok and f is not None:
+                frame = f
+        if frame is None:
+            return None
+        ok, buf = cv2.imencode(".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), 85])
+        return bytes(buf.tobytes()) if ok else None
+    except Exception:
+        return None
+    finally:
+        if cap is not None:
+            try:
+                cap.release()
+            except Exception:
+                pass

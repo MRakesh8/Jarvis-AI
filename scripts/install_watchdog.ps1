@@ -7,6 +7,12 @@ if (-not (Test-Path $Pythonw)) {
 }
 $Script = Join-Path $Root "scripts\laptop_watchdog.py"
 
+# Stop any older running watchdog instances first so the latest code takes over cleanly
+Get-CimInstance Win32_Process -Filter "Name like 'python%'" | Where-Object { $_.CommandLine -like "*laptop_watchdog.py*" } | ForEach-Object {
+    Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+}
+Start-Sleep -Milliseconds 500
+
 $RegisteredTask = $false
 try {
     $Action = New-ScheduledTaskAction -Execute $Pythonw -Argument "`"$Script`"" -WorkingDirectory $Root

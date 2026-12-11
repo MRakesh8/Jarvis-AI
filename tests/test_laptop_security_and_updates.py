@@ -185,6 +185,18 @@ class TestLaptopSecurityAndUpdates(unittest.TestCase):
             self.assertEqual(r.headers["content-type"], "image/jpeg")
             self.assertTrue(r.content.startswith(b"\xff\xd8"))
 
+    def test_wifi_guard_and_webcam_endpoints(self):
+        self.assertEqual(self.client.get("/api/remote/security/wifi-guard").status_code, 401)
+        self.assertEqual(self.client.get("/api/remote/security/webcam").status_code, 401)
+
+        r_wg = self.client.get("/api/remote/security/wifi-guard", headers=self.headers)
+        self.assertEqual(r_wg.status_code, 200)
+        self.assertIn("wifi_guard_enabled", r_wg.json())
+        self.assertIn("battery_guard_enabled", r_wg.json())
+
+        r_cam = self.client.get("/api/remote/security/webcam", headers=self.headers)
+        self.assertIn(r_cam.status_code, (200, 503))
+
 
 if __name__ == "__main__":
     unittest.main()

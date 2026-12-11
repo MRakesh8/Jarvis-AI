@@ -1,9 +1,10 @@
 {
-  "versionName": "1.4.8",
+  "versionName": "1.5.0",
   "notes": [
-    "Zero-QR Auto-Pair via Render: Mobile automatically pairs with Laptop on Wi-Fi without scanning QR code",
-    "Live Telemetry & Remote Input via Render: See CPU/RAM/Battery/Active Window and send Mouse/Keyboard even over Mobile Data",
-    "Mobile Biometric Security Gate: Fingerprint/Face/PIN required for all sensitive & cloud actions",
-    "Silent vs Show Screen Start JARVIS + Render OTA Updates + Live Tamil (தமிழ்) & English toggle"
+    "Android Home Screen Quick Shield Widget: 1-tap Lock, Find Location, and Ring Alarm from your phone home screen",
+    "Trusted Wi-Fi Guard: Auto-locks laptop & sends Intruder Selfie + Location if connected to an unknown Wi-Fi",
+    "Battery Full (>=98%) & Critical (<=15%) Alerts to Mobile, Telegram & WhatsApp",
+    "Live On-Demand Webcam Snap (Biometric-protected, works locally & via Render)",
+    "Zero-QR Auto-Pair via Render, Silent vs Show Screen Start JARVIS & Live Tamil (தமிழ்) support"
   ]
 }

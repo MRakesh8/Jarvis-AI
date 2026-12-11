@@ -950,6 +950,16 @@ public class MainActivity extends AppCompatActivity {
                 this::showAlertChannelsDialog
         ));
         findViewById(R.id.btnTestIntruder).setOnClickListener(v -> triggerIntruderTest());
+        findViewById(R.id.btnWifiGuard).setOnClickListener(v -> runWithBiometric(
+                isTamil ? "Wi-Fi & பேட்டரி பாதுகாப்பு" : "Wi-Fi & Battery Guard",
+                isTamil ? "பாதுகாப்பு அமைப்புகளை மாற்ற சரிபார்க்கவும்" : "Authenticate to configure Wi-Fi & Battery Guard",
+                this::showWifiGuardDialog
+        ));
+        findViewById(R.id.btnWebcamSnap).setOnClickListener(v -> runWithBiometric(
+                isTamil ? "லேப்டாப் கேமரா படம்" : "Live Webcam Snap",
+                isTamil ? "கேமரா படம் எடுக்க சரிபார்க்கவும்" : "Authenticate to capture live laptop webcam",
+                this::captureWebcamSnap
+        ));
         findViewById(R.id.btnConfigRelay).setOnClickListener(v -> runWithBiometric(
                 isTamil ? "கிளவுட் ரிலே அமைப்பு" : "Cloud Relay Gate",
                 isTamil ? "Render Relay அமைப்பை மாற்ற சரிபார்க்கவும்" : "Authenticate to configure Render Cloud Relay",
@@ -1963,6 +1973,128 @@ public class MainActivity extends AppCompatActivity {
                 refreshSecurityPosture();
             } catch (Exception e) {
                 toast("Test alert failed: " + e.getMessage());
+            }
+        });
+    }
+
+    private void showWifiGuardDialog() {
+        if (!client.hasSession()) {
+            toast(isTamil ? "முதலில் லேப்டாப்புடன் இணையுங்கள்." : "Connect to your laptop first.");
+            return;
+        }
+        io.execute(() -> {
+            try {
+                JSONObject cfg = client.getJson("/api/remote/security/wifi-guard");
+                boolean wifiOn = cfg.optBoolean("wifi_guard_enabled", false);
+                boolean batOn = cfg.optBoolean("battery_guard_enabled", true);
+                String curSsid = cfg.optString("current_ssid", "--");
+                JSONArray trusted = cfg.optJSONArray("trusted_ssids");
+                StringBuilder sb = new StringBuilder();
+                if (trusted != null) {
+                    for (int i = 0; i < trusted.length(); i++) {
+                        if (i > 0) sb.append(", ");
+                        sb.append(trusted.optString(i));
+                    }
+                }
+                ui.post(() -> {
+                    LinearLayout box = new LinearLayout(this);
+                    box.setOrientation(LinearLayout.VERTICAL);
+                    box.setPadding(36, 16, 36, 8);
+                    TextView tv = new TextView(this);
+                    tv.setText("Current Wi-Fi: " + curSsid + "\nTrusted Wi-Fi: " + (sb.length() > 0 ? sb.toString() : "None"));
+                    tv.setTextSize(12f);
+                    CheckBox cbWifi = new CheckBox(this);
+                    cbWifi.setText("Lock & Alert on Unknown Wi-Fi");
+                    cbWifi.setChecked(wifiOn);
+                    CheckBox cbBat = new CheckBox(this);
+                    cbBat.setText("Battery Full (>=98%) & Critical (<=15%) Alerts");
+                    cbBat.setChecked(batOn);
+                    CheckBox cbTrustCur = new CheckBox(this);
+                    cbTrustCur.setText("Add '" + curSsid + "' to Trusted Wi-Fi");
+                    cbTrustCur.setChecked(false);
+                    box.addView(tv);
+                    box.addView(cbWifi);
+                    box.addView(cbBat);
+                    if (!curSsid.isEmpty() && !"--".equals(curSsid)) box.addView(cbTrustCur);
+
+                    new AlertDialog.Builder(this)
+                            .setTitle("Wi-Fi & Battery Guard")
+                            .setView(box)
+                            .setPositiveButton("Save", (d, w) -> io.execute(() -> {
+                                try {
+                                    client.postJson("/api/remote/security/wifi-guard", new JSONObject()
+                                            .put("wifi_guard_enabled", cbWifi.isChecked())
+                                            .put("battery_guard_enabled", cbBat.isChecked())
+                                            .put("trust_current_wifi", cbTrustCur.isChecked()));
+                                    toast("Guard settings saved!");
+                                } catch (Exception e) {
+                                    toast("Save failed: " + e.getMessage());
+                                }
+                            }))
+                            .setNegativeButton("Cancel", null)
+                            .show();
+                });
+            } catch (Exception e) {
+                toast("Failed to load Guard config: " + e.getMessage());
+            }
+        });
+    }
+
+    private void captureWebcamSnap() {
+        if (!client.hasSession() && !client.hasRelay()) {
+            toast("Connect to laptop or Render Relay first.");
+            return;
+        }
+        toast(isTamil ? "கேமரா படம் எடுக்கப்படுகிறது..." : "Capturing laptop webcam...");
+        io.execute(() -> {
+            try {
+                byte[] jpg = null;
+                if (client.hasSession()) {
+                    try {
+                        jpg = client.downloadBytes("/api/remote/security/webcam");
+                    } catch (Exception ignored) {}
+                }
+                if (jpg == null && client.hasRelay()) {
+                    JSONObject enq = client.relayPostJson("/api/relay/commands",
+                            new JSONObject().put("kind", "WEBCAM_SNAP").put("payload", new JSONObject()));
+                    String cmdId = enq.optString("id", "");
+                    for (int i = 0; i < 10 && jpg == null && !cmdId.isEmpty(); i++) {
+                        Thread.sleep(600);
+                        JSONObject st = client.relayGetJson("/api/relay/status");
+                        JSONArray arr = st.optJSONArray("commands");
+                        if (arr != null) {
+                            for (int j = 0; j < arr.length(); j++) {
+                                JSONObject c = arr.getJSONObject(j);
+                                if (cmdId.equals(c.optString("id")) && "completed".equals(c.optString("status"))) {
+                                    JSONObject r = c.optJSONObject("result");
+                                    String b64 = r != null ? r.optString("image_b64", "") : "";
+                                    if (!b64.isEmpty()) {
+                                        jpg = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (jpg == null) {
+                    toast("Webcam unavailable.");
+                    return;
+                }
+                Bitmap bmp = BitmapFactory.decodeByteArray(jpg, 0, jpg.length);
+                ui.post(() -> {
+                    ImageView iv = new ImageView(this);
+                    iv.setImageBitmap(bmp);
+                    iv.setAdjustViewBounds(true);
+                    iv.setMaxHeight(720);
+                    new AlertDialog.Builder(this)
+                            .setTitle(isTamil ? "லேப்டாப் கேமரா" : "Laptop Webcam Snap")
+                            .setView(iv)
+                            .setPositiveButton("Close", null)
+                            .show();
+                });
+            } catch (Exception e) {
+                toast("Webcam error: " + e.getMessage());
             }
         });
     }

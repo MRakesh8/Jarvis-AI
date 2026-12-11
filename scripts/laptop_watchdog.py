@@ -191,6 +191,14 @@ def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
             from dashboard.laptop_security import trigger_intruder_alert
             return True, trigger_intruder_alert("Remote Watchdog Alert", "cloud_relay", "", capture_photo=True)
 
+        if kind == "WEBCAM_SNAP":
+            import base64
+            from dashboard.laptop_security import capture_webcam_jpeg_bytes
+            jpg = capture_webcam_jpeg_bytes()
+            if not jpg:
+                return False, {"error": "Webcam unavailable"}
+            return True, {"image_b64": base64.b64encode(jpg).decode("ascii")}
+
         if kind == "JARVIS_CHAT":
             text = str(payload.get("text") or "").strip()
             if not text:
@@ -285,6 +293,13 @@ async def run_watchdog_loop() -> None:
                             None, _build_heartbeat_payload, (tick == 1 or tick % 12 == 0)
                         )
                         await ws.send(json.dumps(hb))
+                        if tick % 2 == 0:
+                            try:
+                                from dashboard.laptop_security import check_unknown_wifi_and_guard, check_battery_and_thermal_guard
+                                await asyncio.get_running_loop().run_in_executor(None, check_unknown_wifi_and_guard)
+                                await asyncio.get_running_loop().run_in_executor(None, check_battery_and_thermal_guard)
+                            except Exception:
+                                pass
 
                 hb_runner = asyncio.create_task(_hb_task())
                 try:

@@ -494,6 +494,36 @@ def register_remote_routes(
         _audit(who_fn(req), "cloud_relay:config", f"url={url}")
         return JSONResponse({"ok": True, "relay_url": url, "configured": bool(url and sec)})
 
+    @app.get("/api/remote/security/wifi-guard")
+    async def remote_get_wifi_guard(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        from dashboard.laptop_security import get_wifi_guard_config
+        cfg = await asyncio.get_running_loop().run_in_executor(None, get_wifi_guard_config)
+        return JSONResponse({"ok": True, **cfg})
+
+    @app.post("/api/remote/security/wifi-guard")
+    async def remote_save_wifi_guard(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        body = await req.json()
+        from dashboard.laptop_security import save_wifi_guard_config
+        cfg = await asyncio.get_running_loop().run_in_executor(None, save_wifi_guard_config, body)
+        _audit(who_fn(req), "security:wifi_guard", f"enabled={cfg['wifi_guard_enabled']} trusted={len(cfg['trusted_ssids'])}")
+        return JSONResponse({"ok": True, **cfg})
+
+    @app.get("/api/remote/security/webcam")
+    async def remote_security_webcam(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        from dashboard.laptop_security import capture_webcam_jpeg_bytes
+        from fastapi.responses import Response
+        jpg = await asyncio.get_running_loop().run_in_executor(None, capture_webcam_jpeg_bytes)
+        if not jpg:
+            return JSONResponse({"error": "Webcam unavailable"}, status_code=503)
+        _audit(who_fn(req), "security:webcam_snap")
+        return Response(content=jpg, media_type="image/jpeg")
+
     @app.post("/api/remote/input")
     async def remote_input(req: Request):
         if not auth_fn(req):
