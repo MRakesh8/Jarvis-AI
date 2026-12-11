@@ -827,8 +827,23 @@ class _BrowserSession:
         await self._launch()
         # If somehow page got closed, open a fresh one
         if self._page is None or self._page.is_closed():
-            self._page = await self._context.new_page()
-            await asyncio.sleep(0.2)
+            if self._context and self._context.pages:
+                self._page = self._context.pages[-1]
+            else:
+                self._page = await self._context.new_page()
+                await asyncio.sleep(0.2)
+        return self._page
+
+    async def _sync_latest_tab(self, prev_count: int) -> Page:
+        """Switch self._page to the newly opened tab if a click opened target=_blank."""
+        await asyncio.sleep(0.5)
+        if self._context and len(self._context.pages) > prev_count:
+            newest = self._context.pages[-1]
+            try:
+                await newest.wait_for_load_state("domcontentloaded", timeout=10_000)
+            except PlaywrightTimeout:
+                pass
+            self._page = newest
         return self._page
 
     async def go_to(self, url: str) -> str:
@@ -894,13 +909,16 @@ class _BrowserSession:
 
     async def click(self, selector: str = None, text: str = None) -> str:
         page = await self._get_page()
+        prev_count = len(self._context.pages) if self._context else 1
         try:
             if text:
                 await page.get_by_text(text, exact=False).first.click(timeout=8_000)
-                return f"Clicked text: '{text}'"
+                await self._sync_latest_tab(prev_count)
+                return f"Clicked text: '{text}' (active url: {self._page.url})"
             if selector:
                 await page.click(selector, timeout=8_000)
-                return f"Clicked selector: {selector}"
+                await self._sync_latest_tab(prev_count)
+                return f"Clicked selector: {selector} (active url: {self._page.url})"
             return outcome.failed("browser_control",
                                   "no element was named to click")
         except PlaywrightTimeout:
@@ -946,7 +964,15 @@ class _BrowserSession:
         page = await self._get_page()
         try:
             text = await page.inner_text("body")
-            return text[:4_000]
+            if len(text) <= 6_000:
+                return text
+            head = text[:4_500]
+            lower = text.lower()
+            for marker in ("ratings & reviews", "customer reviews", "reviews", "verified purchase"):
+                idx = lower.find(marker, 4_000)
+                if idx != -1:
+                    return head + "\n\n[REVIEWS SECTION]\n" + text[idx : idx + 2_500]
+            return text[:6_000]
         except Exception as e:
             return f"Could not get page text: {e}"
 
@@ -1016,6 +1042,59 @@ class _BrowserSession:
             content=body_text,
         )
 
+    async def extract_reviews(self, product_query: str = "") -> str:
+        """Optionally open a product card, switch to new tab, scroll to reviews, and return them."""
+        page = await self._get_page()
+        if product_query and product_query.strip():
+            click_res = await self.smart_click(product_query.strip())
+            if "Could not find element" in click_res:
+                return outcome.failed(
+                    "browser_control",
+                    f"could not find product matching {product_query!r} on {page.url}",
+                    url=page.url,
+                )
+            page = await self._get_page()
+            try:
+                await page.wait_for_load_state("domcontentloaded", timeout=10_000)
+            except PlaywrightTimeout:
+                pass
+            await asyncio.sleep(0.8)
+
+        # Scroll down in steps so lazy-loaded Ratings & Reviews render
+        for _ in range(3):
+            try:
+                await page.evaluate("window.scrollBy(0, 1200)")
+                await asyncio.sleep(0.5)
+            except Exception:
+                break
+
+        try:
+            title = (await page.title()).strip()
+        except Exception:
+            title = ""
+        try:
+            body = await page.inner_text("body")
+        except Exception:
+            body = ""
+
+        lower = body.lower()
+        review_excerpt = ""
+        for marker in ("ratings & reviews", "customer reviews", "verified purchase", "overall rating", "reviews"):
+            idx = lower.find(marker)
+            if idx != -1:
+                review_excerpt = body[max(0, idx - 120) : idx + 2800].strip()
+                break
+        if not review_excerpt:
+            review_excerpt = body[:2800].strip()
+
+        return outcome.done(
+            "browser_control",
+            verified=True,
+            url=page.url,
+            title=title,
+            reviews=review_excerpt,
+        )
+
     async def fill_form(self, fields: dict) -> str:
         page    = await self._get_page()
         results = []
@@ -1031,6 +1110,7 @@ class _BrowserSession:
 
     async def smart_click(self, description: str) -> str:
         page = await self._get_page()
+        prev_count = len(self._context.pages) if self._context else 1
         # Broad role list — SPAs like ChatGPT use nav/listitem/generic for sidebar items
         for role in ("button", "link", "searchbox", "textbox", "menuitem", "tab",
                      "listitem", "navigation", "heading"):
@@ -1038,7 +1118,8 @@ class _BrowserSession:
                 loc = page.get_by_role(role, name=description)
                 if await loc.count() > 0:
                     await loc.first.click(timeout=5_000)
-                    return f"Clicked ({role}): '{description}'"
+                    await self._sync_latest_tab(prev_count)
+                    return f"Clicked ({role}): '{description}' (active url: {self._page.url})"
             except Exception:
                 pass
         # Text / placeholder / attribute fallback chain
@@ -1053,7 +1134,8 @@ class _BrowserSession:
         ):
             try:
                 await attempt()
-                return f"Clicked: '{description}'"
+                await self._sync_latest_tab(prev_count)
+                return f"Clicked: '{description}' (active url: {self._page.url})"
             except Exception:
                 pass
         return f"Could not find element: '{description}'"
@@ -1236,7 +1318,7 @@ _registry = _SessionRegistry()
 # by nothing else — it exists so that being told "that is not an action" also
 # tells you what the actions ARE.
 _ACTIONS = (
-    "go_to", "search", "new_tab", "close_tab", "browse_task",
+    "go_to", "search", "new_tab", "close_tab", "browse_task", "extract_reviews",
     "click", "smart_click", "type", "smart_type", "fill_form", "press",
     "scroll", "get_text", "get_url", "screenshot",
     "back", "forward", "reload",
@@ -1364,6 +1446,8 @@ def browser_control(
 
         if action == "browse_task":
             result = sess.run(sess.browse_task(params.get("url", ""), params.get("query", "") or params.get("text", "")))
+        elif action == "extract_reviews":
+            result = sess.run(sess.extract_reviews(params.get("description", "") or params.get("text", "") or params.get("query", "")))
         elif action == "click":
             result = sess.run(sess.click(params.get("selector"), params.get("text")))
         elif action == "type":
@@ -1446,6 +1530,10 @@ TOOL = {
         "results, use action='browse_task' (with url and optional query): it "
         "opens the controlled browser, searches the site, and returns the "
         "verified title, URL, and visible page text. "
+        "To open a product from search results and read its customer reviews, "
+        "use action='extract_reviews' (with description/text of the product): "
+        "it clicks the product, switches to any new tab opened, scrolls to "
+        "Ratings & Reviews, and returns the verified reviews. "
         "Read the status it returns. 'done' means it was confirmed and verified."
     ),
     "brief": (
@@ -1456,7 +1544,7 @@ TOOL = {
         "properties": {
             "action": {
                 "type": "STRING",
-                "description": "go_to | search | browse_task | click | type | scroll | fill_form | smart_click | smart_type | get_text | get_url | press | new_tab | close_tab | screenshot | back | forward | reload | switch | list_browsers | close | close_all"
+                "description": "go_to | search | browse_task | extract_reviews | click | type | scroll | fill_form | smart_click | smart_type | get_text | get_url | press | new_tab | close_tab | screenshot | back | forward | reload | switch | list_browsers | close | close_all"
             },
             "browser": {
                 "type": "STRING",

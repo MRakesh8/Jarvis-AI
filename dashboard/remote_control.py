@@ -886,7 +886,8 @@ def register_remote_routes(
             "Execute any requested laptop action using your tools immediately, then give a concise, "
             "natural spoken-style reply (in the same language the user used). "
             "For web tasks (opening a site, searching Flipkart/Amazon/YouTube, checking prices or pages), "
-            "prefer browser_control with action='browse_task' so results are verified from the live page."
+            "prefer browser_control with action='browse_task' so results are verified from the live page. "
+            "To open a product and read its customer reviews, use browser_control with action='extract_reviews'."
         )
         try:
             from core.friday_intelligence import (
@@ -1042,6 +1043,30 @@ def register_remote_routes(
         task = q.submit(goal, priority=prio)
         _audit(who_fn(req), "autonomous:submit", goal[:80])
         return JSONResponse({"ok": True, "task": task.to_dict()})
+
+    @app.get("/api/remote/agentic")
+    async def remote_agentic_list(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        from core.agentic_brain import list_agentic_runs
+        return JSONResponse({"ok": True, "runs": list_agentic_runs()})
+
+    @app.post("/api/remote/agentic")
+    async def remote_agentic_run(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        body = await req.json()
+        goal = str(body.get("goal") or "").strip()
+        if not goal:
+            return JSONResponse({"error": "Missing 'goal' field"}, status_code=400)
+        from core.agentic_brain import launch_agentic_background, run_agentic_task
+        if body.get("background", True):
+            res = launch_agentic_background(goal)
+            _audit(who_fn(req), "agentic:background", goal[:80])
+            return JSONResponse(res)
+        res = await asyncio.get_running_loop().run_in_executor(None, run_agentic_task, goal)
+        _audit(who_fn(req), "agentic:run", goal[:80])
+        return JSONResponse({"ok": res.get("status") == "completed", **res})
 
     def _read_apk_metadata() -> tuple[int, str]:
         try:
