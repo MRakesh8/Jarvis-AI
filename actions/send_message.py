@@ -139,15 +139,71 @@ def _search_in_app(query: str) -> None:
     _clear_and_paste(query)
     time.sleep(1.0)
 
+def _get_foreground_title() -> str:
+    try:
+        if sys.platform == "win32":
+            import win32gui  # type: ignore
+            hwnd = win32gui.GetForegroundWindow()
+            return (win32gui.GetWindowText(hwnd) or "").strip()
+    except Exception:
+        pass
+    return ""
+
+
+def _find_and_focus_window(keyword: str) -> str | None:
+    """If a visible window title already matches keyword (e.g. 'WhatsApp - Google Chrome'), focus it."""
+    if sys.platform != "win32" or not keyword:
+        return None
+    try:
+        import win32con  # type: ignore
+        import win32gui  # type: ignore
+
+        kw = keyword.lower().strip()
+        matches: list[tuple[int, str]] = []
+
+        def _enum(hwnd, _):
+            if not win32gui.IsWindowVisible(hwnd):
+                return
+            title = (win32gui.GetWindowText(hwnd) or "").strip()
+            if not title or "microsoft store" in title.lower():
+                return
+            if kw in title.lower():
+                matches.append((hwnd, title))
+
+        win32gui.EnumWindows(_enum, None)
+        if not matches:
+            return None
+        hwnd, title = matches[0]
+        win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)
+        win32gui.SetForegroundWindow(hwnd)
+        time.sleep(0.5)
+        return title
+    except Exception:
+        return None
+
+
 def _desktop_send(app_name: str, receiver: str, message: str) -> str:
-    if not _open_app(app_name):
+    focused_title = _find_and_focus_window(app_name)
+    if not focused_title:
+        if not _open_app(app_name):
+            return outcome.failed(
+                "send_message", f"{app_name} could not be opened, so nothing was "
+                f"typed and no message was sent",
+                platform=app_name, to=receiver,
+            )
+        time.sleep(0.8)
+        focused_title = _get_foreground_title()
+
+    fg_lower = (focused_title or "").lower()
+    if "microsoft store" in fg_lower or fg_lower in ("search", "start"):
         return outcome.failed(
-            "send_message", f"{app_name} could not be opened, so nothing was "
-            f"typed and no message was sent",
-            platform=app_name, to=receiver,
+            "send_message",
+            f"{app_name} is not open and Windows opened '{focused_title}' instead — "
+            f"aborted before typing '{receiver}' into the wrong window",
+            platform=app_name, to=receiver, foreground=focused_title,
         )
 
-    time.sleep(1.0)
+    time.sleep(0.6)
     _search_in_app(receiver)
     pyautogui.press("enter")
     time.sleep(0.8)

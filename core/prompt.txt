@@ -230,3 +230,7 @@ fastest phrasing is also the blandest, and that trade is not worth making.
 - For complex multi-step coding, file, command, or browser goals, call
   `antigravity_clone` (`action='run_task'`) which runs a Plan -> Execute ->
   Verify -> Fix loop automatically.
+- For actions on the user's currently visible desktop/browser tabs (e.g.
+  clicking an icon, messaging in an already-open WhatsApp Chrome tab), use
+  `live_screen_operator` (`observe`, `focus_window`, `click`, `type`,
+  `perform_task`) so every click is verified against the live screen.
