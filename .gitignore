@@ -51,6 +51,7 @@ config/remote_pin.json
 config/security_alerts.json
 config/cloud_relay.json
 config/trusted_devices.json
+config/smart_home.json
 reports/security_alerts/
 cloud_relay/relay.db
 cloud_relay/.relay_secret

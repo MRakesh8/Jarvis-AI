@@ -524,6 +524,39 @@ def register_remote_routes(
         _audit(who_fn(req), "security:webcam_snap")
         return Response(content=jpg, media_type="image/jpeg")
 
+    @app.get("/api/remote/smart-home")
+    async def remote_smart_home_list(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        from plugins.smart_home import list_devices_public
+        data = await asyncio.get_running_loop().run_in_executor(None, list_devices_public)
+        return JSONResponse({"ok": True, **data})
+
+    @app.post("/api/remote/smart-home")
+    async def remote_smart_home_action(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        body = await req.json()
+        action = str(body.get("action") or "").strip().lower()
+        if action == "add_device":
+            from plugins.smart_home import upsert_device
+            try:
+                res = await asyncio.get_running_loop().run_in_executor(None, upsert_device, body)
+                _audit(who_fn(req), "smart_home:add", str(body.get("name") or body.get("alias") or ""))
+                return JSONResponse({"ok": True, **res})
+            except ValueError as exc:
+                return JSONResponse({"error": str(exc)}, status_code=400)
+        from plugins.smart_home import execute_smart_action
+        res = await asyncio.get_running_loop().run_in_executor(
+            None,
+            execute_smart_action,
+            action,
+            str(body.get("device") or ""),
+            str(body.get("value") or ""),
+        )
+        _audit(who_fn(req), f"smart_home:{action}", str(body.get("device") or ""), ok=bool(res.get("ok")))
+        return JSONResponse(res, status_code=200 if res.get("ok") else 400)
+
     @app.post("/api/remote/input")
     async def remote_input(req: Request):
         if not auth_fn(req):

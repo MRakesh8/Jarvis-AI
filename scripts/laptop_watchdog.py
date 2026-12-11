@@ -199,6 +199,15 @@ def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
                 return False, {"error": "Webcam unavailable"}
             return True, {"image_b64": base64.b64encode(jpg).decode("ascii")}
 
+        if kind == "SMART_HOME":
+            from plugins.smart_home import execute_smart_action
+            res = execute_smart_action(
+                str(payload.get("action") or "list"),
+                str(payload.get("device") or ""),
+                str(payload.get("value") or ""),
+            )
+            return bool(res.get("ok")), res
+
         if kind == "JARVIS_CHAT":
             text = str(payload.get("text") or "").strip()
             if not text:

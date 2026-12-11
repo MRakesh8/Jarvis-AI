@@ -1006,6 +1006,13 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        findViewById(R.id.btnSmartLights).setOnClickListener(v -> toggleSmartDevice("lights"));
+        findViewById(R.id.btnSmartGeyser).setOnClickListener(v -> toggleSmartDevice("geyser"));
+        findViewById(R.id.btnSmartAc).setOnClickListener(v -> toggleSmartDevice("ac"));
+        findViewById(R.id.btnSmartTv).setOnClickListener(v -> toggleSmartDevice("projector"));
+        findViewById(R.id.btnSmartScan).setOnClickListener(v -> scanSmartDevices());
+        findViewById(R.id.btnSmartAdd).setOnClickListener(v -> showAddSmartDeviceDialog());
+
         findViewById(R.id.btnLaunchApp).setOnClickListener(v -> {
             String app = etAppName.getText().toString().trim();
             if (app.isEmpty()) return;
@@ -2097,6 +2104,110 @@ public class MainActivity extends AppCompatActivity {
                 toast("Webcam error: " + e.getMessage());
             }
         });
+    }
+
+    private void toggleSmartDevice(String alias) {
+        if (!client.hasSession() && !client.hasRelay()) {
+            toast("Connect to laptop or Render Relay first.");
+            return;
+        }
+        io.execute(() -> {
+            try {
+                if (client.hasSession()) {
+                    JSONObject res = client.postJson("/api/remote/smart-home",
+                            new JSONObject().put("action", "toggle").put("device", alias));
+                    toast(res.optString("message", alias + " toggled"));
+                } else {
+                    client.relayPostJson("/api/relay/commands", new JSONObject()
+                            .put("kind", "SMART_HOME")
+                            .put("payload", new JSONObject().put("action", "toggle").put("device", alias)));
+                    toast("Sent Smart Room command: " + alias);
+                }
+            } catch (Exception e) {
+                toast("Smart Room: " + e.getMessage());
+            }
+        });
+    }
+
+    private void scanSmartDevices() {
+        if (!client.hasSession()) {
+            toast("Connect on Wi-Fi to scan local smart devices.");
+            return;
+        }
+        toast("Scanning Wi-Fi for smart plugs & bulbs...");
+        io.execute(() -> {
+            try {
+                JSONObject res = client.postJson("/api/remote/smart-home",
+                        new JSONObject().put("action", "scan"));
+                JSONArray arr = res.optJSONArray("scanned");
+                StringBuilder sb = new StringBuilder();
+                if (arr != null) {
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject d = arr.getJSONObject(i);
+                        sb.append("• IP: ").append(d.optString("ip"))
+                                .append(" | ID: ").append(d.optString("gwId"))
+                                .append(" (v").append(d.optString("version")).append(")\n");
+                    }
+                }
+                ui.post(() -> new AlertDialog.Builder(this)
+                        .setTitle("Discovered Wi-Fi Devices")
+                        .setMessage(sb.length() > 0 ? sb.toString().trim() : "No Tuya/SmartLife devices found on local Wi-Fi.")
+                        .setPositiveButton("Close", null)
+                        .show());
+            } catch (Exception e) {
+                toast("Scan error: " + e.getMessage());
+            }
+        });
+    }
+
+    private void showAddSmartDeviceDialog() {
+        if (!client.hasSession()) {
+            toast("Connect on Wi-Fi to add smart devices.");
+            return;
+        }
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(36, 16, 36, 8);
+        EditText etName = new EditText(this);
+        etName.setHint("Name (e.g. Room Lights, AC, Geyser)");
+        EditText etDriver = new EditText(this);
+        etDriver.setHint("Driver: tuya | home_assistant | broadlink");
+        EditText etIp = new EditText(this);
+        etIp.setHint("Device IP (e.g. 192.168.1.50)");
+        EditText etId = new EditText(this);
+        etId.setHint("Tuya Device ID OR HA entity_id (switch.geyser)");
+        EditText etKey = new EditText(this);
+        etKey.setHint("Tuya Local Key (if tuya)");
+        box.addView(etName);
+        box.addView(etDriver);
+        box.addView(etIp);
+        box.addView(etId);
+        box.addView(etKey);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Add Smart Room Device")
+                .setView(box)
+                .setPositiveButton("Save", (d, w) -> io.execute(() -> {
+                    try {
+                        String idOrEntity = etId.getText().toString().trim();
+                        String drv = etDriver.getText().toString().trim().toLowerCase();
+                        if (drv.isEmpty()) drv = idOrEntity.contains(".") ? "home_assistant" : "tuya";
+                        JSONObject body = new JSONObject()
+                                .put("action", "add_device")
+                                .put("name", etName.getText().toString().trim())
+                                .put("driver", drv)
+                                .put("ip", etIp.getText().toString().trim())
+                                .put("device_id", idOrEntity.contains(".") ? "" : idOrEntity)
+                                .put("entity_id", idOrEntity.contains(".") ? idOrEntity : "")
+                                .put("local_key", etKey.getText().toString().trim());
+                        client.postJson("/api/remote/smart-home", body);
+                        toast("Smart device saved!");
+                    } catch (Exception e) {
+                        toast("Save failed: " + e.getMessage());
+                    }
+                }))
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void connectRelaySocket() {

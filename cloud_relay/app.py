@@ -36,6 +36,7 @@ _ALLOWED_KINDS = {
     "PAIR_DEVICE",
     "REMOTE_INPUT",
     "WEBCAM_SNAP",
+    "SMART_HOME",
     "FIND_LOCATION",
     "RING_ALARM",
     "STOP_ALARM",

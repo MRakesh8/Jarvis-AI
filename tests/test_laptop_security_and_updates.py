@@ -197,6 +197,19 @@ class TestLaptopSecurityAndUpdates(unittest.TestCase):
         r_cam = self.client.get("/api/remote/security/webcam", headers=self.headers)
         self.assertIn(r_cam.status_code, (200, 503))
 
+    def test_smart_home_plugin_and_endpoints(self):
+        self.assertEqual(self.client.get("/api/remote/smart-home").status_code, 401)
+        r_list = self.client.get("/api/remote/smart-home", headers=self.headers)
+        self.assertEqual(r_list.status_code, 200)
+        data = r_list.json()
+        self.assertTrue(data["ok"])
+        self.assertIsInstance(data["devices"], list)
+        self.assertIn("goodnight", data["scenes"])
+
+        from plugins.smart_home import run as smart_run
+        out = smart_run({"action": "list"})
+        self.assertIn("Smart room devices:", out)
+
 
 if __name__ == "__main__":
     unittest.main()
