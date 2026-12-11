@@ -17,6 +17,7 @@ config/whatsapp_web/
 # ── Personal data the assistant accumulates about you ─────────────────────────
 memory/long_term.json
 memory/*.db
+memory/friday_brain.db
 
 # ── Python build noise ────────────────────────────────────────────────────────
 __pycache__/

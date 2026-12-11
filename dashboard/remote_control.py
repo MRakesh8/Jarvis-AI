@@ -886,6 +886,25 @@ def register_remote_routes(
             "Execute any requested laptop action using your tools immediately, then give a concise, "
             "natural spoken-style reply (in the same language the user used)."
         )
+        try:
+            from core.friday_intelligence import (
+                extract_and_save_events,
+                get_brain_context_block,
+                is_user_correction,
+                on_tool_failure,
+                record_lesson,
+            )
+            if is_user_correction(user_text):
+                record_lesson("user_correction", f"User corrected: {user_text[:200]}", source="correction")
+            ev = extract_and_save_events(user_text)
+            if ev and ev.get("conflicts"):
+                c_list = ", ".join(f"{c['title']} ({c['start']})" for c in ev["conflicts"])
+                system += f"\n\n[SCHEDULE CONFLICT DETECTED]: Mention this overlap to the user: {c_list}"
+            ctx_block = get_brain_context_block()
+            if ctx_block:
+                system += "\n\n" + ctx_block
+        except Exception:
+            on_tool_failure = None  # type: ignore[assignment]
         turns: list[dict[str, Any]] = [{"role": "user", "text": user_text}]
         tools_used: list[str] = []
 
@@ -907,7 +926,13 @@ def register_remote_routes(
                     out = plugs.run(cname, cargs)
                 else:
                     out = f"Unknown tool '{cname}'"
-                results.append({"id": c["id"], "name": cname, "result": str(out)})
+                out_str = str(out)
+                if on_tool_failure is not None and ("error" in out_str.lower() or out_str.startswith("Unknown tool")):
+                    try:
+                        on_tool_failure(cname, out_str)
+                    except Exception:
+                        pass
+                results.append({"id": c["id"], "name": cname, "result": out_str})
             turns.append({"role": "tool", "results": results})
 
         final = ask(system, turns, None)
@@ -937,6 +962,15 @@ def register_remote_routes(
             except Exception:
                 pass
         return JSONResponse(res)
+
+    @app.get("/api/remote/brain")
+    async def remote_brain_status(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        from core.friday_intelligence import get_relevant_lessons, get_upcoming_itinerary
+        events = await asyncio.get_running_loop().run_in_executor(None, get_upcoming_itinerary, 72)
+        lessons = await asyncio.get_running_loop().run_in_executor(None, get_relevant_lessons, 10)
+        return JSONResponse({"ok": True, "events": events, "lessons": lessons})
 
     def _read_apk_metadata() -> tuple[int, str]:
         try:
