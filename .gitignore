@@ -53,6 +53,10 @@ config/security_alerts.json
 config/cloud_relay.json
 config/trusted_devices.json
 config/smart_home.json
+config/webhooks.json
+config/vault_settings.json
+config/assistant_mode.json
+memory/vault/
 reports/security_alerts/
 cloud_relay/relay.db
 cloud_relay/.relay_secret

@@ -972,6 +972,45 @@ def register_remote_routes(
         lessons = await asyncio.get_running_loop().run_in_executor(None, get_relevant_lessons, 10)
         return JSONResponse({"ok": True, "events": events, "lessons": lessons})
 
+    @app.get("/api/remote/mode")
+    async def remote_mode_get(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        from core.jarvis_extras import get_assistant_mode
+        data = await asyncio.get_running_loop().run_in_executor(None, get_assistant_mode)
+        return JSONResponse({"ok": True, **data})
+
+    @app.post("/api/remote/mode")
+    async def remote_mode_set(req: Request):
+        if not auth_fn(req):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        body = await req.json()
+        mode = str(body.get("mode") or "").strip().lower()
+        apply_volume = bool(body.get("apply_volume", True))
+        from core.jarvis_extras import set_assistant_mode
+        try:
+            res = await asyncio.get_running_loop().run_in_executor(
+                None, set_assistant_mode, mode, apply_volume
+            )
+            _audit(who_fn(req), "mode:set", mode)
+            return JSONResponse(res)
+        except ValueError as exc:
+            return JSONResponse({"error": str(exc)}, status_code=400)
+
+    @app.post("/api/webhooks/trigger")
+    async def inbound_webhook_trigger(req: Request):
+        from core.jarvis_extras import verify_inbound_webhook_secret
+        secret = req.headers.get("X-Webhook-Secret") or ""
+        if not (auth_fn(req) or verify_inbound_webhook_secret(secret)):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+        body = await req.json()
+        command = str(body.get("command") or "").strip()
+        if not command:
+            return JSONResponse({"error": "Missing 'command' field"}, status_code=400)
+        res = await asyncio.get_running_loop().run_in_executor(None, _run_remote_chat_turn, command)
+        _audit("webhook", "webhook:trigger", command[:80], ok=bool(res.get("ok")))
+        return JSONResponse(res)
+
     def _read_apk_metadata() -> tuple[int, str]:
         try:
             if APK_META_PATH.exists():
