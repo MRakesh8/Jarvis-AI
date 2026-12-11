@@ -523,11 +523,22 @@ async def ws_mobile(websocket: WebSocket, token: str = ""):
         _MOBILE_CLIENTS.discard(websocket)
 
 
+_GITHUB_RAW_ROOT = os.environ.get(
+    "GITHUB_RAW_ROOT",
+    "https://raw.githubusercontent.com/MRakesh8/Jarvis-AI/main",
+).rstrip("/")
 _GITHUB_RAW_BASE = os.environ.get(
     "GITHUB_RAW_BASE",
-    "https://raw.githubusercontent.com/MRakesh8/Jarvis-AI/main/mobile_app",
+    f"{_GITHUB_RAW_ROOT}/mobile_app",
 ).rstrip("/")
 _RELAY_APK_CACHE: dict[str, Any] = {"ts": 0.0, "info": None, "apk_bytes": None}
+
+
+def _first_existing(*paths: Path) -> Path:
+    for p in paths:
+        if p.exists() and p.is_file():
+            return p
+    return paths[0]
 
 
 async def _fetch_relay_apk_info(force: bool = False) -> dict[str, Any]:
@@ -535,10 +546,13 @@ async def _fetch_relay_apk_info(force: bool = False) -> dict[str, Any]:
     if not force and _RELAY_APK_CACHE["info"] is not None and (now - _RELAY_APK_CACHE["ts"]) < 60.0:
         return dict(_RELAY_APK_CACHE["info"])
 
-    # 1. Local repo fallback (dev/test)
-    local_apk = Path(__file__).resolve().parent.parent / "mobile_app" / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"
-    local_meta = Path(__file__).resolve().parent.parent / "mobile_app" / "app" / "build" / "outputs" / "apk" / "debug" / "output-metadata.json"
-    local_notes = Path(__file__).resolve().parent.parent / "mobile_app" / "release_notes.json"
+    # 1. Local repo fallback (dev/test) — prefer front "Android App APK" folder, fallback to mobile_app/
+    repo_root = Path(__file__).resolve().parent.parent
+    front_dir = repo_root / "Android App APK"
+    legacy_dir = repo_root / "mobile_app" / "app" / "build" / "outputs" / "apk" / "debug"
+    local_apk = _first_existing(front_dir / "app-debug.apk", legacy_dir / "app-debug.apk")
+    local_meta = _first_existing(front_dir / "output-metadata.json", legacy_dir / "output-metadata.json")
+    local_notes = _first_existing(front_dir / "release_notes.json", repo_root / "mobile_app" / "release_notes.json")
     if local_apk.exists() and local_apk.is_file():
         apk_bytes = local_apk.read_bytes()
         meta = json.loads(local_meta.read_text(encoding="utf-8")) if local_meta.exists() else {}
@@ -561,8 +575,12 @@ async def _fetch_relay_apk_info(force: bool = False) -> dict[str, Any]:
         return dict(info)
 
     # 2. Fetch latest APK & metadata from GitHub raw (for Render)
+    front_raw_base = f"{_GITHUB_RAW_ROOT}/Android%20App%20APK"
     async with httpx.AsyncClient(timeout=25.0, follow_redirects=True) as client:
-        r_meta = await client.get(f"{_GITHUB_RAW_BASE}/app/build/outputs/apk/debug/output-metadata.json")
+        r_meta = await client.get(f"{front_raw_base}/output-metadata.json")
+        use_front = r_meta.status_code == 200
+        if not use_front:
+            r_meta = await client.get(f"{_GITHUB_RAW_BASE}/app/build/outputs/apk/debug/output-metadata.json")
         if r_meta.status_code != 200:
             return {"available": False, "error": f"Metadata HTTP {r_meta.status_code}"}
         meta = r_meta.json()
@@ -572,13 +590,19 @@ async def _fetch_relay_apk_info(force: bool = False) -> dict[str, Any]:
 
         notes: list[str] = []
         try:
-            r_notes = await client.get(f"{_GITHUB_RAW_BASE}/release_notes.json")
+            notes_url = f"{front_raw_base}/release_notes.json" if use_front else f"{_GITHUB_RAW_BASE}/release_notes.json"
+            r_notes = await client.get(notes_url)
+            if r_notes.status_code != 200 and use_front:
+                r_notes = await client.get(f"{_GITHUB_RAW_BASE}/release_notes.json")
             if r_notes.status_code == 200:
                 notes = r_notes.json().get("notes") or []
         except Exception:
             pass
 
-        r_apk = await client.get(f"{_GITHUB_RAW_BASE}/app/build/outputs/apk/debug/app-debug.apk")
+        apk_url = f"{front_raw_base}/app-debug.apk" if use_front else f"{_GITHUB_RAW_BASE}/app/build/outputs/apk/debug/app-debug.apk"
+        r_apk = await client.get(apk_url)
+        if r_apk.status_code != 200 and use_front:
+            r_apk = await client.get(f"{_GITHUB_RAW_BASE}/app/build/outputs/apk/debug/app-debug.apk")
         if r_apk.status_code != 200:
             return {"available": False, "error": f"APK HTTP {r_apk.status_code}"}
         apk_bytes = r_apk.content

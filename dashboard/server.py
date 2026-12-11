@@ -649,8 +649,6 @@ def _ensure_certs() -> bool:
     certs = BASE_DIR / "config" / "certs"
     key_p = certs / "jarvis.key"
     crt_p = certs / "jarvis.crt"
-    if key_p.exists() and crt_p.exists():
-        return True
 
     try:
         import datetime
@@ -660,9 +658,23 @@ def _ensure_certs() -> bool:
         from cryptography.hazmat.primitives.asymmetric import rsa
         from cryptography.x509.oid import NameOID
     except ImportError:
+        if key_p.exists() and crt_p.exists():
+            return True
         print("[Dashboard] cryptography not installed — serving over plain HTTP.")
         print("[Dashboard] For HTTPS run:  pip install cryptography")
         return False
+
+    lan = _local_ip()
+    if key_p.exists() and crt_p.exists():
+        try:
+            existing_cert = x509.load_pem_x509_certificate(crt_p.read_bytes())
+            san_ext = existing_cert.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
+            san_ips = {str(ip) for ip in san_ext.get_values_for_type(x509.IPAddress)}
+            if lan.startswith("127.") or lan in san_ips:
+                return True
+            print(f"[Dashboard] LAN IP {lan} not in certificate SANs {sorted(san_ips)} — updating certificate...")
+        except Exception:
+            return True
 
     try:
         certs.mkdir(parents=True, exist_ok=True)

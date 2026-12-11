@@ -31,10 +31,16 @@ from fastapi.responses import FileResponse, JSONResponse
 BASE_DIR = Path(__file__).resolve().parent.parent
 AUDIT_LOG = BASE_DIR / "reports" / "remote_audit.log"
 PIN_FILE = BASE_DIR / "config" / "remote_pin.json"
-APK_PATH = BASE_DIR / "mobile_app" / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"
-APK_META_PATH = BASE_DIR / "mobile_app" / "app" / "build" / "outputs" / "apk" / "debug" / "output-metadata.json"
-RELEASE_NOTES_PATH = BASE_DIR / "mobile_app" / "release_notes.json"
+ANDROID_APK_DIR = BASE_DIR / "Android App APK"
+_LEGACY_APK_DIR = BASE_DIR / "mobile_app" / "app" / "build" / "outputs" / "apk" / "debug"
+APK_PATH = ANDROID_APK_DIR / "app-debug.apk"
+APK_META_PATH = ANDROID_APK_DIR / "output-metadata.json"
+RELEASE_NOTES_PATH = ANDROID_APK_DIR / "release_notes.json"
 _APK_CACHE: dict[str, Any] = {"sig": None, "info": None}
+
+
+def _resolve_apk_file(primary: Path, fallback: Path) -> Path:
+    return primary if primary.exists() and primary.is_file() else fallback
 
 # Sensitive paths that must NEVER be browsed or downloaded remotely
 _BLOCKED_NAMES = {
@@ -1069,9 +1075,10 @@ def register_remote_routes(
         return JSONResponse({"ok": res.get("status") == "completed", **res})
 
     def _read_apk_metadata() -> tuple[int, str]:
+        meta_path = _resolve_apk_file(APK_META_PATH, _LEGACY_APK_DIR / "output-metadata.json")
         try:
-            if APK_META_PATH.exists():
-                meta = json.loads(APK_META_PATH.read_text(encoding="utf-8"))
+            if meta_path.exists():
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
                 elements = meta.get("elements") or []
                 if elements and isinstance(elements, list):
                     el = elements[0]
@@ -1081,9 +1088,10 @@ def register_remote_routes(
         return 1, "1.0.0"
 
     def _read_release_notes() -> list[str]:
+        notes_path = _resolve_apk_file(RELEASE_NOTES_PATH, BASE_DIR / "mobile_app" / "release_notes.json")
         try:
-            if RELEASE_NOTES_PATH.exists():
-                data = json.loads(RELEASE_NOTES_PATH.read_text(encoding="utf-8"))
+            if notes_path.exists():
+                data = json.loads(notes_path.read_text(encoding="utf-8"))
                 notes = data.get("notes")
                 if isinstance(notes, list):
                     return [str(n) for n in notes if str(n).strip()]
@@ -1097,15 +1105,18 @@ def register_remote_routes(
         ]
 
     def _apk_info() -> dict[str, Any]:
-        if not APK_PATH.exists() or not APK_PATH.is_file():
+        apk_path = _resolve_apk_file(APK_PATH, _LEGACY_APK_DIR / "app-debug.apk")
+        meta_path = _resolve_apk_file(APK_META_PATH, _LEGACY_APK_DIR / "output-metadata.json")
+        notes_path = _resolve_apk_file(RELEASE_NOTES_PATH, BASE_DIR / "mobile_app" / "release_notes.json")
+        if not apk_path.exists() or not apk_path.is_file():
             return {"available": False, "server_time_ms": int(time.time() * 1000)}
-        st = APK_PATH.stat()
-        meta_mtime = APK_META_PATH.stat().st_mtime if APK_META_PATH.exists() else 0.0
-        notes_mtime = RELEASE_NOTES_PATH.stat().st_mtime if RELEASE_NOTES_PATH.exists() else 0.0
-        sig = (st.st_mtime, st.st_size, meta_mtime, notes_mtime)
+        st = apk_path.stat()
+        meta_mtime = meta_path.stat().st_mtime if meta_path.exists() else 0.0
+        notes_mtime = notes_path.stat().st_mtime if notes_path.exists() else 0.0
+        sig = (str(apk_path), st.st_mtime, st.st_size, meta_mtime, notes_mtime)
         if _APK_CACHE["sig"] != sig or _APK_CACHE["info"] is None:
             h = hashlib.sha256()
-            with open(APK_PATH, "rb") as f:
+            with open(apk_path, "rb") as f:
                 while True:
                     chunk = f.read(65536)
                     if not chunk:
@@ -1155,10 +1166,11 @@ def register_remote_routes(
         tok = hdr_tok or token.strip()
         if not (auth_fn(req) or valid_token_fn(tok)):
             return JSONResponse({"error": "Unauthorized"}, status_code=401)
-        if not APK_PATH.exists() or not APK_PATH.is_file():
+        apk_path = _resolve_apk_file(APK_PATH, _LEGACY_APK_DIR / "app-debug.apk")
+        if not apk_path.exists() or not apk_path.is_file():
             return JSONResponse({"error": "APK not built yet"}, status_code=404)
         return FileResponse(
-            str(APK_PATH),
+            str(apk_path),
             media_type="application/vnd.android.package-archive",
             filename="JarvisAI-Update.apk",
         )

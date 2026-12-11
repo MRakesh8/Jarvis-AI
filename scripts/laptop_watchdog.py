@@ -142,10 +142,13 @@ def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
 
             lan_url = ""
             try:
-                from dashboard.server import _local_ip, SECURE_PORT
+                from dashboard.server import _local_ip, DashboardServer, PORT, SECURE_PORT
                 ip = _local_ip()
                 if ip and not ip.startswith("127."):
-                    lan_url = f"https://{ip}:{SECURE_PORT}"
+                    if DashboardServer._ssl_enabled():
+                        lan_url = f"https://{ip}:{SECURE_PORT}"
+                    else:
+                        lan_url = f"http://{ip}:{PORT}"
             except Exception:
                 pass
             return True, {"device_token": dev_tok, "lan_url": lan_url}
@@ -231,10 +234,13 @@ def _build_heartbeat_payload(include_location: bool = False) -> dict[str, Any]:
     wifi = get_wifi_info()
     lan_url = ""
     try:
-        from dashboard.server import _local_ip, SECURE_PORT
+        from dashboard.server import _local_ip, DashboardServer, PORT, SECURE_PORT
         ip = _local_ip()
         if ip and not ip.startswith("127."):
-            lan_url = f"https://{ip}:{SECURE_PORT}"
+            if DashboardServer._ssl_enabled():
+                lan_url = f"https://{ip}:{SECURE_PORT}"
+            else:
+                lan_url = f"http://{ip}:{PORT}"
     except Exception:
         pass
     telemetry: dict[str, Any] = {}

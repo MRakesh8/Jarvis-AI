@@ -95,7 +95,11 @@ public class JarvisClient {
         String s = raw == null ? "" : raw.trim();
         while (s.endsWith("/")) s = s.substring(0, s.length() - 1);
         if (!s.startsWith("http://") && !s.startsWith("https://")) {
-            s = "https://" + s;
+            if (s.endsWith(":8000") || s.contains(":8000/")) {
+                s = "http://" + s;
+            } else {
+                s = "https://" + s;
+            }
         }
         try {
             android.net.Uri u = android.net.Uri.parse(s);
@@ -188,24 +192,34 @@ public class JarvisClient {
         }
         String norm = normalizeUrl(candidateUrl);
         boolean trust = prefs.getBoolean("trust_self_signed", true);
-        try {
-            JSONObject payload = new JSONObject().put("device_token", deviceToken);
-            Request req = new Request.Builder()
-                    .url(norm + "/api/device-login")
-                    .post(RequestBody.create(payload.toString(), JSON_MT))
-                    .build();
-            try (Response res = http.newCall(req).execute()) {
-                if (!res.isSuccessful() || res.body() == null) return false;
-                JSONObject obj = new JSONObject(res.body().string());
-                if (!obj.optBoolean("ok", false)) return false;
-                String tok = obj.optString("token", "");
-                if (tok.isEmpty()) return false;
-                saveSession(norm, tok, trust);
-                return true;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                JSONObject payload = new JSONObject().put("device_token", deviceToken);
+                Request req = new Request.Builder()
+                        .url(norm + "/api/device-login")
+                        .post(RequestBody.create(payload.toString(), JSON_MT))
+                        .build();
+                try (Response res = http.newCall(req).execute()) {
+                    if (!res.isSuccessful() || res.body() == null) return false;
+                    JSONObject obj = new JSONObject(res.body().string());
+                    if (!obj.optBoolean("ok", false)) return false;
+                    String tok = obj.optString("token", "");
+                    if (tok.isEmpty()) return false;
+                    saveSession(norm, tok, trust);
+                    return true;
+                }
+            } catch (javax.net.ssl.SSLException e) {
+                if (attempt == 0 && trust) {
+                    clearPinnedCert();
+                    rebuildHttp(true);
+                    continue;
+                }
+                return false;
+            } catch (Exception e) {
+                return false;
             }
-        } catch (Exception e) {
-            return false;
         }
+        return false;
     }
 
     public JSONObject getJson(String path) throws Exception {

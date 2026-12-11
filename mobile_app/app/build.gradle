@@ -10,8 +10,8 @@ android {
         applicationId "com.jarvis.remote"
         minSdk 26
         targetSdk 35
-        versionCode 16
-        versionName "1.6.1"
+        versionCode 17
+        versionName "1.6.2"
         buildConfigField "long", "BUILD_TIME_MS", "${System.currentTimeMillis()}L"
     }
 
@@ -38,4 +38,26 @@ dependencies {
     implementation 'androidx.biometric:biometric:1.1.0'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+}
+
+def frontApkDir = rootProject.file("../Android App APK")
+
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    doLast {
+        copy {
+            from layout.buildDirectory.dir("outputs/apk/debug")
+            include "app-debug.apk", "output-metadata.json"
+            into frontApkDir
+        }
+    }
+}
+
+tasks.matching { it.name == "assembleRelease" }.configureEach {
+    doLast {
+        copy {
+            from layout.buildDirectory.dir("outputs/apk/release")
+            include "*.apk", "output-metadata.json"
+            into frontApkDir
+        }
+    }
 }
