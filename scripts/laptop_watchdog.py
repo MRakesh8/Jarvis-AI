@@ -61,11 +61,12 @@ def is_jarvis_running() -> bool:
     return False
 
 
-def start_jarvis_process() -> dict[str, Any]:
-    """Launch JARVIS (main.py) silently in the background (no blank terminal window)."""
+def start_jarvis_process(mode: str = "stealth") -> dict[str, Any]:
+    """Launch JARVIS (main.py) in either 'stealth' (hidden) or 'visible' (show HUD) mode."""
     if is_jarvis_running():
         return {"ok": True, "already_running": True, "message": "JARVIS is already running."}
 
+    clean_mode = "visible" if str(mode).strip().lower() == "visible" else "stealth"
     venv_pyw = BASE_DIR / ".venv" / "Scripts" / "pythonw.exe"
     venv_py = BASE_DIR / ".venv" / "Scripts" / "python.exe"
     py_exe = str(venv_pyw if venv_pyw.exists() else (venv_py if venv_py.exists() else Path(sys.executable)))
@@ -73,15 +74,18 @@ def start_jarvis_process() -> dict[str, Any]:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log_fh = open(log_path, "a", encoding="utf-8")
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
+    args = [py_exe, str(BASE_DIR / "main.py")]
+    if clean_mode == "stealth":
+        args.append("--stealth")
     proc = subprocess.Popen(
-        [py_exe, str(BASE_DIR / "main.py")],
+        args,
         cwd=str(BASE_DIR),
         stdin=subprocess.DEVNULL,
         stdout=log_fh,
         stderr=log_fh,
         creationflags=flags,
     )
-    return {"ok": True, "started": True, "pid": proc.pid, "stealth": True}
+    return {"ok": True, "started": True, "pid": proc.pid, "mode": clean_mode}
 
 
 def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
@@ -94,7 +98,8 @@ def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
             return True, {"pong": True, "jarvis_running": is_jarvis_running(), "ts": time.time()}
 
         if kind == "START_JARVIS":
-            return True, start_jarvis_process()
+            mode = str(payload.get("mode") or "stealth").strip().lower()
+            return True, start_jarvis_process(mode=mode)
 
         if kind == "FIND_LOCATION":
             from dashboard.laptop_security import get_live_location

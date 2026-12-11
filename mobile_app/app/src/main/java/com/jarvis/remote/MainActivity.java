@@ -943,7 +943,7 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnAlertChannels).setOnClickListener(v -> showAlertChannelsDialog());
         findViewById(R.id.btnTestIntruder).setOnClickListener(v -> triggerIntruderTest());
         findViewById(R.id.btnConfigRelay).setOnClickListener(v -> showRelayConfigDialog());
-        findViewById(R.id.btnStartJarvisCloud).setOnClickListener(v -> sendRelayCommand("START_JARVIS", new JSONObject()));
+        findViewById(R.id.btnStartJarvisCloud).setOnClickListener(v -> showStartJarvisModeDialog());
         findViewById(R.id.btnQueueCloudCmd).setOnClickListener(v -> showQueueCloudCommandDialog());
 
         sbVolume.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -2106,6 +2106,27 @@ public class MainActivity extends AppCompatActivity {
                 toast("Relay command failed: " + e.getMessage());
             }
         });
+    }
+
+    private void showStartJarvisModeDialog() {
+        if (!client.hasRelay()) {
+            toast("Tap Setup in Render Cloud Relay card first.");
+            showRelayConfigDialog();
+            return;
+        }
+        String[] items = isTamil
+                ? new String[]{"சைலன்ட் ஸ்டார்ட் (மறைமுகமாக பின்னணியில்)", "திரையில் காட்டு (HUD Screen Visible)"}
+                : new String[]{"Silent / Stealth Start (Hidden background)", "Show Screen (Visible HUD Window)"};
+        new AlertDialog.Builder(this)
+                .setTitle(isTamil ? "ஜார்விஸ் தொடங்கும் முறை" : "Start JARVIS Mode")
+                .setItems(items, (d, which) -> {
+                    try {
+                        String mode = (which == 0) ? "stealth" : "visible";
+                        sendRelayCommand("START_JARVIS", new JSONObject().put("mode", mode));
+                    } catch (Exception ignored) {}
+                })
+                .setNegativeButton(isTamil ? "ரத்து" : "Cancel", null)
+                .show();
     }
 
     private void showQueueCloudCommandDialog() {

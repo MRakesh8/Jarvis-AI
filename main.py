@@ -3111,7 +3111,8 @@ def _exit_process(code: int = 0) -> None:
 
 
 def main():
-    ui = JarvisUI("face.png")
+    stealth = "--stealth" in sys.argv or "--headless" in sys.argv
+    ui = JarvisUI("face.png", stealth=stealth)
     holder: dict = {}
 
     def runner():

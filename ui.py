@@ -98,13 +98,14 @@ def _apply_ui_scale() -> None:
 
 
 class JarvisUI:
-    def __init__(self, face_path: str, size=None):
+    def __init__(self, face_path: str, size=None, *, stealth: bool = False):
         _apply_ui_scale()
         self._app = QApplication.instance() or QApplication(sys.argv)
         self._app.setStyle("Fusion")
         self._win = MainWindow(face_path)
         self.root = _RootShim(self._app)
-        self._win.show()
+        if not stealth:
+            self._win.show()
 
     @property
     def muted(self) -> bool:
