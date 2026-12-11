@@ -987,6 +987,7 @@ public class MainActivity extends AppCompatActivity {
                 isTamil ? "கேமரா படம் எடுக்க சரிபார்க்கவும்" : "Authenticate to capture live laptop webcam",
                 this::captureWebcamSnap
         ));
+        findViewById(R.id.btnRefreshRelay).setOnClickListener(v -> manualRefreshRelayStatus());
         findViewById(R.id.btnConfigRelay).setOnClickListener(v -> runWithBiometric(
                 isTamil ? "கிளவுட் ரிலே அமைப்பு" : "Cloud Relay Gate",
                 isTamil ? "Render Relay அமைப்பை மாற்ற சரிபார்க்கவும்" : "Authenticate to configure Render Cloud Relay",
@@ -2379,6 +2380,80 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void manualRefreshRelayStatus() {
+        if (!client.hasRelay()) {
+            toast("Tap Setup in Render Cloud Relay card first.");
+            showRelayConfigDialog();
+            return;
+        }
+        ui.post(() -> {
+            tvRelayStatus.setText(isTamil ? "லேப்டாப் நிலை சரிபார்க்கப்படுகிறது..." : "Checking laptop live status...");
+            tvRelayStatus.setTextColor(getColor(R.color.cyan_accent));
+        });
+        io.execute(() -> {
+            try {
+                // Live PING confirms laptop is genuinely awake & responding right now
+                boolean pingOk = false;
+                boolean jarvisFromPing = false;
+                try {
+                    JSONObject pingRes = executeRelayCommandAndWait("PING", new JSONObject(), 5000);
+                    pingOk = pingRes.optBoolean("pong", false);
+                    jarvisFromPing = pingRes.optBoolean("jarvis_running", false);
+                } catch (Exception ignored) {}
+
+                JSONObject res = client.relayGetJson("/api/relay/status");
+                JSONObject lap = res.optJSONObject("laptop");
+                JSONArray cmds = res.optJSONArray("commands");
+                boolean online = pingOk || (lap != null && lap.optBoolean("online", false));
+                boolean jarvisUp = pingOk ? jarvisFromPing : (lap != null && lap.optBoolean("jarvis_running", false));
+                String wifi = lap != null ? lap.optString("wifi_ssid", "") : "";
+                int queued = 0;
+                if (cmds != null) {
+                    for (int i = 0; i < cmds.length(); i++) {
+                        if ("queued".equals(cmds.getJSONObject(i).optString("status"))) queued++;
+                    }
+                }
+                String txt = String.format(Locale.US,
+                        "Relay: Laptop %s · JARVIS %s · Queued: %d%s",
+                        online ? "ONLINE" : "OFFLINE",
+                        jarvisUp ? "RUNNING" : "STOPPED",
+                        queued,
+                        wifi.isEmpty() ? "" : " · Wi-Fi: " + wifi);
+                JSONObject tel = lap != null ? lap.optJSONObject("telemetry") : null;
+                ui.post(() -> {
+                    tvRelayStatus.setText(txt);
+                    tvRelayStatus.setTextColor(getColor(online ? R.color.green_ok : R.color.amber_warn));
+                    if (!client.hasSession()) {
+                        tvConnStatus.setText(online ? "CLOUD ONLINE" : "OFFLINE");
+                        tvConnStatus.setTextColor(getColor(online ? R.color.green_ok : R.color.red_danger));
+                        if (online) pairOverlay.setVisibility(View.GONE);
+                    }
+                    if (online && tel != null && tel.has("cpu_percent") && !client.hasSession()) {
+                        String bat = tel.isNull("battery_percent") ? "AC" : (tel.optInt("battery_percent") + "%");
+                        tvTelemetry.setText(String.format(Locale.US, "CPU: %.0f%%  |  RAM: %.0f%%  |  DISK: %.0f%%  |  BAT: %s",
+                                tel.optDouble("cpu_percent"), tel.optDouble("ram_percent"),
+                                tel.optDouble("disk_percent"), bat));
+                        tvActiveWin.setText("Active Window: " + tel.optString("active_window", "--"));
+                    }
+                });
+                toast(online ? "Laptop is ONLINE" : "Laptop is OFFLINE");
+                if (online && !client.hasSession()) {
+                    tryAutoReconnect(true);
+                }
+            } catch (Exception e) {
+                ui.post(() -> {
+                    tvRelayStatus.setText("Relay error: " + e.getMessage());
+                    tvRelayStatus.setTextColor(getColor(R.color.red_danger));
+                    if (!client.hasSession()) {
+                        tvConnStatus.setText("OFFLINE");
+                        tvConnStatus.setTextColor(getColor(R.color.red_danger));
+                    }
+                });
+                toast("Relay check failed: " + e.getMessage());
+            }
+        });
+    }
+
     private void refreshRelayStatus() {
         if (!client.hasRelay()) return;
         io.execute(() -> {
@@ -2405,6 +2480,10 @@ public class MainActivity extends AppCompatActivity {
                 ui.post(() -> {
                     tvRelayStatus.setText(txt);
                     tvRelayStatus.setTextColor(getColor(online ? R.color.green_ok : R.color.amber_warn));
+                    if (!client.hasSession()) {
+                        tvConnStatus.setText(online ? "CLOUD ONLINE" : "OFFLINE");
+                        tvConnStatus.setTextColor(getColor(online ? R.color.green_ok : R.color.red_danger));
+                    }
                     if (online && tel != null && tel.has("cpu_percent") && !client.hasSession()) {
                         String bat = tel.isNull("battery_percent") ? "AC" : (tel.optInt("battery_percent") + "%");
                         tvTelemetry.setText(String.format(Locale.US, "CPU: %.0f%%  |  RAM: %.0f%%  |  DISK: %.0f%%  |  BAT: %s",

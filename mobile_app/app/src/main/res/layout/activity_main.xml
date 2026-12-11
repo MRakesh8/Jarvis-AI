@@ -593,6 +593,21 @@
                             android:textSize="13sp"
                             android:fontFamily="sans-serif-medium" />
                         <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRefreshRelay"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:minWidth="0dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:layout_marginEnd="6dp"
+                            android:paddingHorizontal="10dp"
+                            android:text="↻ Refresh"
+                            app:cornerRadius="17dp"
+                            app:backgroundTint="@color/bg_surface"
+                            android:textColor="@color/cyan_accent"
+                            android:textSize="11sp" />
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnConfigRelay"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
