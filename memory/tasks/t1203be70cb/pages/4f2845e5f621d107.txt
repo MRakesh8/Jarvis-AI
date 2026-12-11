@@ -1,0 +1,159 @@
+## A full chart begins with a precise moment
+A birth chart calculator maps the positions of selected celestial bodies and chart points for your birth date, time, and location. The result is often called a natal chart, astrology chart, birthchart, or zodiac chart. It goes far beyond a Sun sign by placing the Moon, planets, angles, houses, and aspects into one chart.
+The calculation starts with information that can be checked:
+- Your local birth date and time
+- Your birthplace and its geographic coordinates
+- The time-zone conversion needed to identify the corresponding UTC time
+- A selected house system
+Astrology Geeks calculates the chart using Swiss Ephemeris data. It converts the birth moment to UTC, derives a Julian date, calculates positions along the zodiac, and assigns chart factors to houses. The wheel, placement tables, cusp table, and aspect list show the resulting geometry.
+Astrology then supplies a symbolic language for reflecting on that geometry. Those interpretations are traditions, not scientific evidence about personality, health, relationships, finances, or the future.
+
+## Why birth time and place change the result
+Your birth date establishes a large part of the chart, including the Sun’s zodiac position. Birth time and place add the local horizon and meridian, which are necessary for calculating the Ascendant, Midheaven, house cusps, Vertex, and Part of Fortune.
+Two people born on the same date can therefore have different charts. Their planets may occupy similar zodiac positions, yet their rising signs, houses, angles, and aspect patterns can differ because they were born at different times or in different locations.
+A precise birth time is especially useful because:
+- The Ascendant changes relatively quickly across the day.
+- The Midheaven and house cusps depend on time and location.
+- The Moon moves enough that its degree can change meaningfully within a day.
+- Planetary house placement can shift as the chart rotates.
+If your birth time is unknown, avoid treating house placements or the rising sign as settled facts. An approximate time can produce a chart, but the angles and houses may not be reliable enough for detailed interpretation. A known date and birthplace can still provide useful planetary sign positions, though the house-based portion needs more caution.
+
+## What the chart wheel is showing
+A natal chart wheel is a circular display of the zodiac and the chart’s house structure.
+The zodiac is represented as a 360-degree circle divided into twelve 30-degree sign sectors: Aries through Pisces. This astrological sign framework is a coordinate convention. It is different from the modern astronomical constellations, whose boundaries and sizes are uneven.
+A placement such as “Venus at 18° Gemini” is calculated from a celestial longitude and then expressed as:
+- Sign: the 30-degree zodiac sector containing that longitude
+- Degree within the sign: the placement’s position from 0° to 29°
+- House: the chart area containing the placement under the chosen house system
+- Retrograde status: whether the body appears to be moving backward from Earth’s perspective at that moment, where applicable
+The wheel also connects placements that form aspects. These lines represent angular relationships calculated between chart factors. The aspect table lets you inspect those relationships directly rather than relying only on a written summary.
+
+## Your Big Three, with the rest of the chart around them
+The Sun, Moon, and Ascendant are often called the Big Three. They are a useful first reading path because each uses a different part of the chart.
+
+## Sun sign
+The Sun sign is the zodiac sector containing the Sun at birth. In traditional astrology, it is associated with identity, purpose, vitality, and the way a person develops a sense of self.
+Sun-sign descriptions are popular because they are easy to calculate from a birthday. They are also incomplete. A natal chart includes many other placements that may add context, contrast, or tension to a Sun-sign reading.
+
+## Moon sign
+The Moon sign is calculated from the Moon’s position at the birth moment. Traditional interpretation connects the Moon with emotional habits, needs, private responses, and instinctive patterns.
+Because the Moon moves quickly, an exact birth time helps establish its degree. On some dates, a broad or uncertain time range may even place it near a sign boundary.
+
+## Ascendant or rising sign
+The Ascendant is the zodiac degree rising on the eastern horizon at the birthplace and birth time. It is a calculated angle, not a planet.
+In astrology traditions, the rising sign is associated with first impressions, approach, presentation, and the starting point for the houses. Its accuracy depends strongly on accurate time and location data.
+The Big Three are an entry point. Mercury, Venus, Mars, Jupiter, Saturn, the outer planets, house placements, and aspects often give a more specific picture of the themes astrology associates with a chart.
+
+## The placements included in your results
+This astrology chart calculator displays the main planets along with selected nodes, asteroids, points, and angles. Each appears with its sign, degree, house, and other available chart details.
+
+## Planets
+The principal planetary placements are:
+Chart factor
+Traditional area of reflection
+Sun
+Identity, direction, vitality
+Moon
+Emotional habits and needs
+Mercury
+Communication and thinking style
+Venus
+Attraction, values, relating
+Mars
+Drive, action, assertion
+Jupiter
+Growth, meaning, expansion
+Saturn
+Structure, limits, responsibility
+Uranus
+Change, disruption, independence
+Neptune
+Imagination, ideals, permeability
+Pluto
+Power, change, deep processes
+These associations belong to astrology’s interpretive tradition. A placement is calculated; the meaning assigned to it is reflective language you can consider, question, or leave aside.
+
+## Nodes, asteroids, and calculated points
+The chart also includes the North Node and South Node, Chiron, Ceres, Juno, Pallas, Vesta, Pholus, Black Moon Lilith, White Moon Selena, the Vertex, and the Part of Fortune.
+Some of these are physical bodies, while others are calculated points. For example, the South Node is positioned opposite the North Node by 180 degrees. The Ascendant, Midheaven, Descendant, Imum Coeli, Vertex, and Part of Fortune are also chart points derived from the birth moment, location, and house framework rather than planets.
+Astrological schools vary in how much weight they give these factors. You may prefer to begin with the Sun, Moon, Ascendant, personal planets, houses, and major aspects before exploring the more specialized placements.
+
+## Houses: where a placement falls in the chart
+Houses divide the chart into twelve areas. Traditional astrology relates each house to a broad area of experience, such as self-presentation, resources, communication, home, creativity, partnership, work, shared matters, learning, vocation, friendship, and private life.
+A planet’s sign and house answer different symbolic questions. The sign describes the style astrology associates with a placement; the house describes the life area where that symbolism is often considered.
+For example, astrology may read Mercury in Virgo differently depending on whether it falls in the third house, the seventh house, or the tenth house. The planet and sign remain the same. The house changes the context used for interpretation.
+The results include a house cusp table, so you can inspect the calculated starting degree of each house. A planet near a cusp deserves extra care, particularly if the recorded birth time is approximate.
+
+## Choosing a house system
+House systems are conventions for dividing the chart. They can produce different house cusps and move a planet from one house to another without changing that planet’s zodiac sign or degree.
+This calculator supports the selected house system as part of the calculation. Placidus and Whole Sign are two common approaches:
+- Placidus is a time- and location-based quadrant system. Its houses can vary in size.
+- Whole Sign treats the entire sign containing the Ascendant as the first house, with each following sign forming the next house.
+Neither approach changes the underlying planetary longitude. If your Mars is at 14° Leo, it remains at 14° Leo regardless of the house system. What may change is the house assigned to Mars and the house cusps around it.
+For Whole Sign calculations, the chart retains Whole Sign house divisions while the Ascendant and Midheaven are calculated from Placidus cusps. That distinction explains why the angle degree may not match a Whole Sign house cusp exactly.
+If you compare an Astrology Geeks result with another natal chart calculator, check the birth data, house system, zodiac setting, included points, and time handling before assuming one result is wrong. Small differences in settings can create visibly different wheels.
+
+## Aspects: the geometry between placements
+Aspects are calculated angular relationships between planets, points, and angles. The chart’s aspect list identifies the aspects formed within the tool’s configured orb settings.
+A conjunction occurs when chart factors are close together. An opposition places them roughly 180 degrees apart. Other familiar major aspects include the square, trine, and sextile. These are geometric relationships first; astrology assigns symbolic interpretations afterward.
+Traditional readings often describe:
+- Conjunctions as blended or concentrated themes
+- Squares as friction, pressure, or a need for action
+- Oppositions as polarity, projection, or a balancing act
+- Trines as ease, familiarity, or a natural flow
+- Sextiles as an opening that may respond to participation
+These descriptions are interpretive shorthand, not fixed outcomes. A square does not prove hardship, and a trine does not guarantee ease. Context comes from the signs, houses, exact degrees, other aspects, and the person’s lived experience.
+The aspect display is useful because it gives you a map of the relationships behind an interpretation. Read a few close aspects first. Then look for repeated themes across placements rather than trying to assign a verdict to every single line in the wheel.
+
+## Patterns and stelliums
+The calculator examines aspect geometry for chart patterns and checks the main planets for a stellium. A stellium generally refers to a grouping of several planets concentrated in one sign or house, though astrologers vary in the exact definition they use.
+A detected pattern is a description of chart structure. It does not establish a personality type or life path. In traditional practice, clusters and repeated placements can be useful prompts for noticing where a chart seems to place emphasis.
+If your results show a pattern, inspect the placements involved:
+- Which planets form it?
+- What signs and houses are involved?
+- Are the planets close by degree?
+- Which other aspects connect to the group?
+- Does the traditional theme resemble anything you recognize in your own life?
+That process keeps the chart readable. A pattern can point toward a subject for reflection without becoming a label.
+
+## Moon phase and the chart’s lunar relationship
+Your results may include the Moon phase at the time of birth. Moon phase is based on the relationship between the Sun and Moon positions.
+Astronomically, it describes their angular relationship as seen from Earth. In astrology, lunar phases are sometimes used as an additional symbolic layer. A New Moon chart, for example, places the Sun and Moon near one another, while a Full Moon chart places them in opposition.
+Moon phase can be an interesting detail, but it works best as context. It does not replace the Moon sign, Moon house, lunar aspects, or the rest of the chart.
+
+## A practical way to read your results
+A full birth chart can look busy. Start with a sequence that lets the calculated information lead.
+
+## Begin with the birth-data summary
+Confirm the date, time, birthplace, and house system. If something is incorrect, recalculate before interpreting the result. A mistaken time zone, city, or AM/PM entry can affect the chart’s angles and houses.
+
+## Read the Big Three
+Look at the Sun, Moon, and Ascendant signs, degrees, and houses. Notice whether the three placements share an element, mode, or house emphasis, or whether they pull in noticeably different directions.
+
+## Add Mercury, Venus, and Mars
+These personal planets often make an initial reading more concrete. In traditional astrology, Mercury adds language and thought patterns; Venus adds values and relating style; Mars adds action and desire.
+
+## Check the angles and house emphasis
+The Ascendant, Midheaven, Descendant, and Imum Coeli organize the chart around horizon and meridian points. Planets near these angles are often considered prominent in astrology. Look also for houses containing several planets.
+
+## Review close aspects
+Use the aspect list to identify close relationships between the placements that stand out. A Mercury-Saturn aspect, for instance, is typically read differently from Mercury-Venus. The rest of the chart determines how any symbolism may be understood.
+
+## Keep notes grounded in experience
+Instead of treating a chart statement as a verdict, turn it into a question. A traditional description of Saturn might prompt: “Where do I prefer structure, and where do I feel pressure to earn approval?” A Venus placement may lead to: “What do I value in connection, and how do I show it?”
+Journaling with these questions can make astrology a structured reflective practice. The chart provides symbolic material; your choices and real circumstances remain your own.
+
+## Upcoming transit aspects in the next two weeks
+Alongside natal placements, the results can show selected upcoming transit aspects for the next 14 days. These compare current moving positions with your natal chart and surface aspects marked as highest impact by the tool.
+The dates and aspect geometry are calculated outputs. Astrology’s language around transits is interpretive. A transit may serve as a timely prompt to reflect on a natal theme, but it cannot prove that an event will happen or tell you what decision to make.
+Use upcoming aspects as a calendar for observation. You might note your mood, conversations, commitments, or creative focus around a date, then decide for yourself whether the symbolism was useful.
+
+## Calculated data and interpretation are different layers
+A responsible reading keeps two kinds of statements separate.
+Calculated chart data includes planetary longitudes, signs, degrees, house cusps, angles, retrograde status, aspects, and Moon phase. These come from the birth information, geographic location, selected house system, and ephemeris calculation.
+Astrological interpretation includes the meanings associated with signs, houses, planets, aspects, dignities, patterns, and transits. Those meanings come from a long-running symbolic tradition with different schools and methods.
+The first layer can be inspected and compared. The second is personal reflection and entertainment. It should not replace medical care, mental-health support, legal counsel, financial planning, or investment advice.
+
+## Use accurate details for the clearest chart
+Enter the recorded birth date, local birth time, and birthplace, then select the house system you want to use. The calculator converts that local moment to UTC, calculates the chart with Swiss Ephemeris data, and returns your placements, house cusps, aspects, patterns, Moon phase, and upcoming high-impact natal transit aspects.
+When you want to compare two natal charts for chemistry and friction themes, continue with the synastry chart calculator .

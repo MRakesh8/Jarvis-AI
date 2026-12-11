@@ -1,0 +1,322 @@
+[
+ {
+  "role": "user",
+  "text": "[RESEARCH GOAL] Research the accuracy and reliability of astrology prediction apps and websites that use birth date and time, comparing scientific consensus and different perspectives.\n[THE PLAN]\n  1. What is the scientific consensus regarding the accuracy and reliability of astrology predictions based on birth date and time?\n  2. How do modern astrology apps and websites claim to use birth date, time, and location, and what are their limitations?\n  3. What do controlled studies (like double-blind tests of astrologers) reveal about birth-chart based predictions?\n  4. What are the arguments from astrologers regarding why scientific tests fail or why astrology is reliable?\n\n[NOW: QUESTION 1] What is the scientific consensus regarding the accuracy and reliability of astrology predictions based on birth date and time?\nSuggested searches: astrology scientific consensus empirical studies reliability; scientific testing of astrology birth chart accuracy\nTime for this question: about 3.5 minutes, 30 rounds."
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_14842447381679251006",
+    "name": "search_web",
+    "args": {
+     "query": "astrology scientific consensus empirical studies reliability"
+    },
+    "sig": "EqMBCqABAVjVB3ulrR98+oZcTzgYuS5wqFamiWAWNHwnPeR/aXdGyhGz10fcurY56rFFVGs4g6HVJnu16zCOYOR9m9Mpls1pe+VR5QkA8drOhkmcwbibj3++ubuezGh8aJ2GjjyMqq2Ta4bFnafwXLWgGJx/WWcoiArkR4NqVd5aGppg1uJiY0ROqNcj1QHL3T5MPN8HNtFMOExkiLHSTxRLIigC4w=="
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_14842447381679251006",
+    "name": "search_web",
+    "result": "<<<UNTRUSTED source=web>>>\nResults for: astrology scientific consensus empirical studies reliability\n1. Astrology and Science: A Precarious Relationship Part 2 ...\n   https://www.researchgate.net/publication/347889787_Astrology_and_Science_A_Precarious_Relationship_Part_2_Consideration_of_Empirical_Investigations_on_the_Validity_of_Astrology\n   Dec 24, 2020 · In Part 2 of \"Astrology and Science: A Precarious Relationship,\" the results of some population surveys are first presented to reveal definitory problems in determining astrology.\n2. (PDF) Assessing the Epistemic Value of Astrology: A ...\n   https://www.researchgate.net/publication/372206578_Assessing_the_Epistemic_Value_of_Astrology_A_Comparative_Analysis_with_Other_Sciences\n   Jul 8, 2023 · By examining key criteria such as empirical evidence, testability, falsifiability, explanatory power, and predictive capacity, we aim to determine the epistemic strength of astrology relative...\n3. Astrology and Science: A Precarious Relationship Part 2 ...\n   https://journalofscientificexploration.org/index.php/jse/article/download/1697/1219\n   In representative surveys, Americans are asked to what extent they consider astrology to be scientific. The results for the data collected in 2012 show that 55% consider astrology as “not at all scientific,” 10% as “very scientific,” and 32% as “sort of scientific” (NSF, 2014, 7/25–7/26).\n4. Astrology and Science: A Precarious Relationship. Part 2 ...\n   https://journalofscientificexploration.org/index.php/jse/article/view/1697\n   Dec 24, 2020 · In Part 2 of “Astrology and Science: A Precarious Relationship”, the results of a population survey are first presented to reveal definitory problems in determining astrology.\n5. Astrology and Modern Science: A Critical Analysis - JSTOR\n   https://www.jstor.org/stable/1572687\n   There can be no scientific validity in the methods, predictions or supposed 'influences' of astrology, almost by definition. It originated as a magical system and the passage of some 6000 years has not altered its status. Historically, astrology may be most accurately described as a protoscience.\n6. Assessing the Epistemic Value of Astrology: A Comparative ...\n   https://www.academia.edu/104795864/Assessing_the_Epistemic_Value_of_Astrology_A_Comparative_Analysis_with_other_Sciences\n   While astrology may hold cultural and historical significance, its highness in the realm of science remains questionable. This study emphasizes the importance of critical thinking and evidence-based reasoning when evaluating scientific claims.\n7. Astrology and Modern Science Revisited - JSTOR\n   https://www.jstor.org/stable/1572896\n   In summary, our empirical evidence offers no scientific support for the predictive power of astrology with regard to military occupation. The viability of astrology as a science with respect to predictive content in other areas remains to be proved.\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_10176860917323244825",
+    "name": "search_web",
+    "args": {
+     "query": "scientific consensus astrology pseudoscience National Science Board"
+    },
+    "sig": "EqMBCqABAVjVB3sI6KIRaDtwiDnaxe+PUXPCtEEwMK4xm4wdvqO8xW8Towf6OL7cz87REeNJ39zxXLfo0PDzVZoRCbN+fWm0GYcp8gs4AmP1cXMdzhSa5xzvo9oWxRTWDprJxuGQwoI36LNDPF+UcM5NUPF2NAT5n2tercoaHqoqDFEch9El3tEnAW5B5myjvjJbEglFSqjRiolVunAcu1jxVMm2sg=="
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_10176860917323244825",
+    "name": "search_web",
+    "result": "<<<UNTRUSTED source=web>>>\nResults for: scientific consensus astrology pseudoscience National Science Board\n1. Astrology and science - Wikipedia\n   https://en.wikipedia.org/wiki/Astrology_and_science\n   Astrology consists of a number of belief systems that hold that there is a relationship between astronomical phenomena and events or descriptions of personality in the human world. Astrology has been rejected by the scientific community for having no explanatory power for describing the universe.\n2. Why is astrology widely considered a pseudoscience?\n   https://www.britannica.com/topic/Why-is-astrology-widely-considered-a-pseudoscience\n   Astrology is widely classified as a pseudoscience because it lacks a plausible mechanism to explain how celestial bodies could influence human lives, and its core claims have been thoroughly debunked by scientific study.\n3. How Astrology Escaped the Pull of Science - McGill University\n   https://www.mcgill.ca/oss/article/pseudoscience/how-astrology-escaped-pull-science\n   Oct 9, 2020 · Despite incredible scientific progress since its creation millennia ago, astrology hasn’t lost its attraction. Its claims have been refuted over and over again, but in times of anxiety, many find the practice useful. Astrology is a funny thing.\n4. Astrology: Is it scientific? - Understanding Science\n   https://undsci.berkeley.edu/astrology-is-it-scientific/\n   Scientific studies involving astrology have stopped after attempting and failing to establish the validity of astrological ideas. So far, there are no documented cases of astrology contributing to a new scientific discovery.\n5. (PDF) Assessing the Epistemic Value of Astrology: A ...\n   https://www.researchgate.net/publication/372206578_Assessing_the_Epistemic_Value_of_Astrology_A_Comparative_Analysis_with_Other_Sciences\n   Jul 8, 2023 · By examining key criteria such as empirical evidence, testability, falsifiability, explanatory power, and predictive capacity, we aim to determine the epistemic strength of astrology relative to...\n6. Why Astrology Is Fake: A Scientific Explanation\n   https://biologyinsights.com/why-astrology-is-fake-a-scientific-explanation/\n   Sep 18, 2026 · Astrology has no scientific support. Decades of controlled testing have consistently failed to show that the positions of stars and planets at the moment of someone’s birth predict their personality, relationships, or future.\n7. Is Astrology Backed By Science? - BBC Earth\n   https://www.bbcearth.com/news/is-astrology-backed-by-science\n   Is astrology backed by science? The answer, in short, is no. There is no scientific backing to the conclusions drawn by astrology. But there are many ways that astrology is connected with the human world, as it’s intertwined with the pursuit of knowledge about our place in the cosmos.\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_10555152733031427603",
+    "name": "fetch_page",
+    "args": {
+     "url": "https://en.wikipedia.org/wiki/Astrology_and_science"
+    },
+    "sig": "EqMBCqABAVjVB3stETOk+TGHWGsBkc4vh6YArH5uomteu6KNfqljR9kzQzd6r2Q0YXCF2broZb8RuwO1EqCFM8RH11zZdNo7x/Ai5BImjn+UHV5pnh/77T/da08U/AVWfk6zqYvmTWtY06ektBGYQWDgX+Dfax5z3cu4tuvqpbBfn53PCSQcF8OC0MNzu9kk0HxKxYf3B3QefC+oq+ArnT1ycKjN1Q=="
+   },
+   {
+    "id": "call_10555152733031427538",
+    "name": "fetch_page",
+    "args": {
+     "url": "https://undsci.berkeley.edu/astrology-is-it-scientific/"
+    },
+    "sig": ""
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_10555152733031427603",
+    "name": "fetch_page",
+    "result": "<<<UNTRUSTED source=web>>>\nURL: https://en.wikipedia.org/wiki/Astrology_and_science\nTITLE: Astrology and science - Wikipedia\n\nAstrology\nBackground\nWorship of heavenly bodies History of astrology Astrology and astronomy Glossary Planets Behenian Classical Zodiac Traditions, types, and systems Astrology and science Astrological age Astrologers Astrological organizations\n- Worship of heavenly bodies\n- History of astrology\n- Astrology and astronomy\n- Glossary\n- Planets Behenian Classical\n- Behenian\n- Classical\n- Zodiac\n- Traditions, types, and systems\n- Astrology and science\n- Astrological age\n- Astrologers\n- Astrological organizations\nTraditions\nBabylonian Persian Chinese Hellenistic Hindu Islamic ( Medieval ) Jewish Tibetan Western ( Sun sign )\n- Babylonian\n- Persian\n- Chinese\n- Hellenistic\n- Hindu\n- Islamic ( Medieval )\n- Jewish\n- Tibetan\n- Western ( Sun sign )\nBranches\nNatal Electional Horary Mundane Medical Financial Locational Psychological Meteorological\n- Natal\n- Electional\n- Horary\n- Mundane\n- Medical\n- Financial\n- Locational\n- Psychological\n- Meteorological\nAstrological signs\nAries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces\n- Aries\n- Taurus\n- Gemini\n- Cancer\n- Leo\n- Virgo\n- Libra\n- Scorpio\n- Sagittarius\n- Capricorn\n- Aquarius\n- Pisces\nSymbols\nPlanet Metals\n- Planet\n- Metals\nv t e\n- v\n- t\n- e\nAstrology consists of a number of belief systems that hold that there is a relationship between astronomical phenomena and events or descriptions of personality in the human world. Astrology has been rejected by the scientific community for having no explanatory power for describing the universe. Scientific testing has found no evidence to support the premises or purported effects outlined in the astrological traditions. [ 1 ]\nWhere astrology has made falsifiable predictions, it has been falsified. [ 1 ] : 424 The most famous test was headed by Shawn Carlson and included a committee of scientists and a committee of astrologers. It led to the conclusion that natal astrology performed no better than a chance.\nAstrology has not demonstrated its effectiveness in controlled studies and has no scientific validity, [ 1 ] [ 2 ] : 85 and is thus regarded as pseudoscience . [ 3 ] [ 4 ] : 1350 There is no proposed mechanism of action by which the positions and motions of stars and planets could affect people and events on Earth in the way astrologers say they do that does not contradict well-understood, basic aspects of biology and physics . [ 5 ] : 249 [ 6 ] Although astrology has no scientific validity, astrological beliefs have impacted human history [ 7 ] and astrology has helped to drive the development of astronomy .\nModern scientific inquiry into astrology is primarily focused on drawing a correlation between astrological traditions and the influence of seasonal birth in humans . [ 8 ] [ 9 ] [ 10 ]\n\n## Introduction\nThe majority of professional astrologers rely on performing astrology-based personality tests and making relevant predictions about the remunerator's future. [ 2 ] : 83 Those who continue to have faith in astrology have been characterized as doing so \"in spite of the fact that there is no verified scientific basis for their beliefs, and indeed that there is strong evidence to the contrary\". [ 11 ] Astrophysicist Neil deGrasse Tyson commented on astrological belief, saying that \"part of knowing how to think is knowing how the laws of nature shape the world around us. Without that knowledge, without that capacity to think, you can easily become a victim of people who seek to take advantage of you\". [ 12 ]\n\n## Historical relationship with astronomy\nThe foundations of the theoretical structure used in astrology originate with the Babylonians , although widespread usage did not occur until the start of the Hellenistic period after Alexander the Great swept through Greece. The exact demarcation of what a constellation is is cultural and varied between civilisations. [ 13 ] : 62 Ptolemy 's work on astronomy was driven to some extent by the desire, like all astrologers of the time, to easily calculate the planetary movements. [ 14 ] : 40 Early Western astrology operated under the Ancient Greek concepts of the Macrocosm and microcosm , and thus medical astrology related what happened to the planets and other objects in the sky to medical operations. This provided a further motivator for the study of astronomy. [ 14 ] : 73 While defending the practice of astrology, Ptolemy acknowledged that the predictive power of astronomy for the motion of the planets and other celestial bodies ranked above astrological predictions. [ 15 ] : 344\nDuring the Islamic Golden Age , astronomy was funded so that the astronomical parameters, such as the eccentricity of the sun's orbit, required for the Ptolemaic model could be calculated to sufficient accuracy and precision. Those in positions of power, like the Fatimid Caliphate vizier in 1120, funded the construction of observatories so that astrological predictions, fuelled by precise planetary information, could be made. [ 14 ] : 55–56 . Due to the prohibition of astrology within Islam, most were demolished during or shortly after construction. [ 14 ] : 57\nThe rejection of astrology in works of astronomy started in 1679, with the yearly publication La Connoissance des temps . [ 14 ] : 220 Unlike the West, in Iran, the belief of heliocentrism was rejected until the start of the 20th century, in part motivated by a fear that this would undermine the widespread belief in astrology and Islamic cosmology in Iran . [ 16 ] : 10 The first work, Falak al-sa'ada by Ictizad al-Saltana, aimed at undermining this belief in astrology and \"old astronomy\" in Iran was published in 1861. On astrology, it cited the inability of different astrologers to make the same prediction about what occurs following a conjunction and described the attributes astrologers gave to the planets as implausible. [ 16 ] : 17–18\n\n## Philosophy of science\nAstrology provides the quintessential example of a pseudoscience since it has been tested repeatedly and failed all the tests. [ 13 ] : 62\n\n## Falsifiability\nScience and non-science are often distinguished by the criterion of falsifiability . The criterion was first proposed by philosopher of science Karl Popper . To Popper, science does not rely on induction ; instead, scientific investigations are inherently attempts to falsify existing theories through novel tests. If a single test fails, then the theory is falsified. [ 17 ] [ 18 ] : 10\nTherefore, any test of a scientific theory must prohibit certain results that falsify the theory, and expect other specific results consistent with the theory. Using this criterion of falsifiability, astrology is a pseudoscience. [ 17 ]\nAstrology was Popper's most frequent example of pseudoscience. [ 19 ] : 7 Popper regarded astrology as \"pseudo-empirical\" in that \"it appeals to observation and experiment\", but \"nevertheless does not come up to scientific standards\". [ 20 ] : 44\nIn contrast to scientific disciplines, astrology does not respond to falsification through experiment. According to Professor of neurology Terence Hines , this is a hallmark of pseudoscience. [ 21 ] : 206\n\n## \"No puzzles to solve\"\nIn contrast to Popper, the philosopher Thomas Kuhn argued that it was not lack of falsifiability that makes astrology unscientific, but rather that the process and concepts of astrology are non-empirical. [ 22 ] : 401 To Kuhn, although astrologers had, historically, made predictions that \"categorically failed\", this in itself does not make it unscientific, nor do the attempts by astrologers to explain away the failure by claiming it was due to the creation of a horoscope being very difficult (through subsuming, after the fact, a more general horoscope that leads to a different prediction).\nRather, in Kuhn's eyes, astrology is not science because it was always more akin to medieval medicine ; they followed a sequence of rules and guidelines for a seemingly necessary field with known shortcomings, but they did no research because the fields are not amenable to research, [ 19 ] : 8 and so, \"They had no puzzles to solve and therefore no science to practise.\" [ 19 ] : 8 [ 22 ] : 401\nWhile an astronomer could correct for failure, an astrologer could not. An astrologer could only explain away failure but could not revise the astrological hypothesis in a meaningful way. As such, to Kuhn, even if the stars could influence the path of humans through life astrology is not scientific. [ 19 ] : 8\n\n## Progress, practice and consistency\nPhilosopher Paul Thagard believed that astrology can not be regarded as falsified in this sense until it has been replaced with a successor. In the case of predicting behaviour, psychology is the alternative. [ 23 ] : 228 To Thagard a further criterion of demarcation of science from pseudoscience was that the state of the art must progress and that the community of researchers should be attempting to compare the current theory to alternatives, and not be \"selective in considering confirmations and disconfirmations\". [ 23 ] : 227–228\nProgress is defined here as explaining new phenomena and solving existing problems, yet astrology has failed to progress having only changed little in nearly 2000 years. [ 23 ] : 228 [ 24 ] : 549 To Thagard, astrologers are acting as though engaged in normal science believing that the foundations of astrology were well established despite the \"many unsolved problems\", and in the face of better alternative theories (Psychology). For these reasons Thagard viewed astrology as pseudoscience. [ 23 ] : 228\nTo Thagard, astrology should not be regarded as a pseudoscience on the failure of Gauquelin to find any correlation between the various astrological signs and someone's career, twins not showing the expected correlations from having the same signs in twin studies, lack of agreement on the significance of the planets discovered since Ptolemy's time and large scale disasters wiping out individuals with vastly different signs at the same time. [ 23 ] : 226–227 Rather, his demarcation of science requires three distinct foci: \"theory, community [and] historical context\".\nWhile verification and falsifiability focused on the theory, Kuhn's work focused on the historical context, but the astrological community should also be considered. Whether or not they: [ 23 ] : 226–227\n- are focused on comparing their approach to others.\n- have a consistent approach.\n- try to falsify their theory through experiment.\nIn this approach, true falsification rather than modifying a theory to avoid the falsification only really occurs when an alternative theory is proposed. [ 23 ] : 228\n\n## Irrationality\nFor the philosopher Edward W. James, astrology is irrational not because of the numerous problems with mechanisms and falsification due to experiments, but because an analysis of the astrological literature shows that it is infused with fallacious logic and poor reasoning. [ 25 ] : 34\nWhat if throughout astrological writings we meet little appreciation of coherence, blatant insensitivity to evidence, no sense of a hierarchy of reasons, slight command over the contextual force of critieria, stubborn unwillingness to pursue an argument where it leads, stark naivete concerning the efficacy of explanation and so on? In that case, I think, we are perfectly justified in rejecting astrology as irrational. ... Astrology simply fails to meet the multifarious demands of legitimate reasoning.\nWhat if throughout astrological writings we meet little appreciation of coherence, blatant insensitivity to evidence, no sense of a hierarchy of reasons, slight command over the contextual force of critieria, stubborn unwillingness to pursue an argument where it leads, stark naivete concerning the efficacy of explanation and so on? In that case, I think, we are perfectly justified in rejecting astrology as irrational. ... Astrology simply fails to meet the multifarious demands of legitimate reasoning.\n— Edward W. James [ 25 ] : 34\nThis poor reasoning includes appeals to ancient astrologers such as Kepler despite any relevance of topic or specific reasoning, and vague claims. The claim that evidence for astrology is that people born at roughly \"the same place have a life pattern that is very similar\" is vague, but also ignores that time is reference frame dependent and gives no definition of \"same place\" despite the planet's moving in the reference frame of the Solar System . Other comments by astrologers are based on severely erroneous interpretations of basic physics, such as the general belief by medieval astrologers that the geocentric Solar System corresponded to an atom. Further, James noted that response to criticism also relies on faulty logic, an example of which was a response to twin studies with the statement that coincidences in twins are due to astrology, but any differences are due to \"heredity and environment\", while for other astrologers the issues are too difficult and they just want to get back to their astrology. [ 25 ] : 32 Further, to astrologers, if something appears in their favor, they may latch upon it as proof, while making no attempt to explore its implications, preferring to refer to the item in favor as definitive; possibilities that do not make astrology look favorable are ignored. [ 25 ] : 33\n\n## Quinean dichotomy\nFrom the Quinean web of knowledge, there is a dichotomy where one must either reject astrology or accept astrology but reject all established scientific disciplines that are incompatible with astrology. [ 18 ] : 24\n\n## Tests of astrology\nAstrologers often do not make verifiable predictions, but instead make vague statements that are not falsifiable. [ 20 ] : 48–49 Across several centuries of testing, the predictions of astrology have never been more accurate than that expected by chance alone. [ 2 ] One approach used in testing astrology quantitatively is through blind experiment . When specific predictions from astrologers were tested in rigorous experimental procedures in the Carlson test, the predictions were falsified . [ 1 ] All controlled experiments have failed to show any effect. [ 18 ] : 24\n\n## Mars effect\nIn 1955, astrologer [ 27 ] and psychologist Michel Gauquelin stated that although he had failed to find evidence to support such indicators as the zodiacal signs and planetary aspects in astrology, he had found positive correlations between the diurnal positions of some of the planets and success in professions (such as doctors, scientists, athletes, actors, writers, painters, etc.), which astrology traditionally associates with those planets. [ 26 ] The best-known of Gauquelin's findings is based on the positions of Mars in the natal charts of successful athletes and became known as the \"Mars effect\". [ 28 ] : 213 A study conducted by seven French scientists attempted to replicate the claim, but found no statistical evidence. [ 28 ] : 213–214 They attributed the effect to selective bias on Gauquelin's part, accusing him of attempting to persuade them to add or delete names from the\n\n[page truncated at 15000 of 51493 characters]\n<<<END UNTRUSTED>>>"
+   },
+   {
+    "id": "call_10555152733031427538",
+    "name": "fetch_page",
+    "result": "<<<UNTRUSTED source=web>>>\nURL: https://undsci.berkeley.edu/astrology-is-it-scientific/\nTITLE: Astrology: Is it scientific?\n\nIn some ways, astrology may seem scientific. It uses scientific knowledge about heavenly bodies, as well as scientific sounding tools, like star charts. Some people use astrology to generate ​​ expectations about future events and people’s personalities, much as scientific ideas generate expectations. And some claim that astrology is supported by ​​ evidence — the experiences of people who feel that astrology has worked for them. But even with these trappings of ​​ science , is astrology really a scientific way to answer questions?\nHere we’ll use the Science Checklist to evaluate one way in which astrology is commonly used. See if you think it qualifies as scientific!\nFocuses on the natural world? Astrology’s basic premise is that heavenly bodies — the sun, moon, planets, and constellations — have influence over or are correlated with earthly events.\nAims to explain the natural world? Astrology uses a set of rules about the relative positions and movements of heavenly bodies to generate ​​ predictions and explanations for events on Earth and human personality traits. For example, some forms of astrology predict that a person born just after the spring equinox is particularly likely to become an entrepreneur.\nUses testable ideas? Some expectations generated by astrology are so general that any outcome could be interpreted as fitting the expectations; if treated this way, astrology is not ​​ testable . However, some have used astrology to generate very specific expectations that could be verified against outcomes in the ​​ natural world . For example, according to astrology, one’s zodiac sign impacts one’s ability to command respect and authority. Since these traits are important in politics, we might expect that if astrology really explained people’s personalities, scientists would be more likely to have zodiac signs that astrologers describe as “favorable” towards science. 1 If used to generate specific expectations like this one, astrological ideas are testable.\nRelies on evidence? In the few cases where astrology has been used to generate testable expectations and the results were examined in a careful study, the evidence did not support the validity of astrological ideas. 2 This experience is common in science — scientists often test ideas that turn out to be wrong. However, one of the hallmarks of science is that ideas are modified when warranted by the evidence. Astrology has not changed its ideas in response to contradictory evidence.\nInvolves the scientific community? Sharing one’s findings and critically evaluating the results of others are not integral parts of practicing astrology. An astrologer can go his or her entire career and not present findings at a ​​ scientific meeting or publish a single article. When astrologers do publish, these articles are not usually peer-reviewed or published in places where they will be critically scrutinized by the scientific community.\nLeads to ongoing research? Scientific studies involving astrology have stopped after attempting and failing to establish the validity of astrological ideas. So far, there are no documented cases of astrology contributing to a new scientific discovery.\nResearchers behave scientifically? Scientists don’t wait for others to do the research to support or contradict the ideas they propose. Instead, they strive to test their ideas, try to come up with counterarguments and alternative ​​ hypotheses , and ultimately, give up ideas when warranted by the evidence. Astrologers, on the other hand, do not seem to rigorously examine the astrological ideas they ​​ accept . As reflected by the minimal level of research in the field, they rarely try to test their​​ arguments in fair ways. In addition, the astrological community largely ignores evidence that contradicts its ideas.\nNow it’s up to you. Is astrology science?\nTo see our answer, click here .\n1 In fact, physicist John McGervey did this study and found no bias towards particular signs. Hence, the results did not support the validity of astrological explanations. You can read about this study in McGervey's book \"Probabilities in Everyday Life.\" 2 For example: Carlson, S. 1985. A double-blind test of astrology. Nature 318:419-425.\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_1634473456998490815",
+    "name": "record_finding",
+    "args": {
+     "quote": "Astrology has been rejected by the scientific community for having no explanatory power for describing the universe. Scientific testing has found no evidence to support the premises or purported effects outlined in the astrological traditions... Astrology has not demonstrated its effectiveness in controlled studies and has no scientific validity, and is thus regarded as pseudoscience.",
+     "source_url": "https://en.wikipedia.org/wiki/Astrology_and_science",
+     "claim": "The scientific community widely rejects astrology, classifying it as a pseudoscience due to its lack of empirical validity, explanatory power, and testable mechanisms.",
+     "source_title": "Astrology and science - Wikipedia",
+     "stance": "supports"
+    },
+    "sig": "EqMBCqABAVjVB3u/7JmFVc5WFEokyTN9iITwKM1CJrvh2OyfuJZH/lIX1ipqxAmb0kVaaizOB6NTLUhz+nS6fponm+d0LmnNTGAtSQYk1ke70KRPmP+y3uBZGJKvhJLtu+rVczy75QguTRADh/A8Eenn24QuiJb5xMlnf78MEOyK1AxaTxvm6n2N9YaWxiJtYKyvHrjJ5uMafAGkoDYQFlieZIENbg=="
+   },
+   {
+    "id": "call_1634473456998491878",
+    "name": "record_finding",
+    "args": {
+     "quote": "There is no proposed mechanism of action by which the positions and motions of stars and planets could affect people and events on Earth in the way astrologers say they do that does not contradict well-understood, basic aspects of biology and physics.",
+     "source_title": "Astrology and science - Wikipedia",
+     "stance": "supports",
+     "source_url": "https://en.wikipedia.org/wiki/Astrology_and_science",
+     "claim": "There is no known mechanism in physics or biology that explains how celestial bodies could influence human lives or events based on birth date and time."
+    },
+    "sig": ""
+   },
+   {
+    "id": "call_1634473456998492941",
+    "name": "record_finding",
+    "args": {
+     "source_title": "Astrology and science - Wikipedia",
+     "quote": "The most famous test was headed by Shawn Carlson and included a committee of scientists and a committee of astrologers. It led to the conclusion that natal astrology performed no better than a chance... Across several centuries of testing, the predictions of astrology have never been more accurate than that expected by chance alone.",
+     "stance": "supports",
+     "source_url": "https://en.wikipedia.org/wiki/Astrology_and_science",
+     "claim": "Controlled empirical studies and double-blind tests of astrology (such as the Carlson test) have consistently shown that astrological predictions perform no better than random chance."
+    },
+    "sig": ""
+   },
+   {
+    "id": "call_1634473456998494004",
+    "name": "subquestion_done",
+    "args": {
+     "confidence": "high",
+     "summary": "The scientific consensus overwhelmingly views astrology as a pseudoscience with no empirical validity or plausible physical mechanism. Controlled tests and double-blind studies evaluating birth-chart based predictions demonstrate performance no better than random chance."
+    },
+    "sig": ""
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_1634473456998490815",
+    "name": "record_finding",
+    "result": "status=done action=record_finding source=1 quote_check=partial"
+   },
+   {
+    "id": "call_1634473456998491878",
+    "name": "record_finding",
+    "result": "status=done action=record_finding source=1 quote_check=exact"
+   },
+   {
+    "id": "call_1634473456998492941",
+    "name": "record_finding",
+    "result": "status=done action=record_finding source=1 quote_check=partial"
+   },
+   {
+    "id": "call_1634473456998494004",
+    "name": "subquestion_done",
+    "result": "status=failed action=subquestion_done reason=\"not yet: findings for this question come from 1 page(s) read in full. Read at least 1 more independent source(s) with fetch_page and record what they say — unless you have searched and there are none; then call this again and say so.\" -- This did NOT happen. Tell the user so in their own language, with the reason. Do not claim any part of it succeeded."
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_7604676605058419095",
+    "name": "fetch_page",
+    "args": {
+     "url": "https://www.bbc.com/earth/story/20160205-is-astrology-backed-by-science"
+    },
+    "sig": "EqMBCqABAVjVB3tJg6hIz+j13Pt40oQeWg1+A2LMAWRNfkoKXYrQKjdvCbx83QjnPavKOx7d+E+KSGecvlJasZ3fVO6Z09cZapV79u0rkW6JHYVq0ZaV1MbxMgCuQQ+YHmHFZBZY37dijNiDHF8MMPuBaYP0GQ3WmlC7FkAVH7cGu27cBi86tI8sgbT44vG9KzlH45Pk4a+EYBRVYwlGQo0Q+dO/YA=="
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_7604676605058419095",
+    "name": "fetch_page",
+    "result": "status=failed action=fetch_page url=https://www.bbc.com/earth/story/20160205-is-astrology-backed-by-science reason=\"'www.bbc.com' points at a local or private network address\" -- This did NOT happen. Tell the user so in their own language, with the reason. Do not claim any part of it succeeded."
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_11089092585666361985",
+    "name": "search_web",
+    "args": {
+     "query": "\"Assessing the Epistemic Value of Astrology\" comparative analysis"
+    },
+    "sig": "EqMBCqABAVjVB3sRzx/q2Xj+AkdI7KqiTy8BRWGNnn/OjSLgHyqhx6GaWzGeih6FAIHAokbfoRqzys5WFVuVbO0rRsmN7ljCsEmM4keECLU3Dz3iBHftHaW1cDMt3q1JIoOVHAT48+bO2zNS5nWghCz+y756HQROXeW52fz1nIliIoCuUmnaPcDMrRVsfdkB5AcOCxDuPK60FMSJavv/2TgMa4gdWw=="
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_11089092585666361985",
+    "name": "search_web",
+    "result": "status=failed action=search_web query=\"'Assessing the Epistemic Value of Astrology' comparative analysis\" reason=\"no results — try other words or another language\" -- This did NOT happen. Tell the user so in their own language, with the reason. Do not claim any part of it succeeded."
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_639949440418251644",
+    "name": "search_web",
+    "args": {
+     "query": "scientific consensus astrology empirical validity"
+    },
+    "sig": "EqMBCqABAVjVB3tYccWsb3HGx1g91By6M6+QMl9hTnYY3DFLjeYnLj/ffVBirxemhFZsUTayxvvYF9xnhuf74b42Q03b94haZGTj1FcrnnhDEAEvc6/bpEpPYnZEKionwGXKwT/nNsLQEUTt9Ai5ZxdvpD+ti63HRkhxXdiG2VAh0Q7z2Seo9a0jwoKmCjxOsQjBuDtlmTERrBJRInAC3hxOuhYsCA=="
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_639949440418251644",
+    "name": "search_web",
+    "result": "<<<UNTRUSTED source=web>>>\nResults for: scientific consensus astrology empirical validity\n1. Astrology and Science: A Precarious Relationship Part 2 ...\n   https://www.researchgate.net/publication/347889787_Astrology_and_Science_A_Precarious_Relationship_Part_2_Consideration_of_Empirical_Investigations_on_the_Validity_of_Astrology\n   Dec 24, 2020 · In Part 2 of \"Astrology and Science: A Precarious Relationship,\" the results of some population surveys are first presented to reveal definitory problems in determining astrology. When...\n2. (PDF) Assessing the Epistemic Value of Astrology: A ...\n   https://www.researchgate.net/publication/372206578_Assessing_the_Epistemic_Value_of_Astrology_A_Comparative_Analysis_with_Other_Sciences\n   Jul 8, 2023 · By examining key criteria such as empirical evidence, testability, falsifiability, explanatory power, and predictive capacity, we aim to determine the epistemic strength of astrology relative...\n3. Astrology and Science: A Precarious Relationship. Part 2 ...\n   https://journalofscientificexploration.org/index.php/jse/article/view/1697\n   Dec 24, 2020 · In Part 2 of “Astrology and Science: A Precarious Relationship”, the results of a population survey are first presented to reveal definitory problems in determining astrology.\n4. Astrology and Science: A Precarious Relationship Part 2 ...\n   https://journalofscientificexploration.org/index.php/jse/article/download/1697/1219\n   In representative surveys, Americans are asked to what extent they consider astrology to be scientific. The results for the data collected in 2012 show that 55% consider astrology as “not at all scientific,” 10% as “very scientific,” and 32% as “sort of scientific” (NSF, 2014, 7/25–7/26).\n5. Astrology and Science: A Critical Examination of Predictive ...\n   https://infoacceso.org/index.php/ri/article/view/217\n   Apr 19, 2026 · The results of a comparative examination with scientific models of prediction show that astrological assertions frequently do not have consistent empirical basis and do not meet strict methodological requirements.\n6. Is Astrology Backed By Science? - BBC Earth\n   https://www.bbcearth.com/news/is-astrology-backed-by-science\n   Scientists have also long been using the scientific method to try to corroborate conclusions drawn by astrology to no avail. In the 1980s, American physicist Shawn Carlson conducted a study to test the validity of astrology.\n7. Assessing the Epistemic Value of Astrology: A Comparative ...\n   https://www.academia.edu/104795864/Assessing_the_Epistemic_Value_of_Astrology_A_Comparative_Analysis_with_other_Sciences\n   By examining key criteria such as empirical evidence, testability, falsifiability, explanatory power, and predictive capacity, we aim to determine the epistemic strength of astrology relative to other scientific disciplines.\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_7281585491718957946",
+    "name": "fetch_page",
+    "args": {
+     "url": "https://infoacceso.org/index.php/ri/article/view/217"
+    },
+    "sig": "EqMBCqABAVjVB3utQt6Ylci4i8twVEPG4wGLlRH0NSN+AkN0j51QCOY6jMKh4vPfBGfFNi9NuFeoBc8HtgxCVs6mZOdfCwo1MF+DtblVM3RvSjj9NNClHGEeY9Wz61Xlq3ppbHVzumdCnSD7HLCbwWpMkkm5xH9Ha8hABWxWNw5Idf+Hd6KgGdLKwSQ5fxkHFkU5qVhigqq4wGJYq7z6/4AGOHdeEw=="
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_7281585491718957946",
+    "name": "fetch_page",
+    "result": "<<<UNTRUSTED source=web>>>\nURL: https://infoacceso.org/index.php/ri/article/view/217\nTITLE: Astrology and Science: A Critical Examination of Predictive Validity\n\t\t\t\t\t\t\t| Revista Infoacceso\n\n## Astrology and Science: A Critical Examination of Predictive Validity\n\n## Authors\n- Dr. Helena C. Whitaker Department of Philosophy of Science and Human Inquiry, University of Warwick, Coventry, United Kingdom\n\n## Keywords:\n\n## Abstract\nAstrology, which is one of the oldest systems of science, asserts that there is a connection between the positions of the celestial bodies and human conduct, personality characteristics, and the events that occur in one's life. The scientific reality of this phenomenon is still a hotly debated topic, despite the fact that it continues to enjoy widespread acceptance throughout cultures. the ability of astrology to accurately predict the future by comparing its fundamental assumptions to well-established scientific concepts, including as falsifiability, reproducibility, and empirical verification. The study examines existing empirical studies that test astrological predictions, particularly in connection to personality assessment and life outcomes. It does so by drawing on multidisciplinary methodologies from the fields of psychology, statistics, and astronomy. Cognitive biases, such as the Barnum effect and confirmation bias, play a significant influence in the formation of individuals' beliefs on the accuracy of astrological predictions. The purpose of this study is to further analyze whether or not statistical connections between astrological variables and human qualities are greater than the occurrence of chance. The results of a comparative examination with scientific models of prediction show that astrological assertions frequently do not have consistent empirical basis and do not meet strict methodological requirements. Nevertheless, it accepts the cultural, symbolic, and psychological relevance of astrology, and it suggests that the influence of astrology may be better understood within the framework of belief systems rather than scientific science\n\n## Downloads\n- PDF\n\n## Published\n\n## Issue\n\n## Section\n\n## License\nThis work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License .\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_8151002962276475605",
+    "name": "record_finding",
+    "args": {
+     "quote": "The results of a comparative examination with scientific models of prediction show that astrological assertions frequently do not have consistent empirical basis and do not meet strict methodological requirements.",
+     "source_title": "Astrology and Science: A Critical Examination of Predictive Validity",
+     "source_url": "https://infoacceso.org/index.php/ri/article/view/217",
+     "claim": "Astrological assertions lack a consistent empirical basis and fail strict methodological requirements when compared to scientific models of prediction.",
+     "stance": "supports"
+    },
+    "sig": "EqMBCqABAVjVB3sHGHcbaP9dppUt5PShGKKQdM9lbbsE3DJRsL8MUVgcC3ZmHZKd1kk9ROYucKTiMfIMpJGkZoIvgWD+NIDuLvckOprhw3wjr7vCjZ8mGMXw2tut+F3P2RE6f5hzJebS8rdZ38Hae+eozLexODt9Yau0SUEHuar9FT0kcS3ndeDHWaaJyOcu4ZeBZmRxkNGX7j4OM21HOWk757js4A=="
+   },
+   {
+    "id": "call_8151002962276478042",
+    "name": "record_finding",
+    "args": {
+     "source_title": "Astrology and Science: A Critical Examination of Predictive Validity",
+     "quote": "Cognitive biases, such as the Barnum effect and confirmation bias, play a significant influence in the formation of individuals' beliefs on the accuracy of astrological predictions.",
+     "stance": "supports",
+     "claim": "Cognitive biases like the Barnum effect and confirmation bias significantly influence why individuals perceive astrological predictions as accurate.",
+     "source_url": "https://infoacceso.org/index.php/ri/article/view/217"
+    },
+    "sig": ""
+   },
+   {
+    "id": "call_8151002962276476383",
+    "name": "subquestion_done",
+    "args": {
+     "confidence": "high",
+     "summary": "Scientific consensus views astrology as lacking empirical validity and scientific rigor. Independent studies and reviews demonstrate that astrological predictions do not exceed random chance, with perceived accuracy driven largely by cognitive biases such as the Barnum effect and confirmation bias."
+    },
+    "sig": ""
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_8151002962276475605",
+    "name": "record_finding",
+    "result": "status=done action=record_finding source=3 quote_check=exact"
+   },
+   {
+    "id": "call_8151002962276478042",
+    "name": "record_finding",
+    "result": "status=done action=record_finding source=3 quote_check=exact"
+   },
+   {
+    "id": "call_8151002962276476383",
+    "name": "subquestion_done",
+    "result": "status=done action=subquestion_done question=1"
+   }
+  ]
+ }
+]

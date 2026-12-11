@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Google Material 3 Dark Surface Hierarchy -->
+    <color name="bg_dark">#0E1117</color>
+    <color name="bg_card">#1A1F29</color>
+    <color name="bg_surface">#232A36</color>
+    <color name="border_subtle">#2D3648</color>
+
+    <!-- Google Gemini / Material Blue Accents -->
+    <color name="cyan_accent">#8AB4F8</color>
+    <color name="cyan_dim">#1E3A5F</color>
+    <color name="amber_warn">#FDD663</color>
+    <color name="red_danger">#F28B82</color>
+    <color name="green_ok">#81C995</color>
+
+    <!-- Material Typography -->
+    <color name="text_primary">#E8EAED</color>
+    <color name="text_muted">#9AA0A6</color>
+</resources>

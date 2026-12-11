@@ -1,0 +1,37 @@
+{
+ "https://www.jstage.jst.go.jp/article/joh/58/1/58_15-0001-ER/_pdf/-char/en": {
+  "n": 1,
+  "url": "https://www.jstage.jst.go.jp/article/joh/58/1/58_15-0001-ER/_pdf/-char/en",
+  "title": "58-1-001-Norito Kawakami.indd - J-STAGE",
+  "read": false,
+  "page": ""
+ },
+ "https://anzen-ai.com/en/blog/050-japan-stress-check-system.html": {
+  "n": 2,
+  "url": "https://anzen-ai.com/en/blog/050-japan-stress-check-system.html",
+  "title": "Japan's Stress Check System for Workers Explained",
+  "read": true,
+  "page": "f9a082d2bf1c0d46.txt"
+ },
+ "https://global.lockton.com/us/en/news-insights/japan-expands-mandatory-stress-checks-to-all-workplaces-from-2028": {
+  "n": 3,
+  "url": "https://global.lockton.com/us/en/news-insights/japan-expands-mandatory-stress-checks-to-all-workplaces-from-2028",
+  "title": "Japan expands mandatory stress checks to all workplaces from 2028 | Lockton",
+  "read": true,
+  "page": "e89dc245300166ec.txt"
+ },
+ "https://www.fisherphillips.com/en/insights/insights/the-warn-act-is-more-complicated-than-you-think": {
+  "n": 4,
+  "url": "https://www.fisherphillips.com/en/insights/insights/the-warn-act-is-more-complicated-than-you-think",
+  "title": "Warning! The Warn Act is More Complicated Than You Think: 4 Steps for Employers Facing Layoffs | Fisher Phillips LLP",
+  "read": true,
+  "page": "3b79c085b4a96adb.txt"
+ },
+ "https://www.law.cornell.edu/wex/worker_adjustment_and_retraining_notification_al_(warn)": {
+  "n": 5,
+  "url": "https://www.law.cornell.edu/wex/worker_adjustment_and_retraining_notification_al_(warn)",
+  "title": "Worker Adjustment and Retraining Notification Act (WARN) | Wex | US Law | LII / Legal Information Institute",
+  "read": false,
+  "page": ""
+ }
+}

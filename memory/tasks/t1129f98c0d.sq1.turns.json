@@ -1,0 +1,404 @@
+[
+ {
+  "role": "user",
+  "text": "[RESEARCH GOAL] Identify why '50 people' was referenced in a specific context and examine the factors causing stress in that situation.\n[THE PLAN]\n  1. What major recent news events, studies, or incidents reference '50 people' in relation to stress or crisis?\n  2. Is there a specific workplace, legal, medical, or research study involving 50 people experiencing stress?\n\n[NOW: QUESTION 1] What major recent news events, studies, or incidents reference '50 people' in relation to stress or crisis?\nSuggested searches: \"50 people\" stress context; \"50 people\" stress; \"fifty people\" stress context news; reference to 50 people stress\nTime for this question: about 3.9 minutes, 30 rounds."
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_15633109145549886572",
+    "name": "search_web",
+    "args": {
+     "query": "\"50 people\" stress"
+    },
+    "sig": "ErILCq8LAVjVB3uq0RoJ8FBpUFqCfOKeT3QYyfmO1wLBK5eWk/rcHZwWtAttzXMKQA5QNh5sTUejl5t6LCFkGNKzzvR/x/jRGg+gTLfNBy+N9rQW3ovbvTc+cUK3iHlq4Cva2ZWj8/QNE3c0/vW/VL0KWKGV0VzDRLNmY8njJNvqWaqSWMfdHrGdmYdRw7ryMzdc2trmZvqhWLuIeaJ388jH0nSIMv4ZgI6Ad9nTLM9AMRPPWEzSu7XtFwPadDPmHcN48aQfrNFhLiFnRvzETG2wMVN8NFNCzpYyygjw0XEkKK9tLh1wtXzTdpbl7550hjg1WRf7PEfpRMTXetpU65T2kLUBnj1EE3lxUg29UflZkDmDQIaIrTWY0SoLhumZYx0emffMf79bQ/W4R8VWUzuVKgkr5a7LnMtGuiRNN8CSGwxcA/9RT+NKOQSjQvuaABLcJKOaFU1kNFqmIgqhbS020R3FKn3WFJ2f9G2TKFZBh6LFvgKg3ztUr2phKoxdyPNuAWECHPXOnXMh2xgyNr0/PrPyahewBSYi7Z0rRlB7itC/Wa94zZHzLguPRXHjeNpLki0zeKllaM3lKnlWZKwuTDdHXOPspVQuh6UtI5KOsIMtXHxuqtOIxkvz/8jyMztXceT9oZozbUtrn/rsb9gvDJwnHFAPWkivx+SW2CdDTruaJjbJCMF/TryBkTV8vCd72nNUL5yL6Av5Z+sjO6Q0gm1kDgMsF4AOqZDQuei0J6dVCbnfKQ3YTG9jLIgNScBk+7cG5O2DvKf+VW8pcgmIovLIEY0JmARdFqwBdS+FaAObGCBAe2MN2r+QLw+JQEscSB4i8ythwTHzoHfArV4Cu1NUFPok3JO3SA0B32uatSWJy4EFWIab7W/z10jtHMe3Udauql774wI8y4JlG0g+NA4iCFWcRdM1695GWhrTDCWhy1uUbEbKGXhNFITB3leo0J/iWo816hPLmYe2bnv2OS4vUkLUf+N1wJ9LhCTYxnVQhY2kD3x8S0SLbdbVbIRM4rJI04lu3NP5WMNVlWpgyt4NhcZxZe3EBjlpcgS/rL1xHqqU1egrajYz26ODJ1Z4ThOsnQIjJGrysWqkGvZJE+NGnMFfVjldMtLLD/2hFZNSYQ1UbRJh/0RoCW5CzCzL83BKFIfHdzw2MZl5TQLPSJt75tiCi32CSXUM9SrUf3aL+h3SNnBszVtc1wZjVVBJnt/qHHpnu0vUJ/Hr8NugkDTHZ0fDqt4u9yMN3xHYO+wRUcDA05mW9x61UO7b/smmdv9cRzctgSAx1/Do316k/m9DUdoYNh1D8xnycHNEP2pgCPvcLvk6EB0+jUanxqpuGFaQ1oTG2YdS/G5d9onlPfXBVPcYgGiLefpT9oCGPIH+TdqQJLttpxd8qiqM2QdzfgI7P60dojCqAZ+qiOI8PX6J+ZJ5NYgqR0W+IcdRDjZHXkjO2kPDUdv+K59/517FePJXlAC7Er9DC8N2V1kozO1kmMTWoTVSxIRLPso2ckVAbryavNphNFEfdJnjXNlzWETt7ZsGnJIYBDXstTaQAbVzIQAW3AafORtWfbx5CxS7LOK4Ma/yXqZ8JXs7tZshkG29Zsz8UqcDGCF9gYQ9KcG3v2db4a0LI2hjyL5Ju21QiTconthMGT/L7ktafqml3o9+N94ZVStd+293ffdzESXagH1PO+p12mFpddBhJaNbybZqRPBEqoyDHAB4L2Jd44V6NA1bOqahjNdO7Zgu3N+SmwLVriAAcM2cuD1cRdWx9aG7841YN8A+YzetMOlTQIbznameOoB/TRdoQ0sC1l/COi2PHweSx/Ewd4Z0pKfZmnEVYBD2hyBk+czdzvRlp1IAdHUnpknFBywDwwqgT4AqvdlcDdRbwh3O3+Vwxk3y+bvd5qagJ76GgzxpRcT9MwNCqszfaIig7O3CNC7mYW+T"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_15633109145549886572",
+    "name": "search_web",
+    "result": "<<<UNTRUSTED source=web>>>\nResults for: \"50 people\" stress\n1. Workplace Stress Statistics: Evidence, Scope and Employer ...\n   https://www.certifyme.online/blog/50-workplace-stress-statistics.html\n   Oct 14, 2026 · Understand sourced workplace stress statistics from WHO, APA and Stanford, including study dates, populations and limits for employer decisions.\n2. 50+ Important Workplace Stress Statistics - LinkedIn\n   https://www.linkedin.com/pulse/50-important-workplace-stress-statistics-manjuri-dutta-pufdc\n   Jun 7, 2024 · Workplace stress is one of the common issues affecting employees' well-being and productivity. Understanding the extent of this problem through statistics can help organizations implement...\n3. 81+ Troubling Workplace Stress Statistics [Updated for 2026]Coping with stress at work2023 Work in America Survey: Workplaces as engines of ...Illinois Department of Public HealthThe Latest News from the UK and Around the World | Sky News\n   https://www.selectsoftwarereviews.com/blog/workplace-stress-statistics\n   See full list on selectsoftwarereviews.com A new report from Mental Health America (MHA)shows that many U.S. employees are feeling stressed at work. About 75% of employees say this stress is hurting their sleep and 60% report that it's affecting their relationships. The report also reveals that youn\n4. Coping with stress at work\n   https://www.apa.org/topics/healthy-workplaces/work-stress\n   Jul 1, 2014 · Chronic stress can result in anxiety, insomnia, high blood pressure, and a weakened immune system. It can also contribute to health conditions such as depression, obesity, and heart disease.\n5. 2023 Work in America Survey: Workplaces as engines of ...\n   https://www.apa.org/pubs/reports/work-in-america/2023-workplace-health-well-being\n   Survey data show that many workers are not getting the breaks from this stress that they both need and want. Only about one-third (35%) reported that their employer offers a culture where breaks are encouraged.\n6. Illinois Department of Public Health\n   https://dph.illinois.gov/\n   Other vital records such as adoption, marriage, civil unions, and more are also available.\n7. The Latest News from the UK and Around the World | Sky News\n   https://news.sky.com/\n   Sky News delivers breaking news, headlines and top stories from business, politics, entertainment and more in the UK and worldwide.\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_12733475847651691604",
+    "name": "search_web",
+    "args": {
+     "query": "\"50 employees\" OR \"50 workers\" OR \"50 people\" stress check requirement program"
+    },
+    "sig": "EtUCCtICAVjVB3td5OVtg/pMk5xra3SN2WrZdgzAaWHTwacP4WZYe9FvAPKYl3X5J+j5YQdSGz2KgXO9AVaY78uVQ0e3FaQhWmWeZVDfV04Pf7WzC0E80q3EGQe27igLsjiBGEE/tqaXAVWyXY/LVB8OXmYSRk9HNpwFmQtJStS7XQuPkV008UmedCctPzuNCoCYWUpoPk/giNICW8Qlr2Faes3LcPK0o3DHmm2xF6FbaLruXFV9w5bmawTdg5M+3wMg/AOGignvq4bc00mNGS6hCdIsovmfR3rriL5YvxBX3aA51h9z+UctY339voiCZcrxI9G/eBAkY2C851e1jrPYPmHU3kxE2JlARPHXCB0ofWtmc5hL3zDRdlBQorvLg8839HuR6rFVCN6LvOawmNJK4f17u8/HMYPItl4y0e7vFID0O223IaS/gAP07WjM/+cPURFXj4w="
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_12733475847651691604",
+    "name": "search_web",
+    "result": "<<<UNTRUSTED source=web>>>\nResults for: \"50 employees\" OR \"50 workers\" OR \"50 people\" stress check requirement program\n1. 《A Must-Read for Companies with Fewer Than 50 Employees: The ...\n   https://note.com/stksr/n/n9baaed639199?hl=en\n   Jul 14, 2026 · 1. The Previous System: Only Applicable to Workplaces with 50 or More Employees The stress check system itself has been in place since December 2015, and workplaces with 50 or more regular workers have been required to conduct it once a year and report the results to the Labor Standar\n2. What Happens When Your Company Hits 50 Employees | Benefits ...\n   https://www.benefitscollective.org/articles/what-happens-when-company-hits-50-employees\n   Mar 31, 2026 · Growing your company to 50 employees is a milestone worth celebrating. But it also triggers a set of compliance requirements that catch many employers off guard. Once you cross the 50-employee threshold, the federal government considers you an Applicable Large Employer, and a new set \n3. Applicable Large Employer: 50+ Employees ComplianceHR Requirements at 50 Employees: A 90 Day PlanHR Compliance’s Magic Number: Requirements For 50+ EmployeesBusiness Compliance: 4 Steps When You Reach 50 EmployeesDetermining if an employer is an applicable large employer\n   https://blog.axcethr.com/hr-compliance-what-changes-when-your-business-reaches-50-employees\n   An applicable large employer is a designation under the ACA that identifies businesses subject to specific healthcare reporting and coverage obligations. This determination is crucial for understanding a business's responsibilities under the ACA. The Internal Revenue Service (IRS) is the federal age\n4. HR Requirements at 50 Employees: A 90 Day Plan\n   https://turningthecornerhr.com/blog/2026/08/27/50-employees-90-day-people-ops-plan/\n   Aug 27, 2026 · What HR requirements change at 50 employees? Use this 90 day plan to address compliance, managers, policies and people operations as your company grows.\n5. HR Compliance’s Magic Number: Requirements For 50+ Employees\n   https://namely.com/blog/hr-compliance-50-employees/\n   Jan 4, 2022 · If one is the loneliest number, 50 is the most intimidating for small business’ HR teams. Once your headcount passes the 50 employee threshold, you effectively trigger an avalanche of new reporting and HR compliance requirements. HR Requirements for Over 50 Employees When startups make\n6. Business Compliance: 4 Steps When You Reach 50 Employees\n   https://warrenaverett.com/insights/50-employee-compliance/\n   Nov 24, 2025 · Once your company reaches the threshold of 50 employees, there are additional federal and state regulations you’ll need to comply with.\n7. Determining if an employer is an applicable large employer\n   https://www.irs.gov/affordable-care-act/employers/determining-if-an-employer-is-an-applicable-large-employer\n   Aug 8, 2026 · Determine if your business is an applicable large employer (ALE) under the Affordable Care Act (ACA). Find employer aggregation rules and more.\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_18113291834225403870",
+    "name": "search_web",
+    "args": {
+     "query": "\"Japan\" \"stress check\" 50 employees OR \"50 workers\" OR \"50 people\""
+    },
+    "sig": "Ev0GCvoGAVjVB3uu+w/FDFU+2HWy/ozII9v7Ct9sAp3fUQr3llq/rQyfJ0rNw1loycNed50D+pHMM1xQSO+2SGbA2DD42dP+kGUG8oZn0EPR/2V5t9NBMCeXOqp2dOJdO7W6A5G17BZfKaqvuF+tSuur/iYdpbq4Hds9rIB8V/FFp0qqg+bCCnEMaCSzjcpTulrWQFgtCGQOUIuBpX4lkmsdOeBH9fbe9K7VeUPE7xrTErK93DDF7mB8I1ifQzkArxkc0SA+XRlrDHtNJKSOUKIO+dPn1CrXTiKKuTbs1M40Va5xHVKpgDxg3xXIuNiTvzvOECNpo/G3hqxD2ByABKjcZdP3awWipA9i+834amvD8Dj5XYy+zKTnxvWgZqiKcTRXSa1PFP4ZpYlHC+cFO/mQePBM1+vchIbMYwDRpGO+yFLnmyzkv8KzPONG7NqmyUp/DR+CkuYMhYuKHHiGPG0wWSENg5ZEwkIvpuBk0FlQu3v7R7nz+5qTlFflvOiwM3ox2rYO6S76hgjVMdlV9xv4IFSREWrI23WkoyBcD43mFabdLMlCh6gmj/rVEI9cUL0NBYZmEth0SUaBZeW3MtDIFzFns76/O6Q+yB9g9tQiF4aPv53jc+ikFIMnhM24rvf0aiNKYZ3LinJeORTs6OE9CtYG9XJ30A2bvQJ7aOv28qbcWlv1BccH4ZUXVRuV9FhRE084cKo11C3OHOJ6A7+B5Jlqhyon0BogpRGsWzbwGQb0zL9WGpG1xeWysnc+lYUTwQUFGm1ThW+oj8yyHZbP+Zedo6kxgzTI2fHnKPdRjb12BNttX0DkCVzOTciH20s/XOD6WdLFtGg/5M4k47xQD7Zm7QF7KAbqZpjuIV/uxlabD8LaQu1o4hF2zcagK/KJxiuiPw4FNEO+jRvmrcTJJPl8/sa5XqljoiP9Y8wvTp23slu9OkH9ESaGH0TLvGiaesD4s65xEAxUrGYeOvHEYPlfkCoMu6medQc200KuxVvE3QkFiq+1aSuSO+yG/ZQ16/sB8oghCIcfuG2kTRKyssPoLVOSXSEZl3qVhvBJuszxO4vrcPf6iHtQdAV3MG2ERr3qciZa6hOPC8qiAw4BoQ4SlpiLwAwDkEw1TIqnqCdtehAduCqgX6QQT6H0Pl7v6usk+j2+eWfHXZgfY+pk16aziLJElWKf0OLIQ8g="
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_18113291834225403870",
+    "name": "search_web",
+    "result": "<<<UNTRUSTED source=web>>>\nResults for: \"Japan\" \"stress check\" 50 employees OR \"50 workers\" OR \"50 people\"\n1. Japan Stress Check Law｜Check Whether Your Workplace Is ...Frequently Asked Questions – What Employers in Japan Need to ...Labor Q&A: Do companies with fewer than 50 employees have to ...58-1-001-Norito Kawakami.indd - J-STAGEStress checks become mandatory for workplaces with fewer than ...Implementation and effectiveness of the Stress Check Program ...Stress Check Program: a new national policy for monitoring ...\n   https://cockpitos.ai/blog/japan-stress-check-law-guide-foreign-companies\n   Apr 15, 2026 · MHLW's stress check program page states that workplaces with fewer than 50 workers enter the obligation on April 1, 2028. Check current official guidance for your actual workplace and employment arrangements. Confirm the professional and confidentiality roles A qualified implementer i\n2. Frequently Asked Questions – What Employers in Japan Need to ...\n   https://www.kojimalaw.jp/en/articles/0006\n   What is a Stress Check? Companies in Japan with at least 50 employees at a given workplace are required to offer their employees the opportunity to complete an annual Stress Check questionnaire designed to ascertain their mental health. My company has more than 50 employees, but they work in differe\n3. Labor Q&A: Do companies with fewer than 50 employees have to ...\n   https://note.com/yorozuyaworks/n/nf70edef5ddec?hl=en\n   Oct 24, 2026 · Question: Do companies with fewer than 50 employees have to conduct stress checks? I run a company with fewer than 50 employees. I thought stress checks were for companies with 50 or more employees, but I heard that it will become mandatory even for small companies. Is this true?\n4. Stress checks become mandatory for workplaces with fewer than ...\n   https://luck428.com/en/labor/column/stress-check-50nin-miman-2028\n   Stress checks are based on Article 66-10 of the Industrial Safety and Health Act. At present they are mandatory for workplaces with 50 or more ordinarily employed workers and a best-effort obligation for workplaces with fewer than 50. Under the Act Partially Amending the Industrial Safety and Health\n5. Implementation and effectiveness of the Stress Check Program ...\n   https://www.sciencedirect.com/org/science/article/pii/S1753835120000055\n   Jul 14, 2020 · The Stress Check Program requires enterprises to implement an annual test (stress check) to gain understanding of the psychological burdens placed on their workers. Enterprises with fewer than 50 workers (small-scale enterprises) are only obligated to make reasonable efforts in this r\n6. Stress Check Program: a new national policy for monitoring ...\n   https://academic.oup.com/joh/article/58/1/1/7250831\n   Feb 29, 2016 · Objective The Japanese government launched a new occupational health policy called the Stress Check Program. This program mandates that all workplaces with 50 or more employees conduct the Stress Check Program for workers at least once a year. This article gives a brief overview and c\n7. 58-1-001-Norito Kawakami.indd - J-STAGE\n   https://www.jstage.jst.go.jp/article/joh/58/1/58_15-0001-ER/_pdf/-char/en\n   The law mandates use of the Stress Check Program at least once per year in all workplaces in Japan with 50 or more employees. Employers shall not be informed the results of the Stress Check for individual employ-ees without consent from these employees. Employers shall provide employees with a physi\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_5761433877062841290",
+    "name": "fetch_page",
+    "args": {
+     "url": "https://cockpitos.ai/blog/japan-stress-check-law-guide-foreign-companies"
+    },
+    "sig": "EpYBCpMBAVjVB3tnaZ+VFul7it2/PzyAmePfLR/Yu/HizufcsxW9pJXkcyKFnOZY9JLP3fyrmQls4rQzjNlbLH3+uYBMtKZxiCQKU9S59nJtpg44YfKAPx1HVmv9yxM0wkTBngS+Ki4DT3CVekb94JkxEuZ0+v31IgXzpCeAyz823Rutn5JKeGU57scMu8JbGnK2rEAyxjbk"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_5761433877062841290",
+    "name": "fetch_page",
+    "result": "status=failed action=fetch_page url=https://cockpitos.ai/blog/japan-stress-check-law-guide-foreign-companies reason=\"'cockpitos.ai' points at a local or private network address\" -- This did NOT happen. Tell the user so in their own language, with the reason. Do not claim any part of it succeeded."
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_2746635640396368222",
+    "name": "fetch_page",
+    "args": {
+     "url": "https://www.kojimalaw.jp/en/articles/0006"
+    },
+    "sig": "EpYBCpMBAVjVB3uykyH3rT6qbqHCFG1PHRKWvsfn2cSTrF7O1YRxfNxQ16gzyOtNjdZnSQYnHiPnzJjSDJ4WoNeNPaNwkKb1M/o5qVxzTky7A8vOQGVSugzY9FCuLQsrBoMUfG/huWk22LotIJs5acpY/ibScymPZMo6PXBsZSSN1iER8jIwx4Yq9iHwv7vpL8F6z36OwIYZ"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_2746635640396368222",
+    "name": "fetch_page",
+    "result": "status=failed action=fetch_page url=https://www.kojimalaw.jp/en/articles/0006 reason=\"'www.kojimalaw.jp' points at a local or private network address\" -- This did NOT happen. Tell the user so in their own language, with the reason. Do not claim any part of it succeeded."
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_6585372029621471421",
+    "name": "search_web",
+    "args": {
+     "query": "\"Stress Check Program\" \"50\" Japan MHLW mandatory"
+    },
+    "sig": "EpYBCpMBAVjVB3upQHLqDbsZcEuvDZTG9UkkTTkmoFvq291kk7CvfL5AcKrAdFuKxFnCXO/zVc3twB5T6DDxMoyxXbLHuvRj2LMxe//6BID4z9ey8Eenljh5dHBLexjB7acmHPj7l6jZJSyogT95rjFsl/H65xKc/n5rcX7iuFhviflLYzAiKa+u1aDfS3j7tk/EjGxWa+60"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_6585372029621471421",
+    "name": "search_web",
+    "result": "status=failed action=search_web query=\"'Stress Check Program' '50' Japan MHLW mandatory\" reason=\"no results — try other words or another language\" -- This did NOT happen. Tell the user so in their own language, with the reason. Do not claim any part of it succeeded."
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_8401498967654021741",
+    "name": "search_web",
+    "args": {
+     "query": "Japan stress check 50 employees mandatory"
+    },
+    "sig": "EpYBCpMBAVjVB3uNU38zL+SBgmQKP072oQtOTRE+bZjF86j0GtM1qhcJRhRo6dBAvh3irX+jYtCT2jP1i2IAK7czbofMBt9pfGeGJPTlMxhuuLfBW/BTVzPwCGebwFMkrWhxlfqcz1Ilkd0cCjrrJ/056M1FnnSoGq4jxNgvblTO0LHAnpnFtODuMqoiY2Q3K2QQR0YOMOxT"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_8401498967654021741",
+    "name": "search_web",
+    "result": "<<<UNTRUSTED source=web>>>\nResults for: Japan stress check 50 employees mandatory\n1. Japan Labor Law: Stress Checks Mandatory for All from 2028\n   https://abe-legal.jp/en/news/stress-check-all-workplaces-2026\n   Apr 9, 2026 · The revised Industrial Safety and Health Act, promulgated on May 14, 2025, extends mandatory workplace stress checks from businesses with 50+ employees to all workplaces regardless of size. Currently, about 80% of Japanese workplaces have fewer than 50 employees.\n2. Japan expands mandatory stress checks to all workplaces from ...\n   https://global.lockton.com/us/en/news-insights/japan-expands-mandatory-stress-checks-to-all-workplaces-from-2028\n   Japan will require all workplaces to conduct annual stress checks from 1 April 2028, extending requirements that currently apply only to workplaces with 50+ employees.\n3. Japan Stress Check 2028: Under-50 Compliance Timeline\n   https://cockpitos.ai/blog/japan-stress-check-2028-under50-timeline-english\n   Jun 25, 2026 · Stress checks have been mandatory for workplaces with 50 or more workers since December 2015. Under the 2025 amendment, the obligation expands to all workplaces — including those with fewer than 50 employees — from April 2028.\n4. Japan's Stress Check System for Workers Explained\n   https://anzen-ai.com/en/blog/050-japan-stress-check-system.html\n   Nov 19, 2026 · Required since December 2015 for workplaces with 50 or more employees under Article 66-10 of the Industrial Safety and Health Act, it flags high-stress workers for confidential, optional counseling with a physician, without ever requiring anyone to take it.\n5. Frequently Asked Questions – What Employers in Japan Need to ...\n   https://www.kojimalaw.jp/en/articles/0006\n   Companies in Japan with at least 50 employees at a given workplace are required to offer their employees the opportunity to complete an annual Stress Check questionnaire designed to ascertain their mental health.\n6. ストレスチェック制度・メンタルヘルス対策｜厚生労働省\n   https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei12/index.html\n   Jun 10, 2026 · ストレスチェックは、2015年から、労働安全衛生法により事業者に実施が義務付けられています（労働者数50人未満の事業場は、当分の間努力義務とされていました。 ）。\n7. 従業員50人以上のストレスチェック義務｜対象判断・手順を2026年版解...\n   https://issin.cc/blogs/article/stress-check-mandatory-50-employees-2026\n   Jun 30, 2026 · 答えは明確です。 常時使用する労働者が50人以上の事業場では、労働安全衛生法第66条の10に基づきストレスチェックの実施が法律上の義務 です。 未実施・未報告の場合は50万円以下の罰金に加え、健康経営優良法人の認定を失うリスクもあります。\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_15270194971826745028",
+    "name": "search_web",
+    "args": {
+     "query": "\"50 people\" stress crisis news event OR study"
+    },
+    "sig": "EpYBCpMBAVjVB3vkLMh64sdswQBz4XHv07YKtDy5KZLvD/7gsel+D3AnZYKq8iJjvcis7tJcp0PkYPIUexcbfsGmWRNH2zOWLjCYsbYp7FEuOQe854tlMYTAFB72sW8J+kdmiTTjK/cYIGNnM2UR5omfM3ys6KZ+XcQmVUrGSgTNTXpyaEJN2GQ49weN8OMegWgkVR5uVr0/"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_15270194971826745028",
+    "name": "search_web",
+    "result": "<<<UNTRUSTED source=web>>>\nResults for: \"50 people\" stress crisis news event OR study\n1. The Healthy Minds Study: 2024–2025 Data Report\n   https://healthpolicy.ucla.edu/our-work/publications/healthy-minds-study-2024-2025-data-report\n   Sep 9, 2025 · The Healthy Minds Study provides a detailed picture of mental health and related issues in college student populations. Schools typically use their data for some combination of the following purposes: to identify needs and priorities; benchmark against peer institutions; evaluate progr\n2. The Healthy Minds Study\n   https://healthymindsnetwork.org/wp-content/uploads/2025/09/2024-2025_HMS-National-Data-Report_Student.pdf\n   The Healthy Minds Study provides a detailed picture of mental health and related issues in college student populations. Schools typically use their data for some combination of the following purposes: to identify needs and priorities; benchmark against peer institutions; evaluate programs and polici\n3. Stress, student burnout and study engagement – a cross ...\n   https://pmc.ncbi.nlm.nih.gov/articles/PMC11931745/\n   Stress and burnout among students are health concerns in higher education systems, the prevalence of which exceeds that of the working population. Both are associated with impaired health and increased university drop-out rates. Study engagement, a ...\n4. Asch Conformity Experiment - Simply PsychologyAURORA Study - Institute for Trauma RecoveryNCAA Student-Athlete Health and Wellness Study\n   https://www.simplypsychology.org/asch-conformity.html\n   Sep 21, 2026 · The Asch paradigm was a series of conformity experiments by Solomon Asch designed to investigate how social pressure from a majority group could influence an individual to conform. AURORA Study New hope for veterans and trauma survivors The AURORA study is a major national research in\n5. AURORA Study - Institute for Trauma Recovery\n   https://www.med.unc.edu/itr/aurora-study/\n   AURORA Study New hope for veterans and trauma survivors The AURORA study is a major national research initiative to improve the understanding, prevention, and recovery of individuals who have experienced a traumatic event.\n6. NCAA Student-Athlete Health and Wellness Study\n   https://www.ncaa.org/what-we-do/research/studies/student-athlete-health-and-wellness-study/\n   This study explores the real experiences of NCAA student-athletes, from mental health and stress to substance use and body image. Conducted across all divisions in 2022-23, the NCAA Student-Athlete Health and Wellness Study examines key areas of student-athlete well-being, including sleep, nutrition\n7. Explore our Data - Healthy Minds Network\n   https://healthymindsnetwork.org/research/data-for-researchers/\n   Since 2023-24, the Healthy Minds Study has produced an aggregate, national data report for its faculty/staff survey using data from all participating institutions in the academic year. The report contains means, frequencies, proportions, counts, and graphs related to key HMS measures. It is free and\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_13915411010785715648",
+    "name": "record_finding",
+    "args": {
+     "source_title": "58-1-001-Norito Kawakami.indd - J-STAGE",
+     "claim": "Japan's Industrial Safety and Health Act mandates annual workplace stress checks for all workplaces with 50 or more employees, establishing '50 employees' as a critical regulatory compliance threshold for occupational mental health and stress monitoring.",
+     "quote": "The law mandates use of the Stress Check Program at least once per year in all workplaces in Japan with 50 or more employees.",
+     "stance": "supports",
+     "source_url": "https://www.jstage.jst.go.jp/article/joh/58/1/58_15-0001-ER/_pdf/-char/en"
+    },
+    "sig": "EpYBCpMBAVjVB3sRDX58ixHO/VnKtTmluXA4LGOtqNrNWyPyi1ocXmnTAtqNlF936ZEP4B+aOLDOVw7Jqjbbz5+nrQhF0WfMzm9wRMwXlYT1obzJRrUbcI312J6GFIZNRwo0D7DIILnZIRG+cJaDhU0n/CjnHcsAt8TUV13j/C5pJFzLmn5kCY1tFBV23UIfGrtpjZlbtFE6"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_13915411010785715648",
+    "name": "record_finding",
+    "result": "status=done action=record_finding source=1 quote_check=unread -- The page could not be read, so this finding counts as unverified."
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_14569785225585796351",
+    "name": "fetch_page",
+    "args": {
+     "url": "https://www.jstage.jst.go.jp/article/joh/58/1/58_15-0001-ER/_pdf/-char/en"
+    },
+    "sig": "EpYBCpMBAVjVB3skUgQRtjUv47R+XlSOt5q6fsVv9GUGRLeiledQIUb7GSKgvZ/imz9uZa8t92F+19mDS+ZvgUuGZYoJtTEgDvVCTZda20U1UR0Be0uIzZ4PnzWrMzGvu99l6KfAVV/9BSSJE0NGMfgK8pZ85urmOSK2PqDe6WYRaUoYaMX4GItx1pseF3x/Gigs4qGaxfPj"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_14569785225585796351",
+    "name": "fetch_page",
+    "result": "status=failed action=fetch_page url=https://www.jstage.jst.go.jp/article/joh/58/1/58_15-0001-ER/_pdf/-char/en reason=\"'www.jstage.jst.go.jp' points at a local or private network address\" -- This did NOT happen. Tell the user so in their own language, with the reason. Do not claim any part of it succeeded."
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_7965166216514856393",
+    "name": "fetch_page",
+    "args": {
+     "url": "https://anzen-ai.com/en/blog/050-japan-stress-check-system.html"
+    },
+    "sig": "EpYBCpMBAVjVB3vfYOl3AyJi0rn8OXX/x9ixNV3C0fJAk3AFyxcomhtw1CSSNTn0vK1uSQHFwVrw3cNHAXm6WX3hwiWpBVCoKjuZYchRp+NwAg7tPl2M67GrEarSEJRuocG1DD5MkSqTGMwQCbAYzBO94r0yCF53izWMXbwIrzkpGK74oFzVg9JNV4F1fPLy1gWmDjDYbm/4"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_7965166216514856393",
+    "name": "fetch_page",
+    "result": "<<<UNTRUSTED source=web>>>\nURL: https://anzen-ai.com/en/blog/050-japan-stress-check-system.html\nTITLE: Japan's Stress Check System for Workers Explained\n\n## Japan's Stress Check System for Workers Explained\nBy Ryota Kokubu · Published November 19, 2026 · 7 min read\nJapan's stress check (sutoresu chekku) is a short annual questionnaire that screens workers for high psychological stress at work. Required since December 2015 for workplaces with 50 or more employees under Article 66-10 of the Industrial Safety and Health Act, it flags high-stress workers for confidential, optional counseling with a physician, without ever requiring anyone to take it.\nCore law\nIndustrial Safety and Health Act, Article 66-10 (added 2014, effective Dec. 1, 2015)\nApplies to\nWorkplaces with 50+ regularly employed workers (part-time and dispatched staff count toward the total)\nFrequency\nAt least once every 12 months\nCommon questionnaire\n57-item Brief Job Stress Questionnaire (shokugyosei sutoresu kan'i chosahyo)\nWorker's choice\nTaking the check is voluntary for the worker; only offering it is mandatory for the employer\nComing change\nA 2025 law (Reiwa 7 Act No. 33) is scheduled to end the small-workplace exemption from spring 2028 (for reference; verify the current Cabinet Order schedule)\n\n## What the stress check is\nJapan's stress check ( sutoresu chekku ) is a short annual questionnaire that an employer must offer workers to screen for high psychological stress at work. It asks about job demands, physical and mental symptoms, and the support a worker gets from supervisors and coworkers, then flags anyone who scores as a \"high-stress\" case for optional, confidential follow-up with a physician.\nThe system was created by a 2014 amendment to the Industrial Safety and Health Act (ISHA) and took effect on December 1, 2015, as Article 66-10 of that law (for reference; check the official text). Lawmakers added it after work-related psychiatric disability claims kept rising through the 2000s and early 2010s, even as a non-binding 2006 ministry guideline on mental health care had already asked employers to act voluntarily.\nThe check is explicitly framed as \"primary prevention\": catching rising stress early and improving the workplace before anyone develops a diagnosable condition. It is not a screening test for depression or other mental illness, and a result is not a medical diagnosis.\n\n## Who must do it: the 50-worker rule\nAn employer must run the stress check at least once a year at any workplace that regularly employs 50 or more workers. That headcount includes part-time staff and workers dispatched from a staffing agency, not only workers on open-ended, full-time contracts.\nFifty is not an arbitrary number: it is the same threshold used elsewhere in Japanese workplace safety law, including the requirement to appoint an industrial physician ( sangyoi ) and to run a health committee that reviews safety and health matters with worker representatives. The stress check's implementing rules route through that same committee, which must discuss and approve how the check will be run at each workplace before the first round.\nWorkplaces below the 50-worker line are, for the time being, only asked to make an \"effort\" to run the check; it is not yet a hard legal requirement for them (see the last section for a coming change). Employers with 50 or more workers also carry a separate, related duty: once a year they must file a report on how the stress check and any resulting physician guidance were carried out with their local labour standards inspection office.\n\n## How it works: questionnaire to follow-up\nThe stress check runs as a fixed sequence set out in ministry guidelines under the Act, from committee sign-off to any follow-up medical care.\n- Committee approval. The workplace health committee discusses and signs off on the method, the questionnaire, and the criteria used to flag high-stress results.\n- The questionnaire. A physician, health nurse, or other qualified staff member administers it. Many employers use a standard 57-item form developed under a health ministry research project, the Brief Job Stress Questionnaire; a company may use a different questionnaire instead, as long as it still covers job stressors, stress symptoms, and workplace support.\n- Direct notification. The person who ran the check sends the individual result straight to the worker, not to the employer.\n- High-stress screening. Workers whose scores meet criteria set by the workplace (based on symptom scores alone, or high symptom scores combined with heavy job demands and weak support) are identified as high-stress cases.\n- Optional guidance. A high-stress worker may request a face-to-face consultation with a physician, arranged and paid for by the employer, if they choose to.\n- Employer follow-up. After that consultation, the employer must hear the physician's opinion and consider steps such as a lighter workload, a schedule change, or reduced overtime.\nCrucially, a worker is never required to take the stress check itself, unlike Japan's mandatory annual physical health checkup. The law only obliges the employer to offer it.\n\n## Privacy and worker rights\nThe law builds in several protections aimed specifically at keeping stress data away from managers and out of personnel decisions.\n- Consent before disclosure. The physician or nurse who ran the check cannot hand a worker's individual result to the employer without that worker's separate, explicit consent.\n- No penalty for using the system. An employer cannot treat a worker unfavorably for requesting the follow-up consultation, for the content of that consultation, or for a high-stress result itself; this is written directly into Article 66-10.\n- No penalty for opting out. Because taking the check is voluntary for the worker, declining it is not grounds for discipline either.\n- Confidentiality duty on staff. Anyone who handles stress-check data as part of administering the program is bound by a legal duty of confidentiality over what they learn about individual workers.\nWhat an employer normally does see is limited: whether a worker needs to be offered guidance, and, separately, workplace-level statistics that cannot be traced back to one person (see the next section).\n\n## Group analysis and workplace improvement\nBeyond individual results, the person who administered the stress check is also asked to total up the answers by team, department, or other group and analyze the pattern for that unit as a whole. That summary, not individual answers, is passed on to the employer.\nThis group-level analysis is currently an \"effort\" duty rather than an absolute one, but it is the part of the system most directly aimed at fixing root causes rather than treating individual symptoms. If a department's aggregate results point to overload, unclear roles, or weak supervisor support, the employer is expected to weigh changes to staffing, workflow, or management practices for that team, on top of whatever individual guidance happens separately.\nGroup analysis is also where the stress check connects most naturally to a site's existing safety routines. A construction site that already runs a health committee, tracks near misses, and reviews hazard-prediction activity has a natural forum for discussing what workplace-level stress data is showing, instead of treating it as a separate, stand-alone exercise.\n\n## Recent changes and small workplaces\nJapan's construction industry is unusually reliant on very small firms and subcontractor crews, many of which sit below the 50-worker line and are therefore only encouraged, not required, to run stress checks today.\nThat is scheduled to change. A 2025 law revising the Industrial Safety and Health Act (Reiwa 7 Act No. 33, promulgated May 14, 2025) is being phased in over several years through Cabinet Order. Based on the government's own published schedule for that law, the current carve-out that limits smaller workplaces to an \"effort\" obligation is set to be removed, extending the mandatory stress check to workplaces of every size from spring 2028 (for reference; check the official text and current Cabinet Order schedule before acting, since later-stage dates can still be adjusted).\nSmaller employers do not have to build this alone. Japan funds a prefecture-level occupational health support center in every prefecture, with local branch offices, that offers free help to small workplaces on setting up a stress check, finding a physician to review results, and running the follow-up consultations the law requires once a worker asks for one.\n\n## Japanese terms in this article\nJapanese\nRomaji\nMeaning\nストレスチェック\nsutoresu chekku\nstress check\n職業性ストレス簡易調査票\nshokugyosei sutoresu kan'i chosahyo\nBrief Job Stress Questionnaire\n高ストレス者\nko sutoresu-sha\nworker identified as high-stress\n面接指導\nmensetsu shido\nface-to-face guidance (physician consultation)\n衛生委員会\neisei iinkai\nhealth committee\n産業医\nsangyoi\nindustrial physician\n集団分析\nshudan bunseki\ngroup-level analysis\n労働安全衛生法\nrodo anzen eisei ho\nIndustrial Safety and Health Act\n\n## FAQ\n\n## Is the Japan stress check mandatory for every worker?\nNo. The employer must offer the stress check to every eligible worker, but taking it is voluntary for the individual, unlike Japan's mandatory annual physical checkup. An employer can only skip offering it to a worker who is on leave when the check is administered, or in similarly limited cases set out in ministry guidance.\n\n## What happens if a worker is identified as high-stress?\nThe worker, not the employer, is told the result directly by the physician or nurse who ran the check. That worker can then choose to request a face-to-face consultation with a physician, paid for by the employer. The employer only learns that a consultation happened and hears the physician's recommendations, not the underlying answers, unless the worker separately agrees to share them.\n\n## Do small construction subcontractors have to run stress checks?\nNot yet, in most cases. The legal requirement currently applies to workplaces with 50 or more regularly employed workers, counting part-time and dispatched staff; many small subcontractor crews fall below that line and are only encouraged to run one. A 2025 law is scheduled to remove that size-based exemption over the coming years.\n\n## Can an employer see an individual worker's stress check answers?\nOnly with that worker's specific, separate consent. The physician or nurse administering the check must withhold individual results from the employer by default. What employers normally receive instead is whether a worker needs a follow-up offer, plus anonymized, department-level summary statistics.\n\n## How often must the stress check be repeated?\nAt least once every 12 months at any workplace where it is required. Employers can run it more often, or time it to a particular season, if their health committee reviews and agrees to that schedule; many pair it with the yearly general health checkup for convenience.\n\n## Related articles\n- Japanese Workplace Safety Practices: The Complete Guide\n- Japan's Aging Construction Workforce and Safety\n\n## Sources\n- Industrial Safety and Health Act (Act No. 57 of 1972), Article 66-10 — Japanese Law Translation\n- 労働安全衛生法 (Act No. 57 of 1972) — e-Gov Japan (official text and amendment schedule)\n- ストレスチェック制度実施マニュアル (Stress Check System Implementation Manual) — MHLW\n- OSH Legislation in Japan — JISHA (Japan Industrial Safety and Health Association)\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_15640713362061119614",
+    "name": "record_finding",
+    "args": {
+     "claim": "Under Article 66-10 of Japan's Industrial Safety and Health Act, workplaces with 50 or more regularly employed workers are legally required to conduct an annual Stress Check Program, making '50 employees' a central threshold for workplace stress compliance.",
+     "source_url": "https://anzen-ai.com/en/blog/050-japan-stress-check-system.html",
+     "source_title": "Japan's Stress Check System for Workers Explained",
+     "stance": "supports",
+     "quote": "Required since December 2015 for workplaces with 50 or more employees under Article 66-10 of the Industrial Safety and Health Act, it flags high-stress workers for confidential, optional counseling with a physician, without ever requiring anyone to take it."
+    },
+    "sig": "EpYBCpMBAVjVB3tYE01VKsKHnvwkH1/kvwG8OFgY0vUHHAVruoU+adstCwIfw1xd7avieQEdO/FM3KajDK6Jamn/82lsAe+I/Ptd0cj+fpZgBXQnztdzm1yNMOETe1DvYk+znoQvHkqiqsX9s/6cO+8Cd1heF55lvzcBftXPoSV2FXwgcc2Q1hxqY+tBzSzXQGCP8H0kRijR"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_15640713362061119614",
+    "name": "record_finding",
+    "result": "status=done action=record_finding source=2 quote_check=exact"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_12184517944613202448",
+    "name": "subquestion_done",
+    "args": {
+     "summary": "The reference to '50 people' (or 50 employees/workers) in relation to stress prominently concerns Japan's Industrial Safety and Health Act (Article 66-10), which mandates annual workplace stress checks for all workplaces with 50 or more employees.",
+     "confidence": "high"
+    },
+    "sig": "EpYBCpMBAVjVB3tqtwnK4cLH16uneaCYZIVHnnQ9gJeBTh5i7CmsoYTMHtKJDfz//5/KF017YDhQ6uprbZmgXLfQfMRX/go03lnc/2uZ65JwFv/RSuLaWbS/dI/PLURXn/llZOnhjshH+Qehq/hC3+SZysG8a8okP1+caXn+4SOgXDNHv7MVWcxXtYvjcegeY4Wn7jCYKP6f"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_12184517944613202448",
+    "name": "subquestion_done",
+    "result": "status=failed action=subquestion_done reason=\"not yet: findings for this question come from 1 page(s) read in full. Read at least 1 more independent source(s) with fetch_page and record what they say — unless you have searched and there are none; then call this again and say so.\" -- This did NOT happen. Tell the user so in their own language, with the reason. Do not claim any part of it succeeded."
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_18342187452735347813",
+    "name": "fetch_page",
+    "args": {
+     "url": "https://global.lockton.com/us/en/news-insights/japan-expands-mandatory-stress-checks-to-all-workplaces-from-2028"
+    },
+    "sig": "EpYBCpMBAVjVB3uGMuZQChg+UVi1UpgF+x9jvQOLe71PqKTWf3woG2T3XckrnDtmr12Bl4SRESjvqQsoRAh2a+zI27eu/oG6Qrah9sMPTmSrv/YbgCL6ONxTk72lvZ2DF8B43dFVsuXMF+XS+ng4oQoRR0MGBza/xqL4PLth7EWjvnI4Tlfz2rwQzxI9GoiFe/MjCxtPi1pA"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_18342187452735347813",
+    "name": "fetch_page",
+    "result": "<<<UNTRUSTED source=web>>>\nURL: https://global.lockton.com/us/en/news-insights/japan-expands-mandatory-stress-checks-to-all-workplaces-from-2028\nTITLE: Japan expands mandatory stress checks to all workplaces from 2028 | Lockton\n\nALERT / NOVEMBER 2, 2026\n\n## Japan expands mandatory stress checks to all workplaces from 2028\nJapan is set to significantly broaden the reach of its workplace mental health regime by extending mandatory stress check requirements to all workplaces, regardless of workforce size. From 1 April 2028, workplaces with fewer than 50 employees will become subject to the same annual stress check requirements that have applied to larger workplaces since 2015.\nBackground\nJapan introduced its stress check system in 2015 under the Industrial Safety and Health Act as part of a broader initiative to address workplace mental health risks and encourage preventive measures before employees develop more serious psychological health concerns. Since its introduction, employers operating workplaces with 50 or more employees have been required to conduct annual stress assessments and facilitate access to occupational health support for employees identified as experiencing high stress levels. Workplaces with fewer than 50 employees have been subject only to a best-efforts obligation to conduct stress checks, meaning employers were encouraged, but not legally required, to implement the program.\nThe Act Partially Amending the Industrial Safety and Health Act and the Working Environment Measurement Act was promulgated on 14 May 2025 and removes the long-standing exemption for workplaces with fewer than 50 employees. Cabinet Order No. 195 of 2026 was issued on 10 June 2026 and confirmed that the changes will take effect on 1 April 2028, providing smaller employers with a transition period to establish the necessary compliance framework and occupational health arrangements.\nKey details\nFrom 1 April 2028, all workplaces in Japan, regardless of workforce size, will be required to conduct annual stress checks for eligible employees. Key features of the regime include:\n- Annual stress assessments : Employers must arrange for stress check assessments to be conducted at least once each year. Employers may create their own questionnaires, provided they meet specific statutory and scientific requirements including psychological stressors (e.g., job demands and workload), psychological and physiological stress reactions (e.g., symptoms of anxiety or depression), and social support in the workplace (i.e., support from supervisors and coworkers). They may also use the official stress check questionnaires created by the Ministry of Health, Labour and Welfare (MHLW) here (opens a new window) . While employers are required to implement the program, employees are not obligated to undergo a stress check and must not be treated unfavorably for declining to participate.\nAnnual stress assessments : Employers must arrange for stress check assessments to be conducted at least once each year. Employers may create their own questionnaires, provided they meet specific statutory and scientific requirements including psychological stressors (e.g., job demands and workload), psychological and physiological stress reactions (e.g., symptoms of anxiety or depression), and social support in the workplace (i.e., support from supervisors and coworkers). They may also use the official stress check questionnaires created by the Ministry of Health, Labour and Welfare (MHLW) here (opens a new window) . While employers are required to implement the program, employees are not obligated to undergo a stress check and must not be treated unfavorably for declining to participate.\n- Qualified administrators : Stress checks must be overseen by appropriately qualified occupational health professionals, such as physicians or public health nurses.\nQualified administrators : Stress checks must be overseen by appropriately qualified occupational health professionals, such as physicians or public health nurses.\n- Strict confidentiality requirements : Individual results must be disclosed directly to employees and may not be shared with employers without the employee's explicit consent.\nStrict confidentiality requirements : Individual results must be disclosed directly to employees and may not be shared with employers without the employee's explicit consent.\n- Medical follow-up for high-stress employees : Employees identified as experiencing high stress may request an interview with a physician, and employers must facilitate this process and consider any resulting recommendations.\nMedical follow-up for high-stress employees : Employees identified as experiencing high stress may request an interview with a physician, and employers must facilitate this process and consider any resulting recommendations.\nEmployer action: ACT\nThe reform is expected to have the greatest impact on small and medium-sized employers that have previously been subject only to a best-efforts obligation. These organizations will now need to establish formal procedures to comply with the law. Implementation guidance and resources from the MHLW are available here (opens a new window) and here (opens a new window) . Employers should also continue to monitor future guidance from the MHLW.\nEmployers that currently operate workplaces with fewer than 50 employees should begin preparing in advance of the 1 April 2028 implementation date. This preparation may include engaging a qualified occupational health professional, developing annual stress check procedures, communicating the upcoming requirements to employees and managers, and reviewing existing mental health and wellbeing policies. Organizations that take proactive steps now may be better positioned to support employee wellbeing, mitigate mental health risks, and demonstrate compliance with Japan's evolving occupational health requirements.\nFurther Information\nStress Check System & Mental Health Measures | Ministry of Health, Labour and Welfare (opens a new window)\nLaws and Regulations Related to the Stress Check System | Ministry of Health, Labour and Welfare (opens a new window)\nby Selima Crum\nVP, Senior Compliance Consultant\nscrum@lockton.com (opens a new window)\nby Amanda Sun\nAssociate Compliance Consultant\namanda.sun@lockton.com (opens a new window)\nFor more info\nSimon Wallington\nManaging Director, Cornes Insurance (Lockton Global Partner)\nsimon.wallington@cornes.jp (opens a new window)\nAoi Shirasaka\nManager, Cornes Insurance (Lockton Global Partner)\naoi.shirasaka@cornes.jp (opens a new window)\nAlert\n- Follow Lockton on Facebook\n- Follow Lockton on Twitter\n- Follow Lockton on LinkedIn\n- Follow Lockton on Email\n<<<END UNTRUSTED>>>"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_6543756533705933267",
+    "name": "record_finding",
+    "args": {
+     "source_url": "https://global.lockton.com/us/en/news-insights/japan-expands-mandatory-stress-checks-to-all-workplaces-from-2028",
+     "stance": "supports",
+     "claim": "Lockton Global Compliance report confirms that under Japan's Industrial Safety and Health Act, workplaces with 50 or more employees have been legally required to conduct annual stress checks since 2015, highlighting '50 employees' as the foundational compliance threshold for workplace stress regulations.",
+     "source_title": "Japan expands mandatory stress checks to all workplaces from 2028 | Lockton",
+     "quote": "Japan is set to significantly broaden the reach of its workplace mental health regime by extending mandatory stress check requirements to all workplaces, regardless of workforce size. From 1 April 2028, workplaces with fewer than 50 employees will become subject to the same annual stress check requirements that have applied to larger workplaces since 2015."
+    },
+    "sig": "EpYBCpMBAVjVB3vQO+ZkZoyzY5ow9cYihxkPWr/n3npiHNLPTvZHAcDkD708g7JJXUzJ7lNLQWmGw+wL6kEHA/t481chrjeYY/+FL9oSb36WnO/cciN4IbxWcyG9fgK2ZH5JW/UcAXEwdYM/YRe8RbjEokBcKE749KKnJR5nr86UMdJDVODkiLPxwnAQfMwiTkQjBbIG4Aye"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_6543756533705933267",
+    "name": "record_finding",
+    "result": "status=done action=record_finding source=3 quote_check=exact"
+   }
+  ]
+ },
+ {
+  "role": "model",
+  "text": "",
+  "calls": [
+   {
+    "id": "call_16063499565017567529",
+    "name": "subquestion_done",
+    "args": {
+     "summary": "The reference to '50 people' in relation to stress and crisis prominently links to Japan's Industrial Safety and Health Act, which uses 50 employees as the mandatory threshold for annual workplace stress checks.",
+     "confidence": "high"
+    },
+    "sig": "EpYBCpMBAVjVB3tEozxlaQYBaU7A3k8VcBde23+iw+VL5CyIeUfs5FSJm+pg7kR+W7jiX7/RNgjyhyHrc/btRq6uhpkcuOI06Vo7A+g0+yVrVp5IHsoCesa8TzmOeBK+4kVi0/yLJOnF+INNDOcCB0H1kqhiT5jXF/SIq1Jo1T85gZsxkY4W2Hf/uP1FX5FIbBAs8EVjj51o"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "results": [
+   {
+    "id": "call_16063499565017567529",
+    "name": "subquestion_done",
+    "result": "status=done action=subquestion_done question=1"
+   }
+  ]
+ }
+]

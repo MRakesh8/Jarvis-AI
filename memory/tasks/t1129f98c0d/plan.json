@@ -1,0 +1,39 @@
+{
+ "goal": "Identify why '50 people' was referenced in a specific context and examine the factors causing stress in that situation.",
+ "language": "English",
+ "complete": "A complete answer must identify the specific event, study, statement, or context mentioning '50 people', explain the source of the reference, detail what factors are causing stress, and provide verified evidence from reliable sources.",
+ "subqs": [
+  {
+   "id": 1,
+   "q": "What major recent news events, studies, or incidents reference '50 people' in relation to stress or crisis?",
+   "queries": [
+    "\"50 people\" stress context",
+    "\"50 people\" stress",
+    "\"fifty people\" stress context news",
+    "reference to 50 people stress"
+   ],
+   "status": "pending",
+   "rounds": 0,
+   "summary": "",
+   "confidence": "",
+   "nudged": false,
+   "gap": false
+  },
+  {
+   "id": 2,
+   "q": "Is there a specific workplace, legal, medical, or research study involving 50 people experiencing stress?",
+   "queries": [
+    "study \"50 people\" stress",
+    "layoffs \"50 people\" stress",
+    "incident \"50 people\" stress",
+    "workplace \"50 people\" stress"
+   ],
+   "status": "pending",
+   "rounds": 0,
+   "summary": "",
+   "confidence": "",
+   "nudged": false,
+   "gap": false
+  }
+ ]
+}

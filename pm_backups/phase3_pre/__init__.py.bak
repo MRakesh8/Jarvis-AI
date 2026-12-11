@@ -1,0 +1,30 @@
+"""
+core/pm — JARVIS Project Management System
+==========================================
+
+This package provides the full autonomous project-management lifecycle:
+
+    IDEA → REQUIREMENTS → SPECIFICATION → ARCHITECTURE → ROADMAP
+         → PROMPT GENERATION → EXECUTION TRACKING → TESTING
+         → BUG TRACKING → VERIFICATION → LESSONS LEARNED
+         → PHASE REPORTING → FINAL AUDIT
+
+Public surface:
+    from core.pm import PMStore, PMSession, PromptEngine, BugTracker,
+                        LessonsDB, PhaseReporter, EnvManager
+"""
+from core.pm.store         import PMStore
+from core.pm.session       import PMSession
+from core.pm.prompt_engine import PromptEngine
+from core.pm.bug_tracker   import BugTracker
+from core.pm.lessons       import LessonsDB
+from core.pm.reporter      import PhaseReporter
+from core.pm.env_manager   import EnvManager
+from core.pm.execution     import ExecutionTracker
+from core.pm.runner        import AutonomousRunner
+
+__all__ = [
+    "PMStore", "PMSession", "PromptEngine",
+    "BugTracker", "LessonsDB", "PhaseReporter", "EnvManager",
+    "ExecutionTracker", "AutonomousRunner",
+]

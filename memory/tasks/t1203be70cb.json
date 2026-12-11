@@ -1,0 +1,378 @@
+{
+ "id": "t1203be70cb",
+ "agent": "researcher",
+ "title": "Research the accuracy and reliability of astrology prediction apps…",
+ "task": "Research the accuracy and reliability of astrology prediction apps and websites that use birth date and time. Compare different perspectives and scientific consensus.",
+ "origin": "desk",
+ "deliver": "voice",
+ "status": "done",
+ "created": 1796263567.1911,
+ "started": 1796263567.241025,
+ "finished": 1796276295.7922153,
+ "not_before": 0.0,
+ "budget": {
+  "minutes": 20,
+  "rounds": 300
+ },
+ "used": {
+  "rounds": 42,
+  "seconds": 1178.9
+ },
+ "attempts": 2,
+ "quota_until": 0.0,
+ "wrap_up": false,
+ "notes_in": [],
+ "events": [
+  {
+   "t": 1796263567.194956,
+   "kind": "state",
+   "text": "queued"
+  },
+  {
+   "t": 1796263567.253208,
+   "kind": "state",
+   "text": "running"
+  },
+  {
+   "t": 1796263689.4761615,
+   "kind": "progress",
+   "text": "Plan: 4 questions — What is the scientific consensus regarding the accuracy and reliability of astrology predictions based on birth date and time? | How do modern astrology apps and websites claim to use birth date, time, and location, and what are their limitations? | What do controlled studies (li"
+  },
+  {
+   "t": 1796263689.4906628,
+   "kind": "progress",
+   "text": "Question 1: What is the scientific consensus regarding the accuracy and reliability of astrology predictions based on birth date and time?"
+  },
+  {
+   "t": 1796263691.2592022,
+   "kind": "tool",
+   "text": "search_web astrology scientific consensus empirical studies reliability"
+  },
+  {
+   "t": 1796263702.6507683,
+   "kind": "tool",
+   "text": "search_web scientific consensus astrology pseudoscience National Science Board"
+  },
+  {
+   "t": 1796263711.6112838,
+   "kind": "tool",
+   "text": "fetch_page https://en.wikipedia.org/wiki/Astrology_and_science"
+  },
+  {
+   "t": 1796263713.4685311,
+   "kind": "tool",
+   "text": "fetch_page https://undsci.berkeley.edu/astrology-is-it-scientific/"
+  },
+  {
+   "t": 1796263721.4355109,
+   "kind": "finding",
+   "text": "[1] The scientific community widely rejects astrology, classifying it as a pseudoscience due to its lack of empirical validity, explanatory power, and testable mechanisms."
+  },
+  {
+   "t": 1796263721.4466014,
+   "kind": "finding",
+   "text": "[1] There is no known mechanism in physics or biology that explains how celestial bodies could influence human lives or events based on birth date and time."
+  },
+  {
+   "t": 1796263721.463653,
+   "kind": "finding",
+   "text": "[1] Controlled empirical studies and double-blind tests of astrology (such as the Carlson test) have consistently shown that astrological predictions perform no better than random chance."
+  },
+  {
+   "t": 1796263723.6402102,
+   "kind": "tool",
+   "text": "fetch_page https://www.bbc.com/earth/story/20160205-is-astrology-backed-by-science"
+  },
+  {
+   "t": 1796263725.7580686,
+   "kind": "tool",
+   "text": "search_web \"Assessing the Epistemic Value of Astrology\" comparative analysis"
+  },
+  {
+   "t": 1796263732.2750487,
+   "kind": "tool",
+   "text": "search_web scientific consensus astrology empirical validity"
+  },
+  {
+   "t": 1796263740.9461,
+   "kind": "tool",
+   "text": "fetch_page https://infoacceso.org/index.php/ri/article/view/217"
+  },
+  {
+   "t": 1796263745.1871338,
+   "kind": "finding",
+   "text": "[3] Astrological assertions lack a consistent empirical basis and fail strict methodological requirements when compared to scientific models of prediction."
+  },
+  {
+   "t": 1796263745.1971724,
+   "kind": "finding",
+   "text": "[3] Cognitive biases like the Barnum effect and confirmation bias significantly influence why individuals perceive astrological predictions as accurate."
+  },
+  {
+   "t": 1796263745.2343044,
+   "kind": "progress",
+   "text": "Question 2: How do modern astrology apps and websites claim to use birth date, time, and location, and what are their limitations?"
+  },
+  {
+   "t": 1796263747.0873125,
+   "kind": "tool",
+   "text": "search_web how astrology apps calculate birth charts reliable"
+  },
+  {
+   "t": 1796263754.1547754,
+   "kind": "tool",
+   "text": "search_web astrology apps birth chart calculation methodology limitation"
+  },
+  {
+   "t": 1796263761.033626,
+   "kind": "tool",
+   "text": "search_web astrology apps algorithms birth data accuracy"
+  },
+  {
+   "t": 1796263768.8074675,
+   "kind": "tool",
+   "text": "search_web astrology apps how they work birth chart limitations"
+  },
+  {
+   "t": 1796263776.9992406,
+   "kind": "tool",
+   "text": "search_web astrology apps scientific evaluation limitations"
+  },
+  {
+   "t": 1796263785.4038477,
+   "kind": "tool",
+   "text": "search_web Co-Star astrology app algorithm data accuracy"
+  },
+  {
+   "t": 1796263793.6857789,
+   "kind": "tool",
+   "text": "search_web astrology app how it works birth chart"
+  },
+  {
+   "t": 1796263800.691671,
+   "kind": "tool",
+   "text": "fetch_page https://astra-life-advice.com/"
+  },
+  {
+   "t": 1796269029.2222385,
+   "kind": "state",
+   "text": "resuming after an interruption"
+  },
+  {
+   "t": 1796269029.2906601,
+   "kind": "state",
+   "text": "running"
+  },
+  {
+   "t": 1796269029.3090215,
+   "kind": "progress",
+   "text": "Question 2: How do modern astrology apps and websites claim to use birth date, time, and location, and what are their limitations?"
+  },
+  {
+   "t": 1796269285.0186048,
+   "kind": "tool",
+   "text": "fetch_page https://astrologygeeks.com/calculators/birth-chart"
+  },
+  {
+   "t": 1796275608.3606136,
+   "kind": "state",
+   "text": "resuming after an interruption"
+  },
+  {
+   "t": 1796275608.406489,
+   "kind": "state",
+   "text": "running"
+  },
+  {
+   "t": 1796275608.413941,
+   "kind": "progress",
+   "text": "Question 2: How do modern astrology apps and websites claim to use birth date, time, and location, and what are their limitations?"
+  },
+  {
+   "t": 1796275627.3823314,
+   "kind": "finding",
+   "text": "[4] Modern astrology apps and birth chart calculators use a person's local birth date, exact birth time, and birth location (geographic coordinates) to determine celestial body positions."
+  },
+  {
+   "t": 1796275629.5870528,
+   "kind": "finding",
+   "text": "[4] Calculations rely on astronomical data (such as Swiss Ephemeris) to convert birth moments to UTC, derive Julian dates, and compute precise zodiac longitudes, angles like the Ascendant and Midheaven, and house cusps using chosen house systems like Placidus or Whole Sign."
+  },
+  {
+   "t": 1796275631.4232924,
+   "kind": "finding",
+   "text": "[4] While the astronomical calculations and coordinate mappings are precise and reproducible, the interpretations assigned to those geometric configurations are symbolic traditions rather than scientifically validated claims."
+  },
+  {
+   "t": 1796275633.5338233,
+   "kind": "tool",
+   "text": "search_web astrology apps limitations data privacy personalization Barnum effect"
+  },
+  {
+   "t": 1796275644.091637,
+   "kind": "tool",
+   "text": "search_web how astrology apps work data limitations algorithmic horoscopes"
+  },
+  {
+   "t": 1796275658.3717852,
+   "kind": "tool",
+   "text": "fetch_page https://arcanavana.com/blog/ai-astrology-accuracy"
+  },
+  {
+   "t": 1796275661.0273366,
+   "kind": "tool",
+   "text": "fetch_page https://www.analyticsinsight.net/artificial-intelligence/the-algorithmic-zodiac-what-happens-when-ai-meets-astrology"
+  },
+  {
+   "t": 1796275665.1951191,
+   "kind": "finding",
+   "text": "[5] Modern astrology apps and websites use algorithms and AI to shift from mass-market newspaper horoscopes to personalized digital experiences based on birth date, time, and location."
+  },
+  {
+   "t": 1796275667.071985,
+   "kind": "finding",
+   "text": "[5] Computational tools and AI in astrology apps handle data organization, pattern presentation, natural-language explanations, and personalized navigation, but users must distinguish between personalized interpretation and factual prediction."
+  },
+  {
+   "t": 1796275669.4728348,
+   "kind": "progress",
+   "text": "Question 3: What do controlled studies (like double-blind tests of astrologers) reveal about birth-chart based predictions?"
+  },
+  {
+   "t": 1796275671.0529656,
+   "kind": "tool",
+   "text": "search_web double blind test astrology Shawn Carlson Nature study"
+  },
+  {
+   "t": 1796275678.031901,
+   "kind": "tool",
+   "text": "fetch_page https://muller.lbl.gov/papers/Astrology-Carlson.pdf"
+  },
+  {
+   "t": 1796275683.1483614,
+   "kind": "tool",
+   "text": "search_web \"A double-blind test of astrology\" Shawn Carlson text content OR summary"
+  },
+  {
+   "t": 1796275689.4312344,
+   "kind": "tool",
+   "text": "search_web Shawn Carlson double blind test astrology Nature 1985 results findings"
+  },
+  {
+   "t": 1796275696.13522,
+   "kind": "tool",
+   "text": "fetch_page https://blog.whisper.day/science/carlson-1985-astrology-study/"
+  },
+  {
+   "t": 1796275699.803373,
+   "kind": "finding",
+   "text": "[7] In Shawn Carlson's 1985 double-blind study published in Nature, 28 astrologers chosen by the National Council for Geocosmic Research were asked to match natal charts to California Psychological Inventory (CPI) personality profiles."
+  },
+  {
+   "t": 1796275701.8965425,
+   "kind": "finding",
+   "text": "[7] In the 1985 Carlson Nature study, astrologers achieved a correct match rate of 33.1%, which was statistically indistinguishable from the 33.3% chance rate, and their confidence did not correlate with accuracy."
+  },
+  {
+   "t": 1796275703.4033813,
+   "kind": "tool",
+   "text": "search_web Vernon Clark astrology study replication results"
+  },
+  {
+   "t": 1796275709.3167512,
+   "kind": "tool",
+   "text": "search_web Vernon Clark astrology tests matching birth charts"
+  },
+  {
+   "t": 1796276274.9614122,
+   "kind": "tool",
+   "text": "search_web Vernon Clark astrology study"
+  },
+  {
+   "t": 1796276289.647321,
+   "kind": "finding",
+   "text": "[7] Controlled double-blind studies evaluating birth-chart based predictions, such as Shawn Carlson's 1985 Nature study, have found that astrologers perform at chance levels when matching natal charts to standardized personality profiles."
+  },
+  {
+   "t": 1796276295.7898326,
+   "kind": "progress",
+   "text": "Verified: the report stays within its findings"
+  },
+  {
+   "t": 1796276295.793086,
+   "kind": "state",
+   "text": "done"
+  }
+ ],
+ "files": [],
+ "result": "## Accuracy and Reliability of Astrology Prediction Apps and Websites\n\n### Scientific Consensus on Astrology Predictions\nThe scientific community widely rejects astrology, classifying it as a pseudoscience due to its lack of empirical validity, explanatory power, and testable mechanisms [1]. Independent studies and reviews demonstrate that astrological predictions do not exceed random chance, with perceived accuracy driven largely by cognitive biases such as the Barnum effect and confirmation bias [1, 2]. There is no proposed mechanism in physics or biology that explains how celestial bodies could influence human lives or events based on birth date and time without contradicting basic, well-understood aspects of science [1]. Across centuries of testing, astrological predictions have never proven more accurate than what is expected by chance alone [1].\n\n### Mechanics and Limitations of Modern Astrology Apps\nModern astrology apps and birth chart calculators use a person's local birth date, exact birth time, and geographic location to determine celestial body positions [3]. These platforms rely on astronomical data (such as the Swiss Ephemeris) to convert birth moments to UTC, derive Julian dates, and compute precise zodiac longitudes, angles like the Ascendant and Midheaven, and house cusps using specific house systems [3]. \n\nAlgorithms and AI have allowed digital platforms to shift away from broad, mass-market newspaper horoscopes toward individualized digital natal chart experiences [4]. While these computational tools excel at data organization, pattern presentation, and natural-language explanations, their limitations are profound: while the underlying astronomical calculations and coordinate mappings are precise and reproducible, the interpretations assigned to those geometric configurations are symbolic traditions rather than scientifically validated claims [3, 4]. AI-generated content can also be inaccurate, overly confident, or misleading [4].\n\n### Evidence from Controlled Studies\nControlled double-blind studies have consistently revealed that birth-chart-based predictions do not hold up under scientific scrutiny [5]. In Shawn Carlson's landmark 1985 double-blind study published in *Nature*, 28 competent astrologers chosen by the National Council for Geocosmic Research were asked to match natal charts to California Psychological Inventory (CPI) personality profiles [5]. The astrologers achieved a correct match rate of 33.1%, which was statistically indistinguishable from the 33.3% chance rate [5]. Furthermore, the astrologers' stated confidence in their matches did not correlate with their accuracy [5].\n\n### Disagreements and Uncertainties\nBased on the available findings, the perspectives of the scientific community and empirical researchers are unified regarding the lack of empirical validity and chance-level performance of astrology. However, the perspective and arguments from astrologers regarding why scientific tests allegedly fail or why they consider astrology to be reliable were not investigated and remain unexamined within these findings [?].\n\n## Sources\n\n1. Astrology and science - Wikipedia — https://en.wikipedia.org/wiki/Astrology_and_science\n2. Astrology and Science: A Critical Examination of Predictive Validity\n\t\t\t\t\t\t\t| Revista Infoacceso — https://infoacceso.org/index.php/ri/article/view/217\n3. Free Birth Chart Calculator — Natal Chart | Astrology Geeks — https://astrologygeeks.com/calculators/birth-chart\n4. The Algorithmic Zodiac: What Happens When AI Meets Astrology? — https://www.analyticsinsight.net/artificial-intelligence/the-algorithmic-zodiac-what-happens-when-ai-meets-astrology\n5. The Carlson Experiment: What the 1985 Astrology Study Found | Whisper — https://blog.whisper.day/science/carlson-1985-astrology-study/\n\n## Method\n\n13 findings from 5 sources (5 read in full); 13 of 13 quotes verified against the page; 0 review cycle(s).\n\n- What is the scientific consensus regarding the accuracy and reliability of astrology predictions based on birth date and time? · high\n- How do modern astrology apps and websites claim to use birth date, time, and location, and what are their limitations? · high\n- What do controlled studies (like double-blind tests of astrologers) reveal about birth-chart based predictions? · high\n- What are the arguments from astrologers regarding why scientific tests fail or why astrology is reliable? · low",
+ "report": "D:\\Apps\\Jarvis AI\\reports\\2026-12-03-research-the-accuracy-and-reliability-of-t1203be70cb.md",
+ "error": "",
+ "research": {
+  "phase": "done",
+  "plan": {
+   "goal": "Research the accuracy and reliability of astrology prediction apps and websites that use birth date and time, comparing scientific consensus and different perspectives.",
+   "language": "English",
+   "complete": "A comprehensive analysis of scientific studies on astrology (including twin studies and birth time accuracy), evaluations or critiques of modern astrology apps/websites, and perspectives from astrologers versus scientists regarding reliability.",
+   "subqs": [
+    {
+     "id": 1,
+     "q": "What is the scientific consensus regarding the accuracy and reliability of astrology predictions based on birth date and time?",
+     "queries": [
+      "astrology scientific consensus empirical studies reliability",
+      "scientific testing of astrology birth chart accuracy"
+     ],
+     "status": "done",
+     "rounds": 9,
+     "summary": "Scientific consensus views astrology as lacking empirical validity and scientific rigor. Independent studies and reviews demonstrate that astrological predictions do not exceed random chance, with perceived accuracy driven largely by cognitive biases such as the Barnum effect and confirmation bias.",
+     "confidence": "high",
+     "nudged": true,
+     "gap": false
+    },
+    {
+     "id": 2,
+     "q": "How do modern astrology apps and websites claim to use birth date, time, and location, and what are their limitations?",
+     "queries": [
+      "astrology apps accuracy evaluation algorithm",
+      "how astrology apps calculate birth charts reliable"
+     ],
+     "status": "done",
+     "rounds": 19,
+     "summary": "Modern astrology apps and websites use birth date, exact time, and geographic location combined with ephemeris calculations and algorithms to compute complex natal charts, angles, and house positions. Their limitations lie in the fact that while the underlying astronomical calculations are precise, the interpretations and predictions are symbolic traditions rather than scientifically validated cl…",
+     "confidence": "high",
+     "nudged": false,
+     "gap": false
+    },
+    {
+     "id": 3,
+     "q": "What do controlled studies (like double-blind tests of astrologers) reveal about birth-chart based predictions?",
+     "queries": [
+      "double blind test astrology Shawn Carlson Nature study",
+      "empirical research astrology twin studies personality"
+     ],
+     "status": "done",
+     "rounds": 12,
+     "summary": "Controlled double-blind studies (such as Shawn Carlson's 1985 Nature study) have revealed that astrologers cannot match birth charts to standardized personality profiles at rates above chance.",
+     "confidence": "high",
+     "nudged": false,
+     "gap": false
+    },
+    {
+     "id": 4,
+     "q": "What are the arguments from astrologers regarding why scientific tests fail or why astrology is reliable?",
+     "queries": [
+      "astrologer defense of astrology scientific method criticism",
+      "why scientific tests of astrology are flawed according to astrologers"
+     ],
+     "status": "done",
+     "rounds": 0,
+     "summary": "not investigated: out of time",
+     "confidence": "low",
+     "nudged": false,
+     "gap": false
+    }
+   ]
+  },
+  "cycle": 0
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "versionName": "1.4.0",
+  "notes": [
+    "Full Tamil (தமிழ்) & English language toggle in Top Bar (UI + Tamil voice input ta-IN & TTS)",
+    "Quick Action Shortcut Chips in HUD (Morning Brief, System Health, Screenshot, Find Laptop)",
+    "One-Tap Laptop Screenshot Capture & Save to Phone",
+    "Live Laptop Volume & Screen Brightness Sliders",
+    "Render Cloud Relay (24/7), Offline Command Queue, Intruder Selfie & Lost Mode"
+  ]
+}

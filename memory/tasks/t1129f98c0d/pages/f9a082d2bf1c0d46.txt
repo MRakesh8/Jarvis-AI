@@ -1,0 +1,109 @@
+## Japan's Stress Check System for Workers Explained
+By Ryota Kokubu · Published November 19, 2026 · 7 min read
+Japan's stress check (sutoresu chekku) is a short annual questionnaire that screens workers for high psychological stress at work. Required since December 2015 for workplaces with 50 or more employees under Article 66-10 of the Industrial Safety and Health Act, it flags high-stress workers for confidential, optional counseling with a physician, without ever requiring anyone to take it.
+Core law
+Industrial Safety and Health Act, Article 66-10 (added 2014, effective Dec. 1, 2015)
+Applies to
+Workplaces with 50+ regularly employed workers (part-time and dispatched staff count toward the total)
+Frequency
+At least once every 12 months
+Common questionnaire
+57-item Brief Job Stress Questionnaire (shokugyosei sutoresu kan'i chosahyo)
+Worker's choice
+Taking the check is voluntary for the worker; only offering it is mandatory for the employer
+Coming change
+A 2025 law (Reiwa 7 Act No. 33) is scheduled to end the small-workplace exemption from spring 2028 (for reference; verify the current Cabinet Order schedule)
+
+## What the stress check is
+Japan's stress check ( sutoresu chekku ) is a short annual questionnaire that an employer must offer workers to screen for high psychological stress at work. It asks about job demands, physical and mental symptoms, and the support a worker gets from supervisors and coworkers, then flags anyone who scores as a "high-stress" case for optional, confidential follow-up with a physician.
+The system was created by a 2014 amendment to the Industrial Safety and Health Act (ISHA) and took effect on December 1, 2015, as Article 66-10 of that law (for reference; check the official text). Lawmakers added it after work-related psychiatric disability claims kept rising through the 2000s and early 2010s, even as a non-binding 2006 ministry guideline on mental health care had already asked employers to act voluntarily.
+The check is explicitly framed as "primary prevention": catching rising stress early and improving the workplace before anyone develops a diagnosable condition. It is not a screening test for depression or other mental illness, and a result is not a medical diagnosis.
+
+## Who must do it: the 50-worker rule
+An employer must run the stress check at least once a year at any workplace that regularly employs 50 or more workers. That headcount includes part-time staff and workers dispatched from a staffing agency, not only workers on open-ended, full-time contracts.
+Fifty is not an arbitrary number: it is the same threshold used elsewhere in Japanese workplace safety law, including the requirement to appoint an industrial physician ( sangyoi ) and to run a health committee that reviews safety and health matters with worker representatives. The stress check's implementing rules route through that same committee, which must discuss and approve how the check will be run at each workplace before the first round.
+Workplaces below the 50-worker line are, for the time being, only asked to make an "effort" to run the check; it is not yet a hard legal requirement for them (see the last section for a coming change). Employers with 50 or more workers also carry a separate, related duty: once a year they must file a report on how the stress check and any resulting physician guidance were carried out with their local labour standards inspection office.
+
+## How it works: questionnaire to follow-up
+The stress check runs as a fixed sequence set out in ministry guidelines under the Act, from committee sign-off to any follow-up medical care.
+- Committee approval. The workplace health committee discusses and signs off on the method, the questionnaire, and the criteria used to flag high-stress results.
+- The questionnaire. A physician, health nurse, or other qualified staff member administers it. Many employers use a standard 57-item form developed under a health ministry research project, the Brief Job Stress Questionnaire; a company may use a different questionnaire instead, as long as it still covers job stressors, stress symptoms, and workplace support.
+- Direct notification. The person who ran the check sends the individual result straight to the worker, not to the employer.
+- High-stress screening. Workers whose scores meet criteria set by the workplace (based on symptom scores alone, or high symptom scores combined with heavy job demands and weak support) are identified as high-stress cases.
+- Optional guidance. A high-stress worker may request a face-to-face consultation with a physician, arranged and paid for by the employer, if they choose to.
+- Employer follow-up. After that consultation, the employer must hear the physician's opinion and consider steps such as a lighter workload, a schedule change, or reduced overtime.
+Crucially, a worker is never required to take the stress check itself, unlike Japan's mandatory annual physical health checkup. The law only obliges the employer to offer it.
+
+## Privacy and worker rights
+The law builds in several protections aimed specifically at keeping stress data away from managers and out of personnel decisions.
+- Consent before disclosure. The physician or nurse who ran the check cannot hand a worker's individual result to the employer without that worker's separate, explicit consent.
+- No penalty for using the system. An employer cannot treat a worker unfavorably for requesting the follow-up consultation, for the content of that consultation, or for a high-stress result itself; this is written directly into Article 66-10.
+- No penalty for opting out. Because taking the check is voluntary for the worker, declining it is not grounds for discipline either.
+- Confidentiality duty on staff. Anyone who handles stress-check data as part of administering the program is bound by a legal duty of confidentiality over what they learn about individual workers.
+What an employer normally does see is limited: whether a worker needs to be offered guidance, and, separately, workplace-level statistics that cannot be traced back to one person (see the next section).
+
+## Group analysis and workplace improvement
+Beyond individual results, the person who administered the stress check is also asked to total up the answers by team, department, or other group and analyze the pattern for that unit as a whole. That summary, not individual answers, is passed on to the employer.
+This group-level analysis is currently an "effort" duty rather than an absolute one, but it is the part of the system most directly aimed at fixing root causes rather than treating individual symptoms. If a department's aggregate results point to overload, unclear roles, or weak supervisor support, the employer is expected to weigh changes to staffing, workflow, or management practices for that team, on top of whatever individual guidance happens separately.
+Group analysis is also where the stress check connects most naturally to a site's existing safety routines. A construction site that already runs a health committee, tracks near misses, and reviews hazard-prediction activity has a natural forum for discussing what workplace-level stress data is showing, instead of treating it as a separate, stand-alone exercise.
+
+## Recent changes and small workplaces
+Japan's construction industry is unusually reliant on very small firms and subcontractor crews, many of which sit below the 50-worker line and are therefore only encouraged, not required, to run stress checks today.
+That is scheduled to change. A 2025 law revising the Industrial Safety and Health Act (Reiwa 7 Act No. 33, promulgated May 14, 2025) is being phased in over several years through Cabinet Order. Based on the government's own published schedule for that law, the current carve-out that limits smaller workplaces to an "effort" obligation is set to be removed, extending the mandatory stress check to workplaces of every size from spring 2028 (for reference; check the official text and current Cabinet Order schedule before acting, since later-stage dates can still be adjusted).
+Smaller employers do not have to build this alone. Japan funds a prefecture-level occupational health support center in every prefecture, with local branch offices, that offers free help to small workplaces on setting up a stress check, finding a physician to review results, and running the follow-up consultations the law requires once a worker asks for one.
+
+## Japanese terms in this article
+Japanese
+Romaji
+Meaning
+ストレスチェック
+sutoresu chekku
+stress check
+職業性ストレス簡易調査票
+shokugyosei sutoresu kan'i chosahyo
+Brief Job Stress Questionnaire
+高ストレス者
+ko sutoresu-sha
+worker identified as high-stress
+面接指導
+mensetsu shido
+face-to-face guidance (physician consultation)
+衛生委員会
+eisei iinkai
+health committee
+産業医
+sangyoi
+industrial physician
+集団分析
+shudan bunseki
+group-level analysis
+労働安全衛生法
+rodo anzen eisei ho
+Industrial Safety and Health Act
+
+## FAQ
+
+## Is the Japan stress check mandatory for every worker?
+No. The employer must offer the stress check to every eligible worker, but taking it is voluntary for the individual, unlike Japan's mandatory annual physical checkup. An employer can only skip offering it to a worker who is on leave when the check is administered, or in similarly limited cases set out in ministry guidance.
+
+## What happens if a worker is identified as high-stress?
+The worker, not the employer, is told the result directly by the physician or nurse who ran the check. That worker can then choose to request a face-to-face consultation with a physician, paid for by the employer. The employer only learns that a consultation happened and hears the physician's recommendations, not the underlying answers, unless the worker separately agrees to share them.
+
+## Do small construction subcontractors have to run stress checks?
+Not yet, in most cases. The legal requirement currently applies to workplaces with 50 or more regularly employed workers, counting part-time and dispatched staff; many small subcontractor crews fall below that line and are only encouraged to run one. A 2025 law is scheduled to remove that size-based exemption over the coming years.
+
+## Can an employer see an individual worker's stress check answers?
+Only with that worker's specific, separate consent. The physician or nurse administering the check must withhold individual results from the employer by default. What employers normally receive instead is whether a worker needs a follow-up offer, plus anonymized, department-level summary statistics.
+
+## How often must the stress check be repeated?
+At least once every 12 months at any workplace where it is required. Employers can run it more often, or time it to a particular season, if their health committee reviews and agrees to that schedule; many pair it with the yearly general health checkup for convenience.
+
+## Related articles
+- Japanese Workplace Safety Practices: The Complete Guide
+- Japan's Aging Construction Workforce and Safety
+
+## Sources
+- Industrial Safety and Health Act (Act No. 57 of 1972), Article 66-10 — Japanese Law Translation
+- 労働安全衛生法 (Act No. 57 of 1972) — e-Gov Japan (official text and amendment schedule)
+- ストレスチェック制度実施マニュアル (Stress Check System Implementation Manual) — MHLW
+- OSH Legislation in Japan — JISHA (Japan Industrial Safety and Health Association)

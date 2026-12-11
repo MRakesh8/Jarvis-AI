@@ -1,0 +1,238 @@
+"""
+scripts/laptop_watchdog.py — Lightweight Windows Background Watchdog for JARVIS.
+
+Runs at Windows logon/startup (independently of main.py):
+  - Connects outbound to your Render Cloud Relay (/ws/laptop) as soon as internet is available
+  - Sends an instant "laptop_online" signal + Wi-Fi/location context
+  - Drains and executes any commands queued while the laptop was offline
+  - Can launch JARVIS (main.py) automatically when triggered from Mobile ("START_JARVIS")
+"""
+from __future__ import annotations
+
+import asyncio
+import ctypes
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+import httpx
+import psutil
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+CONFIG_PATH = BASE_DIR / "config" / "cloud_relay.json"
+
+
+def load_relay_config() -> dict[str, str]:
+    try:
+        if CONFIG_PATH.exists():
+            data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return {
+                    "relay_url": str(data.get("relay_url") or "").strip().rstrip("/"),
+                    "relay_secret": str(data.get("relay_secret") or "").strip(),
+                }
+    except Exception:
+        pass
+    return {
+        "relay_url": os.environ.get("JARVIS_RELAY_URL", "").strip().rstrip("/"),
+        "relay_secret": os.environ.get("JARVIS_RELAY_SECRET", "").strip(),
+    }
+
+
+def is_jarvis_running() -> bool:
+    """Return True if a Python process is currently running JARVIS main.py."""
+    for p in psutil.process_iter(["pid", "name", "cmdline"]):
+        try:
+            cmd = " ".join(p.info.get("cmdline") or []).lower()
+            if "main.py" in cmd and "jarvis" in cmd:
+                return True
+            if p.info.get("pid") != os.getpid() and cmd.endswith("main.py"):
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def start_jarvis_process() -> dict[str, Any]:
+    """Launch JARVIS (main.py) in the project directory if not already running."""
+    if is_jarvis_running():
+        return {"ok": True, "already_running": True, "message": "JARVIS is already running."}
+
+    venv_py = BASE_DIR / ".venv" / "Scripts" / "python.exe"
+    py_exe = str(venv_py if venv_py.exists() else Path(sys.executable))
+    log_path = BASE_DIR / "reports" / "jarvis_watchdog_launch.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_fh = open(log_path, "a", encoding="utf-8")
+    flags = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
+    proc = subprocess.Popen(
+        [py_exe, str(BASE_DIR / "main.py")],
+        cwd=str(BASE_DIR),
+        stdout=log_fh,
+        stderr=log_fh,
+        creationflags=flags,
+    )
+    return {"ok": True, "started": True, "pid": proc.pid}
+
+
+def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
+    """Execute one command received from the Render Cloud Relay."""
+    kind = str(cmd.get("kind") or "").strip().upper()
+    payload = cmd.get("payload") or {}
+
+    try:
+        if kind == "PING":
+            return True, {"pong": True, "jarvis_running": is_jarvis_running(), "ts": time.time()}
+
+        if kind == "START_JARVIS":
+            return True, start_jarvis_process()
+
+        if kind == "FIND_LOCATION":
+            from dashboard.laptop_security import get_live_location
+            return True, get_live_location(auto_enable=True)
+
+        if kind == "RING_ALARM":
+            from dashboard.laptop_security import start_alarm
+            dur = int(payload.get("duration_sec") or 60)
+            return True, start_alarm(duration_sec=dur)
+
+        if kind == "STOP_ALARM":
+            from dashboard.laptop_security import stop_alarm
+            return True, stop_alarm()
+
+        if kind == "LOCK_LAPTOP":
+            if os.name == "nt":
+                ctypes.windll.user32.LockWorkStation()
+                return True, {"locked": True}
+            return False, {"error": "Lock only supported on Windows"}
+
+        if kind == "LOST_MODE_ON":
+            from dashboard.laptop_security import activate_lost_mode
+            msg = str(payload.get("message") or "")
+            return True, activate_lost_mode(message=msg, lock_now=True)
+
+        if kind == "LOST_MODE_OFF":
+            from dashboard.laptop_security import deactivate_lost_mode
+            return True, deactivate_lost_mode()
+
+        if kind == "INTRUDER_TEST":
+            from dashboard.laptop_security import trigger_intruder_alert
+            return True, trigger_intruder_alert("Remote Watchdog Alert", "cloud_relay", "", capture_photo=True)
+
+        if kind == "JARVIS_CHAT":
+            text = str(payload.get("text") or "").strip()
+            if not text:
+                return False, {"error": "text is required"}
+            from core.action_loader import discover_actions
+            from core.plugin_loader import discover_plugins
+            from core.tasks.brain import ask
+            acts = discover_actions(BASE_DIR / "actions")
+            plugs = discover_plugins(BASE_DIR / "plugins", set(acts._actions.keys()))
+            decls = acts.get_tool_declarations() + plugs.get_tool_declarations()
+            ans = ask("You are JARVIS executing a queued mobile command on Windows.", [{"role": "user", "text": text}], decls)
+            return True, {"reply": ans.get("text") or "Done."}
+
+        return False, {"error": f"Unknown command kind: {kind}"}
+    except Exception as exc:
+        return False, {"error": str(exc)}
+
+
+def _build_heartbeat_payload(include_location: bool = False) -> dict[str, Any]:
+    from dashboard.laptop_security import get_wifi_info
+    wifi = get_wifi_info()
+    hb: dict[str, Any] = {
+        "type": "heartbeat",
+        "jarvis_running": is_jarvis_running(),
+        "hostname": socket.gethostname(),
+        "wifi_ssid": wifi.get("ssid", ""),
+    }
+    if include_location:
+        try:
+            from dashboard.laptop_security import get_live_location
+            hb["location"] = get_live_location(auto_enable=False)
+        except Exception:
+            pass
+    return hb
+
+
+async def run_watchdog_loop() -> None:
+    """Persistent async loop connecting to Render Cloud Relay via WebSocket + HTTP fallback."""
+    import websockets
+
+    backoff = 5
+    while True:
+        cfg = load_relay_config()
+        url = cfg["relay_url"]
+        secret = cfg["relay_secret"]
+        if not url or not secret:
+            await asyncio.sleep(10)
+            continue
+
+        ws_url = url.replace("https://", "wss://").replace("http://", "ws://") + "/ws/laptop"
+        headers = {"Authorization": f"Bearer {secret}"}
+        try:
+            async with websockets.connect(ws_url, additional_headers=headers, ping_interval=20, ping_timeout=10) as ws:
+                backoff = 5
+                print(f"[Watchdog] Connected to Cloud Relay: {url}")
+                await ws.send(json.dumps(_build_heartbeat_payload(include_location=True)))
+
+                async def _hb_task():
+                    tick = 0
+                    while True:
+                        await asyncio.sleep(25)
+                        tick += 1
+                        await ws.send(json.dumps(_build_heartbeat_payload(include_location=(tick % 12 == 0))))
+
+                hb_runner = asyncio.create_task(_hb_task())
+                try:
+                    async for raw in ws:
+                        msg = json.loads(raw)
+                        if msg.get("type") == "command":
+                            cmd = msg.get("command") or {}
+                            cmd_id = cmd.get("id")
+                            ok, res = await asyncio.get_running_loop().run_in_executor(
+                                None, execute_relay_command, cmd
+                            )
+                            await ws.send(json.dumps({
+                                "type": "result",
+                                "id": cmd_id,
+                                "ok": ok,
+                                "result": res,
+                            }))
+                finally:
+                    hb_runner.cancel()
+        except Exception as exc:
+            print(f"[Watchdog] Relay connection retry in {backoff}s ({exc})")
+            # HTTP fallback heartbeat if WS fails
+            try:
+                async with httpx.AsyncClient(timeout=8.0) as client:
+                    r = await client.post(
+                        f"{url}/api/relay/laptop/heartbeat",
+                        headers=headers,
+                        json=_build_heartbeat_payload(include_location=False),
+                    )
+                    if r.status_code == 200:
+                        for cmd in (r.json().get("commands") or []):
+                            ok, res = await asyncio.get_running_loop().run_in_executor(
+                                None, execute_relay_command, cmd
+                            )
+                            await client.post(
+                                f"{url}/api/relay/laptop/result",
+                                headers=headers,
+                                json={"id": cmd.get("id"), "ok": ok, "result": res},
+                            )
+            except Exception:
+                pass
+            await asyncio.sleep(backoff)
+            backoff = min(30, backoff + 5)
+
+
+if __name__ == "__main__":
+    asyncio.run(run_watchdog_loop())

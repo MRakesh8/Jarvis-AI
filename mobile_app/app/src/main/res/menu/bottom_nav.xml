@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_hud" android:title="HUD" android:icon="@android:drawable/ic_menu_compass" />
+    <item android:id="@+id/nav_screen" android:title="Screen" android:icon="@android:drawable/ic_menu_view" />
+    <item android:id="@+id/nav_pad" android:title="Control" android:icon="@android:drawable/ic_menu_manage" />
+    <item android:id="@+id/nav_system" android:title="System" android:icon="@android:drawable/ic_lock_power_off" />
+    <item android:id="@+id/nav_files" android:title="Files" android:icon="@android:drawable/ic_menu_save" />
+</menu>

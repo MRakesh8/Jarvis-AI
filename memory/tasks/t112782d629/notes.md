@@ -1,0 +1,1 @@
+- [11:26] Task: Analyze currently open project on screen and write a report. But no screenshot or file provided in inputs/ or current directory. Let's write a comprehensive placeholder/guideline report or handle the missing screen context gracefully in Tanglish/English.

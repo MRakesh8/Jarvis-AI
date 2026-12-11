@@ -1,0 +1,63 @@
+{
+ "goal": "Research the accuracy and reliability of astrology prediction apps and websites that use birth date and time, comparing scientific consensus and different perspectives.",
+ "language": "English",
+ "complete": "A comprehensive analysis of scientific studies on astrology (including twin studies and birth time accuracy), evaluations or critiques of modern astrology apps/websites, and perspectives from astrologers versus scientists regarding reliability.",
+ "subqs": [
+  {
+   "id": 1,
+   "q": "What is the scientific consensus regarding the accuracy and reliability of astrology predictions based on birth date and time?",
+   "queries": [
+    "astrology scientific consensus empirical studies reliability",
+    "scientific testing of astrology birth chart accuracy"
+   ],
+   "status": "pending",
+   "rounds": 0,
+   "summary": "",
+   "confidence": "",
+   "nudged": false,
+   "gap": false
+  },
+  {
+   "id": 2,
+   "q": "How do modern astrology apps and websites claim to use birth date, time, and location, and what are their limitations?",
+   "queries": [
+    "astrology apps accuracy evaluation algorithm",
+    "how astrology apps calculate birth charts reliable"
+   ],
+   "status": "pending",
+   "rounds": 0,
+   "summary": "",
+   "confidence": "",
+   "nudged": false,
+   "gap": false
+  },
+  {
+   "id": 3,
+   "q": "What do controlled studies (like double-blind tests of astrologers) reveal about birth-chart based predictions?",
+   "queries": [
+    "double blind test astrology Shawn Carlson Nature study",
+    "empirical research astrology twin studies personality"
+   ],
+   "status": "pending",
+   "rounds": 0,
+   "summary": "",
+   "confidence": "",
+   "nudged": false,
+   "gap": false
+  },
+  {
+   "id": 4,
+   "q": "What are the arguments from astrologers regarding why scientific tests fail or why astrology is reliable?",
+   "queries": [
+    "astrologer defense of astrology scientific method criticism",
+    "why scientific tests of astrology are flawed according to astrologers"
+   ],
+   "status": "pending",
+   "rounds": 0,
+   "summary": "",
+   "confidence": "",
+   "nudged": false,
+   "gap": false
+  }
+ ]
+}
