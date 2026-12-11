@@ -2005,6 +2005,11 @@ public class MainActivity extends AppCompatActivity {
                         connectSockets();
                     });
                     toast(isTamil ? "லேப்டாப்புடன் தானாக இணைக்கப்பட்டது!" : "Auto-paired with laptop!");
+                } else {
+                    ui.post(() -> {
+                        tvConnStatus.setText(isTamil ? "மீண்டும் இணை" : "RE-PAIR");
+                        tvConnStatus.setTextColor(getColor(R.color.amber_warn));
+                    });
                 }
             } finally {
                 autoReconnecting = false;

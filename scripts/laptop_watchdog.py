@@ -47,26 +47,50 @@ def load_relay_config() -> dict[str, str]:
     }
 
 
-def is_jarvis_running() -> bool:
-    """Return True if a Python process is currently running JARVIS main.py."""
+def _jarvis_processes() -> list[tuple[psutil.Process, bool]]:
+    """Return list of (Process, is_stealth) for running main.py instances."""
+    found: list[tuple[psutil.Process, bool]] = []
     for p in psutil.process_iter(["pid", "name", "cmdline"]):
         try:
             if p.info.get("pid") == os.getpid():
                 continue
             args = [str(a).lower() for a in (p.info.get("cmdline") or [])]
             if any(a == "main.py" or a.endswith("\\main.py") or a.endswith("/main.py") for a in args):
-                return True
+                found.append((p, "--stealth" in args or "--headless" in args))
         except Exception:
             continue
-    return False
+    return found
+
+
+def is_jarvis_running() -> bool:
+    """Return True if a Python process is currently running JARVIS main.py."""
+    return len(_jarvis_processes()) > 0
 
 
 def start_jarvis_process(mode: str = "stealth") -> dict[str, Any]:
-    """Launch JARVIS (main.py) in either 'stealth' (hidden) or 'visible' (show HUD) mode."""
-    if is_jarvis_running():
-        return {"ok": True, "already_running": True, "message": "JARVIS is already running."}
-
+    """Launch JARVIS (main.py) in 'stealth' (hidden) or 'visible' (show HUD) mode."""
     clean_mode = "visible" if str(mode).strip().lower() == "visible" else "stealth"
+    want_stealth = clean_mode == "stealth"
+    running = _jarvis_processes()
+    if running:
+        if all(st == want_stealth for _, st in running):
+            return {"ok": True, "already_running": True, "mode": clean_mode, "message": "JARVIS is already running."}
+        # Switch mode: terminate existing main.py cleanly before relaunching
+        for proc, _ in running:
+            try:
+                proc.terminate()
+            except Exception:
+                pass
+        for proc, _ in running:
+            try:
+                proc.wait(timeout=3)
+            except Exception:
+                try:
+                    proc.kill()
+                except Exception:
+                    pass
+        time.sleep(0.6)
+
     venv_pyw = BASE_DIR / ".venv" / "Scripts" / "pythonw.exe"
     venv_py = BASE_DIR / ".venv" / "Scripts" / "python.exe"
     py_exe = str(venv_pyw if venv_pyw.exists() else (venv_py if venv_py.exists() else Path(sys.executable)))
@@ -75,7 +99,7 @@ def start_jarvis_process(mode: str = "stealth") -> dict[str, Any]:
     log_fh = open(log_path, "a", encoding="utf-8")
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
     args = [py_exe, str(BASE_DIR / "main.py")]
-    if clean_mode == "stealth":
+    if want_stealth:
         args.append("--stealth")
     proc = subprocess.Popen(
         args,
@@ -267,5 +291,25 @@ async def run_watchdog_loop() -> None:
             backoff = min(30, backoff + 5)
 
 
+def _ensure_single_watchdog() -> None:
+    """Terminate any older laptop_watchdog.py Python process so only one holds the Render socket."""
+    my_pid = os.getpid()
+    parent_pid = os.getppid()
+    for p in psutil.process_iter(["pid", "name", "cmdline"]):
+        try:
+            pid = p.info.get("pid")
+            if not pid or pid in (my_pid, parent_pid):
+                continue
+            pname = str(p.info.get("name") or "").lower()
+            if "python" not in pname:
+                continue
+            cmd = " ".join(p.info.get("cmdline") or []).lower()
+            if "laptop_watchdog.py" in cmd:
+                p.terminate()
+        except Exception:
+            continue
+
+
 if __name__ == "__main__":
+    _ensure_single_watchdog()
     asyncio.run(run_watchdog_loop())
