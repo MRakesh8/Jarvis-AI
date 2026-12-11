@@ -56,6 +56,41 @@ _BUILTIN_DECLS: list[dict[str, Any]] = [
             "required": ["command"],
         },
     },
+    {
+        "name": "ag_list_dir",
+        "description": "List files and folders inside a workspace directory.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "directory": {"type": "STRING", "description": "Relative path (default '.')."},
+            },
+        },
+    },
+    {
+        "name": "ag_write_file",
+        "description": "Create or overwrite a file inside the workspace.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "path": {"type": "STRING", "description": "Relative path inside workspace."},
+                "content": {"type": "STRING", "description": "Full file content."},
+            },
+            "required": ["path", "content"],
+        },
+    },
+    {
+        "name": "ag_edit_file",
+        "description": "Replace an exact target snippet in a workspace file.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "path": {"type": "STRING", "description": "Relative path inside workspace."},
+                "target": {"type": "STRING", "description": "Exact existing text to replace."},
+                "replacement": {"type": "STRING", "description": "New replacement text."},
+            },
+            "required": ["path", "target", "replacement"],
+        },
+    },
 ]
 
 
@@ -113,6 +148,40 @@ def _run_builtin(name: str, args: dict[str, Any], workspace: Path) -> str:
         out = (proc.stdout or "") + ("\n" + proc.stderr if proc.stderr else "")
         return f"exit={proc.returncode}\n{out.strip()[:3000]}"
 
+    if name == "ag_list_dir":
+        sub = _safe_resolve(str(args.get("directory") or "."), workspace)
+        if not sub.exists():
+            return f"Directory not found: {sub}"
+        items = []
+        for entry in sorted(sub.iterdir()):
+            if entry.name in (".venv", "__pycache__", ".git"):
+                continue
+            tag = "[DIR]" if entry.is_dir() else f"[{entry.stat().st_size}B]"
+            items.append(f"{tag} {entry.name}")
+            if len(items) >= 60:
+                break
+        return "\n".join(items) if items else "(empty directory)"
+
+    if name == "ag_write_file":
+        target = _safe_resolve(str(args.get("path") or ""), workspace)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = str(args.get("content") or "")
+        target.write_text(content, encoding="utf-8")
+        return f"Wrote {len(content)} chars to {target.relative_to(workspace)}"
+
+    if name == "ag_edit_file":
+        target = _safe_resolve(str(args.get("path") or ""), workspace)
+        if not target.exists():
+            return f"File not found: {target}"
+        src = target.read_text(encoding="utf-8")
+        old = str(args.get("target") or "")
+        new = str(args.get("replacement") or "")
+        if not old or old not in src:
+            return f"Target text not found in {target.relative_to(workspace)}"
+        updated = src.replace(old, new, 1)
+        target.write_text(updated, encoding="utf-8")
+        return f"Edited {target.relative_to(workspace)} successfully."
+
     return f"Unknown builtin tool: {name}"
 
 
@@ -150,14 +219,18 @@ def run_agentic_task(
 
     plan_text = "\n".join(f"- Step {s['step']}: {s['description']}" for s in steps)
     system = (
-        "You are JARVIS Antigravity Mode — an autonomous multi-step engineer & assistant.\n"
+        "You are JARVIS Antigravity Mode — an autonomous multi-step engineer & browser operator.\n"
         "Follow Plan -> Execute -> Verify -> Fix:\n"
-        "1. Execute real tools to complete every step of the plan.\n"
-        "2. For shopping/web/review tasks: use browser_control(action='browse_task', url=..., query=...) "
-        "to search, then browser_control(action='extract_reviews', description='<product name>') to open "
-        "the product tab, scroll to Ratings & Reviews, and read real customer reviews.\n"
-        "3. For coding/system tasks: use ag_read_file, ag_search_code, ag_run_command, and verify with tests.\n"
-        "4. Never claim something worked without verifying the tool output.\n\n"
+        "1. BROWSER & SHOPPING: Never guess selectors or stop at 'cannot confirm'.\n"
+        "   - Use browser_control(action='browse_task', url=..., query=...) to open & search.\n"
+        "   - Use browser_control(action='dom_snapshot') to see numbered clickable [N] elements, "
+        "then click_id(element_id=N) or type_id(element_id=N, text=...) to interact accurately.\n"
+        "   - Use browser_control(action='extract_reviews', description='<product>') to open a product, "
+        "switch to its new tab, scroll to Ratings & Reviews, and read customer reviews.\n"
+        "   - If stuck or visual layout is unclear, use browser_control(action='inspect_screen').\n"
+        "2. CODING & WORKSPACE: Use ag_list_dir, ag_search_code, ag_read_file, ag_edit_file, ag_write_file, "
+        "and ag_run_command (run tests/checks after edits).\n"
+        "3. Never claim success without verifying the actual tool output.\n\n"
         f"Plan:\n{plan_text}"
     )
 
@@ -190,7 +263,7 @@ def run_agentic_task(
                     except Exception:
                         pass
                 try:
-                    if cname in ("ag_read_file", "ag_search_code", "ag_run_command"):
+                    if cname in ("ag_read_file", "ag_search_code", "ag_run_command", "ag_list_dir", "ag_write_file", "ag_edit_file"):
                         out = _run_builtin(cname, cargs, ws)
                     elif acts.has(cname):
                         out = acts.run(cname, cargs)

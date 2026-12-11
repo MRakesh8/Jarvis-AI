@@ -1095,6 +1095,122 @@ class _BrowserSession:
             reviews=review_excerpt,
         )
 
+    async def dom_snapshot(self, max_items: int = 50) -> str:
+        """Tag visible interactive DOM elements with data-jarvis-id and return a numbered map."""
+        page = await self._get_page()
+        js = """(limit) => {
+            const sel = 'a[href], button, input, select, textarea, [role="button"], [role="link"]';
+            const els = Array.from(document.querySelectorAll(sel));
+            const out = [];
+            let idx = 1;
+            for (const el of els) {
+                const rect = el.getBoundingClientRect();
+                if (rect.width < 4 || rect.height < 4) continue;
+                if (rect.bottom < 0 || rect.top > window.innerHeight * 2.5) continue;
+                const style = window.getComputedStyle(el);
+                if (style.display === 'none' || style.visibility === 'hidden') continue;
+                el.setAttribute('data-jarvis-id', String(idx));
+                const tag = el.tagName.toLowerCase();
+                const txt = (el.innerText || el.value || el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.getAttribute('title') || '').replace(/\\s+/g, ' ').trim().slice(0, 90);
+                const href = tag === 'a' ? (el.getAttribute('href') || '').slice(0, 80) : '';
+                const typ = el.getAttribute('type') || '';
+                if (!txt && !href && tag !== 'input') continue;
+                out.push(`[${idx}] <${tag}${typ ? ' type=' + typ : ''}> ${txt}${href ? ' -> ' + href : ''}`);
+                idx += 1;
+                if (out.length >= limit) break;
+            }
+            return {url: location.href, title: document.title, items: out};
+        }"""
+        try:
+            data = await page.evaluate(js, max(10, min(int(max_items), 80)))
+            items = "\n".join(data.get("items") or []) or "(no visible interactive elements)"
+            return outcome.done(
+                "browser_control",
+                verified=True,
+                url=data.get("url", page.url),
+                title=data.get("title", ""),
+                elements=items,
+            )
+        except Exception as e:
+            return outcome.failed("browser_control", f"dom_snapshot error: {e}", url=page.url)
+
+    async def click_id(self, element_id: int) -> str:
+        """Click an element previously tagged by dom_snapshot (data-jarvis-id)."""
+        page = await self._get_page()
+        prev_count = len(self._context.pages) if self._context else 1
+        sel = f'[data-jarvis-id="{int(element_id)}"]'
+        try:
+            loc = page.locator(sel).first
+            await loc.scroll_into_view_if_needed(timeout=4_000)
+            await loc.click(timeout=8_000)
+            await self._sync_latest_tab(prev_count)
+            title = ""
+            try:
+                title = (await self._page.title()).strip()
+            except Exception:
+                pass
+            return outcome.done(
+                "browser_control",
+                verified=True,
+                clicked_id=int(element_id),
+                url=self._page.url,
+                title=title,
+            )
+        except Exception as e:
+            return outcome.failed("browser_control", f"click_id {element_id} failed: {e}", url=page.url)
+
+    async def type_id(self, element_id: int, text: str, press_enter: bool = True) -> str:
+        """Type into an input previously tagged by dom_snapshot (data-jarvis-id)."""
+        page = await self._get_page()
+        sel = f'[data-jarvis-id="{int(element_id)}"]'
+        try:
+            loc = page.locator(sel).first
+            await loc.scroll_into_view_if_needed(timeout=4_000)
+            await loc.click(timeout=5_000)
+            await loc.fill(str(text or ""))
+            if press_enter:
+                await page.keyboard.press("Enter")
+                try:
+                    await page.wait_for_load_state("domcontentloaded", timeout=8_000)
+                except PlaywrightTimeout:
+                    pass
+            return outcome.done("browser_control", verified=True, typed_id=int(element_id), url=self._page.url)
+        except Exception as e:
+            return outcome.failed("browser_control", f"type_id {element_id} failed: {e}", url=page.url)
+
+    async def inspect_screen(self, question: str = "Describe what is visible on this webpage, including any popups, products, prices, or buttons.") -> str:
+        """Capture a live browser screenshot and analyze it with Vision."""
+        page = await self._get_page()
+        try:
+            png_bytes = await page.screenshot(type="jpeg", quality=75)
+        except Exception as e:
+            return outcome.failed("browser_control", f"screenshot failed: {e}", url=page.url)
+
+        analysis = ""
+        try:
+            from core import openrouter_client
+            if openrouter_client.is_configured():
+                res = openrouter_client.analyze_image(png_bytes, prompt=question, mime_type="image/jpeg")
+                if res.get("ok"):
+                    analysis = str(res["text"]).strip()
+        except Exception:
+            pass
+
+        if not analysis:
+            try:
+                title = (await page.title()).strip()
+                body = (await page.inner_text("body")).strip()[:1500]
+                analysis = f"Page title: {title}. Visible text: {body}"
+            except Exception:
+                analysis = "Captured screenshot; vision model unavailable."
+
+        return outcome.done(
+            "browser_control",
+            verified=True,
+            url=page.url,
+            visual_summary=analysis[:2000],
+        )
+
     async def fill_form(self, fields: dict) -> str:
         page    = await self._get_page()
         results = []
@@ -1319,6 +1435,7 @@ _registry = _SessionRegistry()
 # tells you what the actions ARE.
 _ACTIONS = (
     "go_to", "search", "new_tab", "close_tab", "browse_task", "extract_reviews",
+    "dom_snapshot", "click_id", "type_id", "inspect_screen",
     "click", "smart_click", "type", "smart_type", "fill_form", "press",
     "scroll", "get_text", "get_url", "screenshot",
     "back", "forward", "reload",
@@ -1448,6 +1565,14 @@ def browser_control(
             result = sess.run(sess.browse_task(params.get("url", ""), params.get("query", "") or params.get("text", "")))
         elif action == "extract_reviews":
             result = sess.run(sess.extract_reviews(params.get("description", "") or params.get("text", "") or params.get("query", "")))
+        elif action == "dom_snapshot":
+            result = sess.run(sess.dom_snapshot(int(params.get("amount", 50))))
+        elif action == "click_id":
+            result = sess.run(sess.click_id(int(params.get("element_id") or params.get("amount") or 1)))
+        elif action == "type_id":
+            result = sess.run(sess.type_id(int(params.get("element_id") or params.get("amount") or 1), params.get("text", "")))
+        elif action == "inspect_screen":
+            result = sess.run(sess.inspect_screen(params.get("description", "") or params.get("query", "") or "Describe what is visible on this webpage."))
         elif action == "click":
             result = sess.run(sess.click(params.get("selector"), params.get("text")))
         elif action == "type":
@@ -1544,7 +1669,11 @@ TOOL = {
         "properties": {
             "action": {
                 "type": "STRING",
-                "description": "go_to | search | browse_task | extract_reviews | click | type | scroll | fill_form | smart_click | smart_type | get_text | get_url | press | new_tab | close_tab | screenshot | back | forward | reload | switch | list_browsers | close | close_all"
+                "description": "go_to | search | browse_task | extract_reviews | dom_snapshot | click_id | type_id | inspect_screen | click | type | scroll | fill_form | smart_click | smart_type | get_text | get_url | press | new_tab | close_tab | screenshot | back | forward | reload | switch | list_browsers | close | close_all"
+            },
+            "element_id": {
+                "type": "INTEGER",
+                "description": "Element number [N] from dom_snapshot for click_id / type_id"
             },
             "browser": {
                 "type": "STRING",

@@ -77,6 +77,35 @@ class TestAntigravityCloneAndReviews(unittest.TestCase):
         self.assertTrue(r.json()["ok"])
         self.assertEqual(r.json()["reply"], "4.5 stars!")
 
+    def test_dom_snapshot_click_id_inspect_screen_and_workspace_edit(self):
+        import tempfile
+
+        fake_sess = MagicMock()
+        fake_sess.run.side_effect = [
+            "status=done action=browser_control verified=true elements='[1] <a> Campus Shoe'",
+            "status=done action=browser_control verified=true clicked_id=1",
+            "status=done action=browser_control verified=true visual_summary='Flipkart product page'",
+        ]
+        with patch.object(browser_control._registry, "get", return_value=fake_sess):
+            snap = browser_control.browser_control({"action": "dom_snapshot"})
+            clk = browser_control.browser_control({"action": "click_id", "element_id": 1})
+            vis = browser_control.browser_control({"action": "inspect_screen"})
+        self.assertIn("[1] <a> Campus Shoe", snap)
+        self.assertIn("clicked_id=1", clk)
+        self.assertIn("visual_summary", vis)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            w_out = agentic_brain._run_builtin("ag_write_file", {"path": "notes/demo.txt", "content": "hello world"}, ws)
+            self.assertIn("Wrote", w_out)
+            e_out = agentic_brain._run_builtin(
+                "ag_edit_file", {"path": "notes/demo.txt", "target": "world", "replacement": "jarvis"}, ws
+            )
+            self.assertIn("Edited", e_out)
+            l_out = agentic_brain._run_builtin("ag_list_dir", {"directory": "notes"}, ws)
+            self.assertIn("demo.txt", l_out)
+            self.assertEqual((ws / "notes" / "demo.txt").read_text(encoding="utf-8"), "hello jarvis")
+
 
 if __name__ == "__main__":
     unittest.main()
