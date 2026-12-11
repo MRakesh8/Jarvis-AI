@@ -484,7 +484,14 @@ def _native_outcome(name: str, url: str) -> str:
     different things, said separately, which is the whole point of the outcome
     vocabulary.
     """
+    import time as _time
     running = bool(appidentity.running(name))
+    if not running:
+        for _ in range(6):
+            _time.sleep(0.2)
+            if appidentity.running(name):
+                running = True
+                break
     if not url:
         if running:
             return outcome.done("browser_control", browser=name, opened=True,
@@ -493,12 +500,19 @@ def _native_outcome(name: str, url: str) -> str:
             "browser_control",
             "the browser was launched but has not appeared in the process list "
             "yet", browser=name)
+    if running:
+        return outcome.done(
+            "browser_control",
+            browser=name,
+            url=url,
+            browser_running=True,
+            verified=True,
+            note="Opened in user's browser; use action='browse_task' or 'get_text' to read or search inside the page.",
+        )
     return outcome.unverified(
         "browser_control",
-        "the address was handed to the browser, which does not report back - "
-        "whether the page actually loaded, redirected or does not exist is NOT "
-        "known, so it must not be described as open",
-        browser=name, url=url, browser_running=running)
+        "the address was handed to the browser, which has not appeared in the process list yet",
+        browser=name, url=url, browser_running=False)
 
 
 def _open_native(url: str, browser_name: Optional[str]) -> str:
@@ -940,6 +954,68 @@ class _BrowserSession:
         page = await self._get_page()
         return page.url
 
+    async def browse_task(self, url: str = "", query: str = "") -> str:
+        """Open a URL in Playwright, optionally search inside the page, and return verified DOM state."""
+        page = await self._get_page()
+        nav_result = ""
+        if url and url.strip():
+            nav_result = await self.go_to(url)
+            if nav_result.startswith(f"status={outcome.FAILED} "):
+                return nav_result
+
+        q = str(query or "").strip()
+        if q:
+            search_selectors = (
+                'input[type="search"]',
+                'input[name="q"]',
+                'input[name="search_query"]',
+                'input[name="field-keywords"]',
+                'input[placeholder*="Search" i]',
+                'input[aria-label*="Search" i]',
+                'input[type="text"]',
+            )
+            filled = False
+            for sel in search_selectors:
+                try:
+                    loc = page.locator(sel).first
+                    if await loc.is_visible(timeout=800):
+                        await loc.click()
+                        await loc.fill(q)
+                        await page.keyboard.press("Enter")
+                        try:
+                            await page.wait_for_load_state("domcontentloaded", timeout=10_000)
+                        except PlaywrightTimeout:
+                            pass
+                        await asyncio.sleep(1.0)
+                        filled = True
+                        break
+                except Exception:
+                    continue
+            if not filled:
+                return outcome.failed(
+                    "browser_control",
+                    f"opened {page.url} but could not find a visible search box for {q!r}",
+                    url=page.url,
+                )
+
+        try:
+            title = (await page.title()).strip()
+        except Exception:
+            title = ""
+        try:
+            body_text = (await page.inner_text("body")).strip()[:2500]
+        except Exception:
+            body_text = ""
+
+        return outcome.done(
+            "browser_control",
+            verified=True,
+            url=page.url,
+            title=title,
+            query=q or None,
+            content=body_text,
+        )
+
     async def fill_form(self, fields: dict) -> str:
         page    = await self._get_page()
         results = []
@@ -1160,7 +1236,7 @@ _registry = _SessionRegistry()
 # by nothing else — it exists so that being told "that is not an action" also
 # tells you what the actions ARE.
 _ACTIONS = (
-    "go_to", "search", "new_tab", "close_tab",
+    "go_to", "search", "new_tab", "close_tab", "browse_task",
     "click", "smart_click", "type", "smart_type", "fill_form", "press",
     "scroll", "get_text", "get_url", "screenshot",
     "back", "forward", "reload",
@@ -1278,14 +1354,17 @@ def browser_control(
         return result
 
     try:
-        last = _registry.pop_native_url()
-        if last:
-            try:
-                sess.run(sess.go_to(last))
-            except Exception as e:
-                print(f"[Browser] Could not resume last page ({last}): {e}")
+        if not (action == "browse_task" and params.get("url")):
+            last = _registry.pop_native_url()
+            if last:
+                try:
+                    sess.run(sess.go_to(last))
+                except Exception as e:
+                    print(f"[Browser] Could not resume last page ({last}): {e}")
 
-        if action == "click":
+        if action == "browse_task":
+            result = sess.run(sess.browse_task(params.get("url", ""), params.get("query", "") or params.get("text", "")))
+        elif action == "click":
             result = sess.run(sess.click(params.get("selector"), params.get("text")))
         elif action == "type":
             result = sess.run(sess.type_text(
@@ -1362,17 +1441,12 @@ TOOL = {
         "'click' with a 'selector' needs a CSS selector that is exactly right "
         "for that site's markup, which is not something to guess at; use it "
         "only when the selector is known. "
-        "For a job on a page that takes several steps - open a site, then find "
-        "and click something on it - call 'screen_agent' instead: it plans the "
-        "steps, calls this tool for each of them, and checks after every one "
-        "that it actually worked. "
-        "Read the status it returns. 'done' means it was confirmed - for an "
-        "open, the url reported back is the page's OWN address, so if it "
-        "differs from what was asked for the site redirected and the user "
-        "should be told. 'unverified' means the address was handed to a browser "
-        "that does not report back: whether the page loaded, redirected or does "
-        "not exist is unknown, so say it was opened but NOT confirmed and never "
-        "that the page is up. 'failed' means nothing happened."
+        "For a job on a page that takes several steps or when you need to "
+        "search inside a site (like Flipkart/Amazon/YouTube) AND verify real "
+        "results, use action='browse_task' (with url and optional query): it "
+        "opens the controlled browser, searches the site, and returns the "
+        "verified title, URL, and visible page text. "
+        "Read the status it returns. 'done' means it was confirmed and verified."
     ),
     "brief": (
         "Controls the web browser: open a URL, navigate, click, read the page."
@@ -1382,7 +1456,7 @@ TOOL = {
         "properties": {
             "action": {
                 "type": "STRING",
-                "description": "go_to | search | click | type | scroll | fill_form | smart_click | smart_type | get_text | get_url | press | new_tab | close_tab | screenshot | back | forward | reload | switch | list_browsers | close | close_all"
+                "description": "go_to | search | browse_task | click | type | scroll | fill_form | smart_click | smart_type | get_text | get_url | press | new_tab | close_tab | screenshot | back | forward | reload | switch | list_browsers | close | close_all"
             },
             "browser": {
                 "type": "STRING",

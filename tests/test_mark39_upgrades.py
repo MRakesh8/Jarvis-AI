@@ -122,6 +122,32 @@ class TestMark39Upgrades(unittest.TestCase):
             self.assertEqual(cancel_res.status_code, 200)
             autonomous_agent._GLOBAL_QUEUE.stop()
 
+    def test_browser_native_outcome_and_browse_task_and_real_executor(self):
+        from actions import browser_control
+
+        with patch("actions.browser_control.appidentity.running", return_value=["chrome.exe"]):
+            res = browser_control._native_outcome("chrome", "https://flipkart.com")
+        self.assertIn("status=done", res)
+        self.assertIn("verified=true", res)
+
+        fake_sess = MagicMock()
+        fake_sess.run.return_value = "status=done tool=browser_control verified=True url=https://www.flipkart.com/search?q=shoes"
+        with patch.object(browser_control._registry, "get", return_value=fake_sess):
+            out = browser_control.browser_control(
+                {"action": "browse_task", "url": "flipkart.com", "query": "running shoes"}
+            )
+        self.assertIn("status=done", out)
+        self.assertIn("verified=True", out)
+
+        q = autonomous_agent.PriorityTaskQueue()
+        ask_seq = [
+            {"text": "", "calls": [{"name": "jarvis_extras", "args": {"action": "check_connectivity"}}]},
+            {"text": "Connectivity verified and step completed.", "calls": []},
+        ]
+        with patch("core.tasks.brain.ask", side_effect=ask_seq):
+            step_out = q._default_step_runner({"step": 1, "description": "Check connectivity"}, "Verify connectivity")
+        self.assertEqual(step_out, "Connectivity verified and step completed.")
+
 
 if __name__ == "__main__":
     unittest.main()

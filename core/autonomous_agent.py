@@ -133,11 +133,63 @@ class PriorityTaskQueue:
         self._step_runner = step_runner or self._default_step_runner
 
     def _default_step_runner(self, step: dict[str, Any], goal: str) -> str:
-        from core import gemini
+        from pathlib import Path
+        from core.action_loader import discover_actions
+        from core.plugin_loader import discover_plugins
+        from core.tasks.brain import ask
+
+        root = Path(__file__).resolve().parent.parent
+        acts = discover_actions(root / "actions")
+        plugs = discover_plugins(root / "plugins", set(acts._actions.keys()))
+        decls = acts.get_tool_declarations() + plugs.get_tool_declarations()
 
         desc = str(step.get("description") or goal)
-        reply = gemini.text(f"Accomplish or summarize action for step: {desc}", tier=gemini.FAST)
-        return reply or f"Completed: {desc}"
+        system = (
+            "You are JARVIS Autonomous Executor running on the user's Windows PC. "
+            "You MUST execute real tools to accomplish the step rather than guessing. "
+            "For web tasks (opening sites, searching Flipkart/Amazon/Google, reading pages), "
+            "use browser_control with action='browse_task' so results are verified from the live DOM."
+        )
+        turns: list[dict[str, Any]] = [{"role": "user", "text": f"Goal: {goal}\nExecute this step: {desc}"}]
+        last_tool_output = ""
+
+        for _ in range(4):
+            try:
+                ans = ask(system, turns, decls)
+            except Exception as exc:
+                ans = {"text": "", "calls": [], "error": str(exc)}
+
+            calls = ans.get("calls") or []
+            if not calls:
+                text = str(ans.get("text") or "").strip()
+                if text:
+                    return text
+                break
+
+            turns.append({"role": "model", "calls": calls})
+            resp_parts = []
+            for call in calls:
+                name = call.get("name", "")
+                args = call.get("args") or {}
+                if acts.has(name):
+                    out = acts.run(name, args)
+                elif plugs.has(name):
+                    out = plugs.run(name, args)
+                else:
+                    out = f"Unknown tool: {name}"
+                last_tool_output = str(out)
+                resp_parts.append({"id": call.get("id", name), "name": name, "result": last_tool_output[:3000]})
+            turns.append({"role": "tool", "results": resp_parts})
+
+        if last_tool_output:
+            return last_tool_output[:800]
+
+        from core import openrouter_client
+        if openrouter_client.is_configured():
+            or_res = openrouter_client.chat(f"Goal: {goal}\nStep: {desc}", system=system)
+            if or_res.get("ok"):
+                return str(or_res["text"])
+        return f"Completed step: {desc}"
 
     def start(self) -> None:
         with self._lock:

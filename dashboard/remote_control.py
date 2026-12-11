@@ -884,7 +884,9 @@ def register_remote_routes(
             "You are JARVIS, a personal AI assistant running on the user's Windows laptop, "
             "responding directly to the user on their mobile phone. "
             "Execute any requested laptop action using your tools immediately, then give a concise, "
-            "natural spoken-style reply (in the same language the user used)."
+            "natural spoken-style reply (in the same language the user used). "
+            "For web tasks (opening a site, searching Flipkart/Amazon/YouTube, checking prices or pages), "
+            "prefer browser_control with action='browse_task' so results are verified from the live page."
         )
         try:
             from core.friday_intelligence import (
