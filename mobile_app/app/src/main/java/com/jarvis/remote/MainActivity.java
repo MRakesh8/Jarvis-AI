@@ -461,6 +461,22 @@ public class MainActivity extends AppCompatActivity {
                     checkForAppUpdate(true);
                 });
             } catch (Exception e) {
+                if (client.hasRelay()) {
+                    try {
+                        JSONObject res = client.relayGetJson("/api/relay/status");
+                        JSONObject lap = res.optJSONObject("laptop");
+                        if (lap != null && lap.optBoolean("online", false)) {
+                            ui.post(() -> {
+                                tvPairError.setText("");
+                                pairOverlay.setVisibility(View.GONE);
+                                tvConnStatus.setText("CLOUD ONLINE");
+                                tvConnStatus.setTextColor(getColor(R.color.green_ok));
+                                appendLog("[SYS] LAN unreachable; connected via Render Cloud Relay.");
+                            });
+                            return;
+                        }
+                    } catch (Exception ignored) {}
+                }
                 ui.post(() -> tvPairError.setText("Failed: " + e.getMessage()));
             }
         });
