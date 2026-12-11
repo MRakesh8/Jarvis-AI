@@ -2253,16 +2253,20 @@ public class MainActivity extends AppCompatActivity {
             try {
                 boolean ok = client.hasDeviceToken() && client.autoReconnectWithDeviceToken(client.getBaseUrl());
                 String discoveredLanUrl = "";
+                boolean cloudOnline = false;
+                JSONObject cloudTelemetry = null;
                 if (!ok && client.hasRelay()) {
                     try {
                         JSONObject res = client.relayGetJson("/api/relay/status");
                         JSONObject lap = res.optJSONObject("laptop");
+                        cloudOnline = lap != null && lap.optBoolean("online", false);
+                        cloudTelemetry = lap != null ? lap.optJSONObject("telemetry") : null;
                         discoveredLanUrl = lap != null ? lap.optString("lan_url", "") : "";
                         if (client.hasDeviceToken() && !discoveredLanUrl.isEmpty() && !discoveredLanUrl.equals(client.getBaseUrl())) {
                             ok = client.autoReconnectWithDeviceToken(discoveredLanUrl);
                         }
                         // Zero-QR auto-pair via Render if device_token missing or rejected
-                        if (!ok && lap != null && lap.optBoolean("online", false)) {
+                        if (!ok && cloudOnline) {
                             JSONObject enq = client.relayPostJson("/api/relay/commands",
                                     new JSONObject().put("kind", "PAIR_DEVICE").put("payload", new JSONObject()));
                             String cmdId = enq.optString("id", "");
@@ -2278,8 +2282,10 @@ public class MainActivity extends AppCompatActivity {
                                             if (rObj != null) {
                                                 String newDevTok = rObj.optString("device_token", "");
                                                 String newLan = rObj.optString("lan_url", discoveredLanUrl);
-                                                if (!newDevTok.isEmpty() && !newLan.isEmpty()) {
+                                                if (!newDevTok.isEmpty()) {
                                                     client.saveDeviceToken(newDevTok);
+                                                }
+                                                if (!newLan.isEmpty()) {
                                                     ok = client.autoReconnectWithDeviceToken(newLan);
                                                 }
                                             }
@@ -2300,6 +2306,22 @@ public class MainActivity extends AppCompatActivity {
                         connectSockets();
                     });
                     toast(isTamil ? "லேப்டாப்புடன் தானாக இணைக்கப்பட்டது!" : "Auto-paired with laptop!");
+                } else if (cloudOnline) {
+                    final JSONObject telFinal = cloudTelemetry;
+                    ui.post(() -> {
+                        pairOverlay.setVisibility(View.GONE);
+                        tvConnStatus.setText("CLOUD ONLINE");
+                        tvConnStatus.setTextColor(getColor(R.color.green_ok));
+                        if (telFinal != null) {
+                            double cpu = telFinal.optDouble("cpu", 0);
+                            double ram = telFinal.optDouble("ram", 0);
+                            double disk = telFinal.optDouble("disk", 0);
+                            int bat = telFinal.optInt("battery", -1);
+                            String batStr = bat >= 0 ? (bat + "%") : "--";
+                            tvTelemetry.setText(String.format(Locale.US, "CPU: %.0f%%  |  RAM: %.0f%%  |  DISK: %.0f%%  |  BAT: %s", cpu, ram, disk, batStr));
+                        }
+                    });
+                    toast(isTamil ? "Render Cloud மூலம் இணைக்கப்பட்டது (QR தேவையில்லை)!" : "Connected via Render Cloud (No QR needed)!");
                 } else {
                     ui.post(() -> {
                         tvConnStatus.setText(isTamil ? "மீண்டும் இணை" : "RE-PAIR");

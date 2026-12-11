@@ -1,8 +1,8 @@
 $ErrorActionPreference = "Stop"
 $RootDir = Split-Path -Parent $PSScriptRoot
-$PyW = Join-Path $RootDir ".venv\Scripts\pythonw.exe"
+$PyW = Join-Path $RootDir ".venv\Scripts\python.exe"
 if (-not (Test-Path $PyW)) {
-    $PyW = Join-Path $RootDir ".venv\Scripts\python.exe"
+    $PyW = Join-Path $RootDir ".venv\Scripts\pythonw.exe"
 }
 $MainPy = Join-Path $RootDir "main.py"
 $IconPath = Join-Path $RootDir "config\jarvis.ico"
