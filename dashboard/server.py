@@ -1406,10 +1406,16 @@ class DashboardServer:
                 status_code=307)
 
         cfg = uvicorn.Config(bounce, host="0.0.0.0", port=PORT,
-                             log_level="warning")
+                             log_level="warning", log_config=None, use_colors=False)
         print(f"[Dashboard] Type by hand:  {self._ip}:{PORT}  "
               f"(sends you to the secure page)")
-        await uvicorn.Server(cfg).serve()
+        class _RedirServer(uvicorn.Server):
+            def install_signal_handlers(self) -> None:
+                pass
+        try:
+            await _RedirServer(cfg).serve()
+        except Exception as exc:
+            print(f"[Dashboard] Redirector skipped ({exc})")
 
     async def serve(self) -> None:
         if not _DEPS_OK:
@@ -1463,6 +1469,7 @@ class DashboardServer:
         cfg = uvicorn.Config(
             self.app, host="0.0.0.0",
             port=SECURE_PORT if use_ssl else PORT, log_level="warning",
+            log_config=None, use_colors=False,
             **({"ssl_keyfile": str(ssl_key), "ssl_certfile": str(ssl_cert)}
                if use_ssl else {}),
         )

@@ -27,7 +27,10 @@ import sys as _sys
 for _stream in ("stdout", "stderr"):
     try:
         _s = getattr(_sys, _stream, None)
-        if _s is not None and hasattr(_s, "reconfigure"):
+        if _s is None:
+            import io as _io
+            setattr(_sys, _stream, _io.StringIO())
+        elif hasattr(_s, "reconfigure"):
             _s.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass          # pythonw / redirected pipes / anything exotic — never fatal
