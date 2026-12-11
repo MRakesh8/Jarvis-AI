@@ -56,7 +56,7 @@ cloud_relay/relay.db
 cloud_relay/.relay_secret
 mobile_app/.gradle/
 mobile_app/local.properties
-mobile_app/app/build/
+mobile_app/app/build/*
 !mobile_app/app/build/outputs/
 !mobile_app/app/build/outputs/apk/
 !mobile_app/app/build/outputs/apk/debug/
