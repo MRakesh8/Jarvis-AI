@@ -938,13 +938,33 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnStopAlarm).setOnClickListener(v -> triggerAlarm(false));
         findViewById(R.id.btnRefreshSecurity).setOnClickListener(v -> refreshSecurityPosture());
         findViewById(R.id.btnViewAudit).setOnClickListener(v -> showAuditDialog());
-        btnLostMode.setOnClickListener(v -> toggleLostMode());
+        btnLostMode.setOnClickListener(v -> runWithBiometric(
+                isTamil ? "தொலைந்த நிலை பாதுகாப்பு" : "Lost Mode Gate",
+                isTamil ? "Lost Mode மாற்ற சரிபார்க்கவும்" : "Authenticate to toggle Laptop Lost Mode",
+                this::toggleLostMode
+        ));
         btnIntruderAlerts.setOnClickListener(v -> showIntruderAlertsDialog());
-        findViewById(R.id.btnAlertChannels).setOnClickListener(v -> showAlertChannelsDialog());
+        findViewById(R.id.btnAlertChannels).setOnClickListener(v -> runWithBiometric(
+                isTamil ? "அலர்ட் சேனல்கள்" : "Alert Channels Gate",
+                isTamil ? "WhatsApp / Telegram அமைப்புகளை மாற்ற சரிபார்க்கவும்" : "Authenticate to edit WhatsApp / Telegram alerts",
+                this::showAlertChannelsDialog
+        ));
         findViewById(R.id.btnTestIntruder).setOnClickListener(v -> triggerIntruderTest());
-        findViewById(R.id.btnConfigRelay).setOnClickListener(v -> showRelayConfigDialog());
-        findViewById(R.id.btnStartJarvisCloud).setOnClickListener(v -> showStartJarvisModeDialog());
-        findViewById(R.id.btnQueueCloudCmd).setOnClickListener(v -> showQueueCloudCommandDialog());
+        findViewById(R.id.btnConfigRelay).setOnClickListener(v -> runWithBiometric(
+                isTamil ? "கிளவுட் ரிலே அமைப்பு" : "Cloud Relay Gate",
+                isTamil ? "Render Relay அமைப்பை மாற்ற சரிபார்க்கவும்" : "Authenticate to configure Render Cloud Relay",
+                this::showRelayConfigDialog
+        ));
+        findViewById(R.id.btnStartJarvisCloud).setOnClickListener(v -> runWithBiometric(
+                isTamil ? "ஜார்விஸ் தொடக்கம்" : "Remote Start Gate",
+                isTamil ? "லேப்டாப்பில் ஜார்விஸ் தொடங்க சரிபார்க்கவும்" : "Authenticate to start JARVIS on laptop",
+                this::showStartJarvisModeDialog
+        ));
+        findViewById(R.id.btnQueueCloudCmd).setOnClickListener(v -> runWithBiometric(
+                isTamil ? "கிளவுட் கட்டளை" : "Cloud Command Gate",
+                isTamil ? "கட்டளை அனுப்ப சரிபார்க்கவும்" : "Authenticate to queue remote laptop command",
+                this::showQueueCloudCommandDialog
+        ));
 
         sbVolume.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
@@ -1026,7 +1046,11 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnSleep).setOnClickListener(v -> runSecuredSystemAction("sleep", true));
         findViewById(R.id.btnRestart).setOnClickListener(v -> runSecuredSystemAction("restart", true));
         findViewById(R.id.btnShutdown).setOnClickListener(v -> runSecuredSystemAction("shutdown", true));
-        findViewById(R.id.btnSetPin).setOnClickListener(v -> showSetPinDialog());
+        findViewById(R.id.btnSetPin).setOnClickListener(v -> runWithBiometric(
+                isTamil ? "பாதுகாப்பு PIN மாற்றம்" : "Security PIN Gate",
+                isTamil ? "PIN மாற்ற கைரேகை/PIN சரிபார்க்கவும்" : "Authenticate to change laptop Security PIN",
+                this::showSetPinDialog
+        ));
 
         findViewById(R.id.btnRefreshProcs).setOnClickListener(v -> io.execute(() -> {
             try {
@@ -1074,6 +1098,33 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
+    private void runWithBiometric(String title, String subtitle, Runnable onSuccess) {
+        BiometricManager bm = BiometricManager.from(this);
+        int canAuth = bm.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
+        if (canAuth == BiometricManager.BIOMETRIC_SUCCESS) {
+            BiometricPrompt prompt = new BiometricPrompt(this, ContextCompat.getMainExecutor(this),
+                    new BiometricPrompt.AuthenticationCallback() {
+                        @Override
+                        public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                            onSuccess.run();
+                        }
+
+                        @Override
+                        public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                            toast((isTamil ? "சரிபார்ப்பு ரத்து: " : "Auth cancelled: ") + errString);
+                        }
+                    });
+            BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
+                    .setTitle(title)
+                    .setSubtitle(subtitle)
+                    .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                    .build();
+            prompt.authenticate(info);
+        } else {
+            onSuccess.run();
+        }
+    }
+
     private void runSecuredSystemAction(String action, boolean needsPinOrConfirm) {
         Runnable execute = () -> {
             if (!needsPinOrConfirm) {
@@ -1090,26 +1141,11 @@ public class MainActivity extends AppCompatActivity {
                     .setNegativeButton("Cancel", null)
                     .show();
         };
-
-        BiometricManager bm = BiometricManager.from(this);
-        if (bm.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-                == BiometricManager.BIOMETRIC_SUCCESS) {
-            BiometricPrompt prompt = new BiometricPrompt(this, ContextCompat.getMainExecutor(this),
-                    new BiometricPrompt.AuthenticationCallback() {
-                        @Override
-                        public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
-                            execute.run();
-                        }
-                    });
-            BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
-                    .setTitle("JARVIS Security Gate")
-                    .setSubtitle("Authenticate to " + action + " laptop")
-                    .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-                    .build();
-            prompt.authenticate(info);
-        } else {
-            execute.run();
-        }
+        runWithBiometric(
+                isTamil ? "ஜார்விஸ் பாதுகாப்பு" : "JARVIS Security Gate",
+                (isTamil ? "தொடர உறுதிப்படுத்தவும்: " : "Authenticate to ") + action + " laptop",
+                execute
+        );
     }
 
     private void sendSystemAction(String action, String pin) {
@@ -1671,24 +1707,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void runAlarmWithBiometric(boolean start) {
-        BiometricManager bm = BiometricManager.from(this);
-        if (bm.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-                == BiometricManager.BIOMETRIC_SUCCESS) {
-            BiometricPrompt prompt = new BiometricPrompt(this, ContextCompat.getMainExecutor(this),
-                    new BiometricPrompt.AuthenticationCallback() {
-                        @Override
-                        public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
-                            triggerAlarm(start);
-                        }
-                    });
-            prompt.authenticate(new BiometricPrompt.PromptInfo.Builder()
-                    .setTitle("Confirm Laptop Emergency Alarm")
-                    .setSubtitle("Unmutes laptop & rings loud siren for 60s")
-                    .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-                    .build());
-        } else {
-            triggerAlarm(start);
-        }
+        runWithBiometric(
+                isTamil ? "அவசர அலாரம்" : "Confirm Laptop Emergency Alarm",
+                isTamil ? "லேப்டாப்பை unmute செய்து 60s அலாரம் ஒலிக்கும்" : "Unmutes laptop & rings loud siren for 60s",
+                () -> triggerAlarm(start)
+        );
     }
 
     private void triggerAlarm(boolean start) {
