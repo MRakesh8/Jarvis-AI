@@ -10,9 +10,20 @@ android {
         applicationId "com.jarvis.remote"
         minSdk 26
         targetSdk 35
-        versionCode 17
-        versionName "1.6.2"
+        versionCode 19
+        versionName "1.6.4"
         buildConfigField "long", "BUILD_TIME_MS", "${System.currentTimeMillis()}L"
+
+        def relayUrl = ""
+        def relaySecret = ""
+        def relayCfgFile = rootProject.file("../config/cloud_relay.json")
+        if (relayCfgFile.exists()) {
+            def parsed = new groovy.json.JsonSlurper().parse(relayCfgFile)
+            relayUrl = (parsed?.relay_url ?: "").toString()
+            relaySecret = (parsed?.relay_secret ?: "").toString()
+        }
+        buildConfigField "String", "DEFAULT_RELAY_URL", "\"${relayUrl.replace('"', '\\"')}\""
+        buildConfigField "String", "DEFAULT_RELAY_SECRET", "\"${relaySecret.replace('"', '\\"')}\""
     }
 
     buildFeatures {

@@ -45,6 +45,12 @@ public class JarvisClient {
         this.deviceToken = prefs.getString("device_token", "");
         this.relayUrl = prefs.getString("relay_url", "");
         this.relaySecret = prefs.getString("relay_secret", "");
+        if (this.relayUrl.isEmpty() && !BuildConfig.DEFAULT_RELAY_URL.isEmpty()) {
+            this.relayUrl = normalizeUrl(BuildConfig.DEFAULT_RELAY_URL);
+        }
+        if (this.relaySecret.isEmpty() && !BuildConfig.DEFAULT_RELAY_SECRET.isEmpty()) {
+            this.relaySecret = BuildConfig.DEFAULT_RELAY_SECRET;
+        }
         this.relayHttp = new OkHttpClient.Builder()
                 .connectTimeout(10, TimeUnit.SECONDS)
                 .readTimeout(20, TimeUnit.SECONDS)

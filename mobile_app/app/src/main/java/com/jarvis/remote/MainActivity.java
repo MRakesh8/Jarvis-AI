@@ -472,6 +472,9 @@ public class MainActivity extends AppCompatActivity {
                                 tvConnStatus.setText("CLOUD ONLINE");
                                 tvConnStatus.setTextColor(getColor(R.color.green_ok));
                                 appendLog("[SYS] LAN unreachable; connected via Render Cloud Relay.");
+                                connectRelaySocket();
+                                refreshRelayStatus();
+                                checkForAppUpdate(true);
                             });
                             return;
                         }
@@ -521,19 +524,27 @@ public class MainActivity extends AppCompatActivity {
         io.execute(() -> {
             try {
                 JSONObject res;
-                try {
-                    res = client.postJson("/api/remote/chat", new JSONObject().put("text", cmd));
-                } catch (Exception chatErr) {
-                    if (String.valueOf(chatErr.getMessage()).contains("404")) {
-                        // Fallback if laptop is running an older Jarvis instance (needs restart for /api/remote/chat)
-                        client.postJson("/api/command", new JSONObject().put("text", cmd));
-                        ui.post(() -> {
-                            appendLog("[SYS] Sent via /api/command (restart Jarvis on laptop for direct mobile voice replies).");
-                            if (voiceLoopActive) listenOnce();
-                        });
-                        return;
+                if (!client.hasSession() && client.hasRelay()) {
+                    res = executeRelayCommandAndWait("JARVIS_CHAT", new JSONObject().put("text", cmd), 25000);
+                } else {
+                    try {
+                        res = client.postJson("/api/remote/chat", new JSONObject().put("text", cmd));
+                    } catch (Exception chatErr) {
+                        if (String.valueOf(chatErr.getMessage()).contains("404")) {
+                            // Fallback if laptop is running an older Jarvis instance (needs restart for /api/remote/chat)
+                            client.postJson("/api/command", new JSONObject().put("text", cmd));
+                            ui.post(() -> {
+                                appendLog("[SYS] Sent via /api/command (restart Jarvis on laptop for direct mobile voice replies).");
+                                if (voiceLoopActive) listenOnce();
+                            });
+                            return;
+                        }
+                        if (client.hasRelay()) {
+                            res = executeRelayCommandAndWait("JARVIS_CHAT", new JSONObject().put("text", cmd), 25000);
+                        } else {
+                            throw chatErr;
+                        }
                     }
-                    throw chatErr;
                 }
                 String reply = res.optString("reply", "");
                 if (!reply.isEmpty()) {
@@ -768,7 +779,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startPhoneMic() {
-        if (!client.hasSession() && !btConnected) {
+        if (!client.hasSession() && !client.hasRelay() && !btConnected) {
             toast("Pair with your laptop first.");
             return;
         }
@@ -1679,15 +1690,16 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void fetchLaptopLocation(boolean autoEnable) {
-        if (!client.hasSession()) {
+        if (!client.hasSession() && !client.hasRelay()) {
             toast("Connect to your laptop first.");
             return;
         }
         ui.post(() -> tvLocationStatus.setText("Location: Enabling & locating laptop..."));
         io.execute(() -> {
             try {
-                JSONObject res = client.postJson("/api/remote/security/location",
-                        new JSONObject().put("auto_enable", autoEnable));
+                JSONObject res = client.hasSession()
+                        ? client.postJson("/api/remote/security/location", new JSONObject().put("auto_enable", autoEnable))
+                        : executeRelayCommandAndWait("FIND_LOCATION", new JSONObject(), 15000);
                 boolean ok = res.optBoolean("ok", false);
                 if (!ok) {
                     ui.post(() -> tvLocationStatus.setText("Location: Unavailable (check laptop internet)"));
@@ -1748,14 +1760,22 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void triggerAlarm(boolean start) {
-        if (!client.hasSession()) return;
+        if (!client.hasSession() && !client.hasRelay()) return;
         io.execute(() -> {
             try {
-                JSONObject body = new JSONObject()
-                        .put("action", start ? "start" : "stop")
-                        .put("confirm", true)
-                        .put("duration_sec", 60);
-                client.postJson("/api/remote/security/alarm", body);
+                if (client.hasSession()) {
+                    JSONObject body = new JSONObject()
+                            .put("action", start ? "start" : "stop")
+                            .put("confirm", true)
+                            .put("duration_sec", 60);
+                    client.postJson("/api/remote/security/alarm", body);
+                } else {
+                    executeRelayCommandAndWait(
+                            start ? "RING_ALARM" : "STOP_ALARM",
+                            new JSONObject().put("duration_sec", 60),
+                            10000
+                    );
+                }
                 toast(start ? "Laptop emergency alarm ringing!" : "Laptop alarm stopped.");
                 refreshSecurityPosture();
             } catch (Exception e) {
@@ -1810,18 +1830,27 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void toggleLostMode() {
-        if (!client.hasSession()) {
+        if (!client.hasSession() && !client.hasRelay()) {
             toast("Connect to your laptop first.");
             return;
         }
         boolean enable = !lostModeActive;
         io.execute(() -> {
             try {
-                JSONObject body = new JSONObject()
-                        .put("active", enable)
-                        .put("lock_now", true)
-                        .put("message", "This laptop is lost. Contact the owner.");
-                client.postJson("/api/remote/security/lost-mode", body);
+                if (client.hasSession()) {
+                    JSONObject body = new JSONObject()
+                            .put("active", enable)
+                            .put("lock_now", true)
+                            .put("message", "This laptop is lost. Contact the owner.");
+                    client.postJson("/api/remote/security/lost-mode", body);
+                } else {
+                    executeRelayCommandAndWait(
+                            enable ? "LOST_MODE_ON" : "LOST_MODE_OFF",
+                            new JSONObject().put("message", "This laptop is lost. Contact the owner."),
+                            10000
+                    );
+                    lostModeActive = enable;
+                }
                 toast(enable ? "Lost Mode ON: Laptop locked & tracking." : "Lost Mode turned OFF.");
                 refreshSecurityPosture();
             } catch (Exception e) {
@@ -2429,6 +2458,39 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
+    private JSONObject executeRelayCommandAndWait(String kind, JSONObject payload, int timeoutMs) throws Exception {
+        JSONObject enq = client.relayPostJson("/api/relay/commands",
+                new JSONObject().put("kind", kind).put("payload", payload != null ? payload : new JSONObject()));
+        String cmdId = enq.optString("id", "");
+        if (cmdId.isEmpty()) {
+            throw new java.io.IOException("Failed to queue cloud command");
+        }
+        long deadline = System.currentTimeMillis() + Math.max(3000, timeoutMs);
+        while (System.currentTimeMillis() < deadline) {
+            Thread.sleep(450);
+            JSONObject st = client.relayGetJson("/api/relay/status");
+            JSONArray arr = st.optJSONArray("commands");
+            if (arr != null) {
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject c = arr.optJSONObject(i);
+                    if (c != null && cmdId.equals(c.optString("id"))) {
+                        String status = c.optString("status", "");
+                        if ("completed".equals(status)) {
+                            JSONObject rObj = c.optJSONObject("result");
+                            return rObj != null ? rObj : new JSONObject().put("ok", true);
+                        } else if ("failed".equals(status)) {
+                            JSONObject rObj = c.optJSONObject("result");
+                            String err = rObj != null ? rObj.optString("error", "Cloud command failed") : "Cloud command failed";
+                            throw new java.io.IOException(err);
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        throw new java.io.IOException("Laptop did not respond via Render Cloud in time");
+    }
+
     private void sendRelayCommand(String kind, JSONObject payload) {
         if (!client.hasRelay()) {
             toast("Tap Setup in Render Cloud Relay card first.");
@@ -2580,14 +2642,22 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void captureAndSaveScreenshot() {
-        if (!client.hasSession()) {
+        if (!client.hasSession() && !client.hasRelay()) {
             toast(isTamil ? "முதலில் லேப்டாப்புடன் இணையுங்கள்." : "Connect to your laptop first.");
             return;
         }
         toast(isTamil ? "திரைப்படம் எடுக்கப்படுகிறது..." : "Capturing laptop screenshot...");
         io.execute(() -> {
             try {
-                byte[] jpg = client.downloadBytes("/api/remote/screenshot");
+                byte[] jpg;
+                if (client.hasSession()) {
+                    jpg = client.downloadBytes("/api/remote/screenshot");
+                } else {
+                    JSONObject res = executeRelayCommandAndWait("SCREENSHOT", new JSONObject(), 15000);
+                    String b64 = res.optString("image_b64", "");
+                    if (b64.isEmpty()) throw new java.io.IOException("Empty screenshot");
+                    jpg = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                }
                 File dir = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
                 if (dir == null) dir = getFilesDir();
                 String fname = "jarvis_screen_" + System.currentTimeMillis() + ".jpg";

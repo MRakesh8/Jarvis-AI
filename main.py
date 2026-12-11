@@ -2799,11 +2799,10 @@ class JarvisLive:
             print(f"[Dashboard] Disabled: {e}")
             self._dashboard = None
 
-        # Ensure Cloud Relay watchdog is running if cloud_relay.json is configured
+        # Keep Render Cloud Relay watchdog alive in-process if cloud_relay.json is configured
         try:
             _relay_cfg = BASE_DIR / "config" / "cloud_relay.json"
-            _watchdog_py = BASE_DIR / "scripts" / "laptop_watchdog.py"
-            if _relay_cfg.exists() and _watchdog_py.exists():
+            if _relay_cfg.exists():
                 _rc = json.loads(_relay_cfg.read_text(encoding="utf-8-sig"))
                 if _rc.get("relay_url") and _rc.get("relay_secret"):
                     import psutil as _psutil
@@ -2812,15 +2811,9 @@ class JarvisLive:
                         for p in _psutil.process_iter(["cmdline"])
                     )
                     if not _wd_running:
-                        _flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-                        subprocess.Popen(
-                            [sys.executable, str(_watchdog_py)],
-                            cwd=str(BASE_DIR),
-                            stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL,
-                            creationflags=_flags,
-                        )
-                        print("[Watchdog] Started Cloud Relay watchdog in background.")
+                        from scripts.laptop_watchdog import run_watchdog_loop
+                        self._keep_task(asyncio.create_task(run_watchdog_loop()))
+                        print("[Watchdog] Cloud Relay loop started inside JARVIS.")
         except Exception as e:
             print(f"[Watchdog] Auto-start skipped: {e}")
 

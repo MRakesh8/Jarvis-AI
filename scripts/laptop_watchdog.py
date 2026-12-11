@@ -202,6 +202,19 @@ def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
                 return False, {"error": "Webcam unavailable"}
             return True, {"image_b64": base64.b64encode(jpg).decode("ascii")}
 
+        if kind == "SCREENSHOT":
+            import base64
+            import io as _io
+            import mss
+            from PIL import Image
+            with mss.mss() as sct:
+                mon = sct.monitors[1] if len(sct.monitors) > 1 else sct.monitors[0]
+                raw = sct.grab(mon)
+                img = Image.frombytes("RGB", raw.size, raw.bgra, "raw", "BGRX")
+                buf = _io.BytesIO()
+                img.save(buf, format="JPEG", quality=80)
+                return True, {"image_b64": base64.b64encode(buf.getvalue()).decode("ascii")}
+
         if kind == "SMART_HOME":
             from plugins.smart_home import execute_smart_action
             res = execute_smart_action(
