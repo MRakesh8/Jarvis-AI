@@ -90,6 +90,31 @@ class TestCloudRelayAndWatchdog(unittest.TestCase):
     def test_watchdog_is_jarvis_running_returns_bool(self):
         self.assertIsInstance(is_jarvis_running(), bool)
 
+    def test_persistent_zero_qr_auto_pairing_across_restart(self):
+        from dashboard.server import DashboardServer
+        s1 = DashboardServer()
+        c1 = TestClient(s1.app)
+        key = s1.new_key()
+        r_login = c1.post("/login", json={"pin": key})
+        self.assertEqual(r_login.status_code, 200)
+        dev_tok = r_login.json().get("device_token")
+        self.assertTrue(dev_tok)
+
+        # Simulate full laptop/server restart with a brand new DashboardServer instance
+        s2 = DashboardServer()
+        c2 = TestClient(s2.app)
+        r_auto = c2.post("/api/device-login", json={"device_token": dev_tok})
+        self.assertEqual(r_auto.status_code, 200)
+        self.assertTrue(r_auto.json()["ok"])
+        new_tok = r_auto.json()["token"]
+
+        # Verify the newly issued token works on protected remote endpoints
+        r_tel = c2.get("/api/remote/telemetry", headers={"Authorization": f"Bearer {new_tok}"})
+        self.assertEqual(r_tel.status_code, 200)
+
+        # Clean up trusted devices test entry
+        s2._clear_trusted_devices()
+
 
 if __name__ == "__main__":
     unittest.main()

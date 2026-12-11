@@ -34,6 +34,7 @@ public class JarvisClient {
     private final OkHttpClient relayHttp;
     private String baseUrl = "";
     private String token = "";
+    private String deviceToken = "";
     private String relayUrl = "";
     private String relaySecret = "";
 
@@ -41,6 +42,7 @@ public class JarvisClient {
         this.prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         this.baseUrl = prefs.getString("base_url", "");
         this.token = prefs.getString("token", "");
+        this.deviceToken = prefs.getString("device_token", "");
         this.relayUrl = prefs.getString("relay_url", "");
         this.relaySecret = prefs.getString("relay_secret", "");
         this.relayHttp = new OkHttpClient.Builder()
@@ -53,7 +55,9 @@ public class JarvisClient {
 
     public String getBaseUrl() { return baseUrl; }
     public String getToken() { return token; }
+    public String getDeviceToken() { return deviceToken; }
     public boolean hasSession() { return !baseUrl.isEmpty() && !token.isEmpty(); }
+    public boolean hasDeviceToken() { return !deviceToken.isEmpty(); }
     public String getRelayUrl() { return relayUrl; }
     public String getRelaySecret() { return relaySecret; }
     public boolean hasRelay() { return !relayUrl.isEmpty() && !relaySecret.isEmpty(); }
@@ -163,8 +167,39 @@ public class JarvisClient {
                 throw new IOException(obj.optString("error", "Pairing failed (" + res.code() + ")"));
             }
             String tok = obj.getString("token");
+            String devTok = obj.optString("device_token", "");
+            if (!devTok.isEmpty()) {
+                this.deviceToken = devTok;
+                prefs.edit().putString("device_token", devTok).apply();
+            }
             saveSession(norm, tok, trustSelfSigned);
             return obj;
+        }
+    }
+
+    public boolean autoReconnectWithDeviceToken(String candidateUrl) {
+        if (deviceToken.isEmpty() || candidateUrl == null || candidateUrl.trim().isEmpty()) {
+            return false;
+        }
+        String norm = normalizeUrl(candidateUrl);
+        boolean trust = prefs.getBoolean("trust_self_signed", true);
+        try {
+            JSONObject payload = new JSONObject().put("device_token", deviceToken);
+            Request req = new Request.Builder()
+                    .url(norm + "/api/device-login")
+                    .post(RequestBody.create(payload.toString(), JSON_MT))
+                    .build();
+            try (Response res = http.newCall(req).execute()) {
+                if (!res.isSuccessful() || res.body() == null) return false;
+                JSONObject obj = new JSONObject(res.body().string());
+                if (!obj.optBoolean("ok", false)) return false;
+                String tok = obj.optString("token", "");
+                if (tok.isEmpty()) return false;
+                saveSession(norm, tok, trust);
+                return true;
+            }
+        } catch (Exception e) {
+            return false;
         }
     }
 
@@ -288,6 +323,32 @@ public class JarvisClient {
                 throw new IOException(obj.optString("error", "Relay HTTP " + res.code()));
             }
             return obj;
+        }
+    }
+
+    public byte[] relayDownloadBytesWithProgress(String path, DownloadProgressListener listener) throws Exception {
+        Request req = new Request.Builder()
+                .url(relayUrl + path)
+                .header("Authorization", "Bearer " + relaySecret)
+                .get()
+                .build();
+        try (Response res = relayHttp.newCall(req).execute()) {
+            if (!res.isSuccessful() || res.body() == null) {
+                throw new IOException("Relay download failed (" + res.code() + ")");
+            }
+            long total = res.body().contentLength();
+            try (java.io.InputStream in = res.body().byteStream();
+                 java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream()) {
+                byte[] buf = new byte[32768];
+                long readSum = 0;
+                int n;
+                while ((n = in.read(buf)) != -1) {
+                    out.write(buf, 0, n);
+                    readSum += n;
+                    if (listener != null) listener.onProgress(readSum, total);
+                }
+                return out.toByteArray();
+            }
         }
     }
 

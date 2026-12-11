@@ -50,9 +50,15 @@ screenshots/
 config/remote_pin.json
 config/security_alerts.json
 config/cloud_relay.json
+config/trusted_devices.json
 reports/security_alerts/
 cloud_relay/relay.db
 cloud_relay/.relay_secret
 mobile_app/.gradle/
 mobile_app/local.properties
 mobile_app/app/build/
+!mobile_app/app/build/outputs/
+!mobile_app/app/build/outputs/apk/
+!mobile_app/app/build/outputs/apk/debug/
+!mobile_app/app/build/outputs/apk/debug/app-debug.apk
+!mobile_app/app/build/outputs/apk/debug/output-metadata.json

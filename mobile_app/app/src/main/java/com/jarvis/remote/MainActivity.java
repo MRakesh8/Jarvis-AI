@@ -10,6 +10,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -54,6 +55,11 @@ import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.journeyapps.barcodescanner.ScanContract;
@@ -88,6 +94,8 @@ public class MainActivity extends AppCompatActivity {
     private final Handler ui = new Handler(Looper.getMainLooper());
 
     private View tabHud, tabScreen, tabPad, tabSystem, tabFiles, pairOverlay, updateBanner, updatesOverlay;
+    private View topAppBar, topUtilityBar, screenToolbar, bottomNavView;
+    private boolean screenFullscreen = false;
     private TextView tvConnStatus, tvTelemetry, tvActiveWin, tvHudLog, tvProcs, tvFilesCwd, tvPairError, tvUpdateInfo;
     private TextView tvSystemUpdateSummary, tvUpdateBadgePill, tvUpdateHeroTitle, tvUpdateHeroSub, tvUpdateProgress;
     private TextView tvInstalledMeta, tvServerMeta, tvReleaseNotes, tvLaptopCoreStatus;
@@ -96,13 +104,16 @@ public class MainActivity extends AppCompatActivity {
     private ProgressBar pbUpdateDownload;
     private SeekBar sbVolume, sbBrightness;
     private Button btnUpdatesTop, btnUpdateAction, btnLiveTrack, btnLostMode, btnIntruderAlerts, btnLangToggle;
-    private Button chipBrief, chipHealth, chipSnap, chipLocate, btnSnapScreen;
+    private Button chipBrief, chipHealth, chipSnap, chipLocate, btnSnapScreen, btnFullscreenScreen, btnExitFullscreen;
     private boolean isTamil = false;
     private String pendingUpdateSha = "";
     private String installedApkSha = "";
     private long installedLastUpdateMs = 0L;
     private long lastUpdateCheckMs = 0L;
+    private long lastAutoReconnectMs = 0L;
+    private volatile boolean autoReconnecting = false;
     private volatile boolean updateAvailable = false;
+    private volatile boolean updateFromRelay = false;
     private volatile boolean downloadingUpdate = false;
     private volatile boolean liveTrackActive = false;
     private volatile boolean lostModeActive = false;
@@ -193,6 +204,16 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        View root = findViewById(R.id.rootLayout);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
+            if (screenFullscreen) {
+                v.setPadding(0, 0, 0, 0);
+            } else {
+                Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            }
+            return WindowInsetsCompat.CONSUMED;
+        });
         client = new JarvisClient(this);
         isTamil = getSharedPreferences("jarvis_remote_prefs", MODE_PRIVATE).getBoolean("lang_tamil", false);
 
@@ -226,6 +247,9 @@ public class MainActivity extends AppCompatActivity {
         if (client.hasSession()) {
             pairOverlay.setVisibility(View.GONE);
             connectSockets();
+        } else if (client.hasDeviceToken()) {
+            pairOverlay.setVisibility(View.GONE);
+            tryAutoReconnect(true);
         } else {
             pairOverlay.setVisibility(View.VISIBLE);
         }
@@ -260,6 +284,12 @@ public class MainActivity extends AppCompatActivity {
         chipSnap = findViewById(R.id.chipSnap);
         chipLocate = findViewById(R.id.chipLocate);
         btnSnapScreen = findViewById(R.id.btnSnapScreen);
+        btnFullscreenScreen = findViewById(R.id.btnFullscreenScreen);
+        btnExitFullscreen = findViewById(R.id.btnExitFullscreen);
+        topAppBar = findViewById(R.id.topAppBar);
+        topUtilityBar = findViewById(R.id.topUtilityBar);
+        screenToolbar = findViewById(R.id.screenToolbar);
+        bottomNavView = findViewById(R.id.bottomNav);
         sbVolume = findViewById(R.id.sbVolume);
         sbBrightness = findViewById(R.id.sbBrightness);
         tvVolumeLabel = findViewById(R.id.tvVolumeLabel);
@@ -316,6 +346,9 @@ public class MainActivity extends AppCompatActivity {
             tabFiles.setVisibility(View.GONE);
 
             int id = item.getItemId();
+            if (id != R.id.nav_screen && screenFullscreen) {
+                setScreenFullscreen(false);
+            }
             if (id == R.id.nav_hud) tabHud.setVisibility(View.VISIBLE);
             else if (id == R.id.nav_screen) tabScreen.setVisibility(View.VISIBLE);
             else if (id == R.id.nav_pad) tabPad.setVisibility(View.VISIBLE);
@@ -348,6 +381,8 @@ public class MainActivity extends AppCompatActivity {
         chipSnap.setOnClickListener(v -> captureAndSaveScreenshot());
         chipLocate.setOnClickListener(v -> fetchLaptopLocation(true));
         btnSnapScreen.setOnClickListener(v -> captureAndSaveScreenshot());
+        btnFullscreenScreen.setOnClickListener(v -> setScreenFullscreen(!screenFullscreen));
+        btnExitFullscreen.setOnClickListener(v -> setScreenFullscreen(false));
 
         findViewById(R.id.btnPairToggle).setOnClickListener(v -> {
             pairOverlay.setVisibility(
@@ -1296,12 +1331,28 @@ public class MainActivity extends AppCompatActivity {
                 ui.post(() -> {
                     tvTelemetry.setText(line);
                     tvActiveWin.setText(win);
+                    tvConnStatus.setText("ONLINE");
+                    tvConnStatus.setTextColor(getColor(R.color.green_ok));
                 });
                 long now = System.currentTimeMillis();
                 if (now - lastUpdateCheckMs > 30000L) {
                     checkForAppUpdate(false);
                 }
-            } catch (Exception ignored) {}
+            } catch (Exception e) {
+                String msg = e.getMessage() != null ? e.getMessage() : "";
+                ui.post(() -> {
+                    if (msg.contains("401")) {
+                        tvConnStatus.setText(isTamil ? "மீண்டும் இணைகிறது..." : "RECONNECTING...");
+                        tvConnStatus.setTextColor(getColor(R.color.amber_warn));
+                    } else {
+                        tvConnStatus.setText("OFFLINE");
+                        tvConnStatus.setTextColor(getColor(R.color.red_danger));
+                    }
+                });
+                if (client.hasDeviceToken()) {
+                    tryAutoReconnect(false);
+                }
+            }
         });
     }
 
@@ -1318,11 +1369,11 @@ public class MainActivity extends AppCompatActivity {
 
     private void openUpdatesScreen() {
         updatesOverlay.setVisibility(View.VISIBLE);
-        if (client.hasSession()) {
+        if (client.hasSession() || client.hasRelay()) {
             checkForAppUpdate(true);
         } else {
-            tvUpdateHeroTitle.setText("Pair with Laptop First");
-            tvUpdateHeroSub.setText("Connect to your Jarvis AI laptop to check for live updates.");
+            tvUpdateHeroTitle.setText("Pair or Setup Relay First");
+            tvUpdateHeroSub.setText("Connect to your laptop or Render Cloud Relay to check for live updates.");
         }
     }
 
@@ -1351,21 +1402,37 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void checkForAppUpdate(boolean force) {
-        if (!client.hasSession()) return;
+        if (!client.hasSession() && !client.hasRelay()) return;
         lastUpdateCheckMs = System.currentTimeMillis();
         if (force) {
             ui.post(() -> {
                 tvUpdateBadgePill.setText("CHECKING...");
                 tvUpdateHeroTitle.setText("Checking for updates...");
-                tvUpdateHeroSub.setText("Querying your laptop server over encrypted link.");
+                tvUpdateHeroSub.setText("Checking Laptop & Render Cloud Relay...");
             });
         }
         io.execute(() -> {
             try {
-                JSONObject status = client.getJson("/api/remote/updates/status");
-                JSONObject info = status.optJSONObject("mobile_app");
-                if (info == null) info = client.getJson("/api/remote/app-version");
-                JSONObject core = status.optJSONObject("laptop_core");
+                JSONObject info = null;
+                JSONObject core = null;
+                boolean viaRelay = false;
+                if (client.hasSession()) {
+                    try {
+                        JSONObject status = client.getJson("/api/remote/updates/status");
+                        info = status.optJSONObject("mobile_app");
+                        core = status.optJSONObject("laptop_core");
+                        if (info == null) info = client.getJson("/api/remote/app-version");
+                    } catch (Exception ignored) {
+                        info = null;
+                    }
+                }
+                if ((info == null || !info.optBoolean("available", false)) && client.hasRelay()) {
+                    info = client.relayGetJson("/api/relay/app-version" + (force ? "?force=1" : ""));
+                    viaRelay = true;
+                }
+                if (info == null) {
+                    throw new java.io.IOException("No update server reachable");
+                }
 
                 boolean avail = info.optBoolean("available", false);
                 String sha = info.optString("sha256", "");
@@ -1379,10 +1446,10 @@ public class MainActivity extends AppCompatActivity {
                 String serverShort = sha.isEmpty() ? "--" : sha.substring(0, Math.min(12, sha.length()));
 
                 boolean shaDiffers = !sha.isEmpty() && (installedApkSha.isEmpty() || !sha.equalsIgnoreCase(installedApkSha));
-                boolean isNewer = avail && shaDiffers && (
+                boolean isNewer = avail && (
                         serverVerCode > BuildConfig.VERSION_CODE
-                                || serverMtime > BuildConfig.BUILD_TIME_MS
-                                || (installedLastUpdateMs > 0 && serverMtime > installedLastUpdateMs)
+                                || (shaDiffers && (serverMtime > BuildConfig.BUILD_TIME_MS + 5000L
+                                        || (installedLastUpdateMs > 0 && serverMtime > installedLastUpdateMs + 5000L)))
                 );
 
                 JSONArray notesArr = info.optJSONArray("release_notes");
@@ -1394,20 +1461,23 @@ public class MainActivity extends AppCompatActivity {
                 } else {
                     notesSb.append("• Latest stability & security improvements.\n");
                 }
+                String srcLabel = viaRelay ? "Render Cloud Relay" : "Local Laptop";
                 String coreText = core != null
-                        ? String.format(Locale.US, "Laptop Online · Security PIN: %s",
+                        ? String.format(Locale.US, "Source: %s · Security PIN: %s",
+                                srcLabel,
                                 core.optBoolean("security_pin_enabled") ? "Active" : "Not Set")
-                        : "Laptop Online";
+                        : "Source: " + srcLabel;
 
                 String installedStr = String.format(Locale.US, "Installed: v%s (%d) · SHA %s",
                         BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, installedShort);
                 String serverStr = avail
-                        ? String.format(Locale.US, "Laptop Build: v%s (%d) · %.1f MB · SHA %s",
-                                serverVerName, serverVerCode, sizeMb, serverShort)
-                        : "Laptop Build: No APK built yet on laptop";
+                        ? String.format(Locale.US, "%s Build: v%s (%d) · %.1f MB · SHA %s",
+                                srcLabel, serverVerName, serverVerCode, sizeMb, serverShort)
+                        : srcLabel + ": No APK built yet";
 
                 pendingUpdateSha = sha;
                 updateAvailable = isNewer;
+                updateFromRelay = viaRelay;
 
                 ui.post(() -> {
                     tvInstalledMeta.setText(installedStr);
@@ -1475,7 +1545,7 @@ public class MainActivity extends AppCompatActivity {
         });
         io.execute(() -> {
             try {
-                byte[] apkBytes = client.downloadBytesWithProgress("/api/remote/app-apk", (read, total) -> {
+                JarvisClient.DownloadProgressListener prog = (read, total) -> {
                     int pct = total > 0 ? (int) Math.min(100, (read * 100L) / total) : 0;
                     double readMb = read / (1024.0 * 1024.0);
                     double totMb = total > 0 ? total / (1024.0 * 1024.0) : 0.0;
@@ -1485,7 +1555,21 @@ public class MainActivity extends AppCompatActivity {
                                 ? String.format(Locale.US, "Downloading %.1f / %.1f MB (%d%%)", readMb, totMb, pct)
                                 : String.format(Locale.US, "Downloading %.1f MB...", readMb));
                     });
-                });
+                };
+                byte[] apkBytes;
+                if (updateFromRelay || !client.hasSession()) {
+                    apkBytes = client.relayDownloadBytesWithProgress("/api/relay/app-apk", prog);
+                } else {
+                    try {
+                        apkBytes = client.downloadBytesWithProgress("/api/remote/app-apk", prog);
+                    } catch (Exception localErr) {
+                        if (client.hasRelay()) {
+                            apkBytes = client.relayDownloadBytesWithProgress("/api/relay/app-apk", prog);
+                        } else {
+                            throw localErr;
+                        }
+                    }
+                }
                 MessageDigest md = MessageDigest.getInstance("SHA-256");
                 byte[] dig = md.digest(apkBytes);
                 StringBuilder sb = new StringBuilder();
@@ -1873,6 +1957,7 @@ public class MainActivity extends AppCompatActivity {
                         toast("🟢 Laptop just connected to the internet!");
                         ui.post(() -> appendLog("CLOUD RELAY: 🟢 Laptop is back ONLINE!"));
                         refreshRelayStatus();
+                        if (client.hasDeviceToken()) tryAutoReconnect(true);
                     } else if ("laptop_offline".equals(type)) {
                         ui.post(() -> appendLog("CLOUD RELAY: Laptop went offline."));
                         refreshRelayStatus();
@@ -1881,10 +1966,48 @@ public class MainActivity extends AppCompatActivity {
                         toast("Cloud Command " + (ok ? "executed!" : "failed."));
                         ui.post(() -> appendLog("CLOUD RESULT: " + obj.optString("result", "")));
                         refreshRelayStatus();
+                        if (ok && client.hasDeviceToken()) {
+                            ui.postDelayed(() -> tryAutoReconnect(true), 2500);
+                        }
                     } else if ("snapshot".equals(type)) {
                         refreshRelayStatus();
                     }
                 } catch (Exception ignored) {}
+            }
+        });
+    }
+
+    private void tryAutoReconnect(boolean force) {
+        if (!client.hasDeviceToken() || autoReconnecting) return;
+        long now = System.currentTimeMillis();
+        if (!force && (now - lastAutoReconnectMs) < 12000L) return;
+        lastAutoReconnectMs = now;
+        autoReconnecting = true;
+        io.execute(() -> {
+            try {
+                boolean ok = client.autoReconnectWithDeviceToken(client.getBaseUrl());
+                if (!ok && client.hasRelay()) {
+                    try {
+                        JSONObject res = client.relayGetJson("/api/relay/status");
+                        JSONObject lap = res.optJSONObject("laptop");
+                        String lanUrl = lap != null ? lap.optString("lan_url", "") : "";
+                        if (!lanUrl.isEmpty() && !lanUrl.equals(client.getBaseUrl())) {
+                            ok = client.autoReconnectWithDeviceToken(lanUrl);
+                        }
+                    } catch (Exception ignored) {}
+                }
+                if (ok) {
+                    ui.post(() -> {
+                        pairOverlay.setVisibility(View.GONE);
+                        tvConnStatus.setText("ONLINE");
+                        tvConnStatus.setTextColor(getColor(R.color.green_ok));
+                        if (!client.getBaseUrl().isEmpty()) etServerUrl.setText(client.getBaseUrl());
+                        connectSockets();
+                    });
+                    toast(isTamil ? "லேப்டாப்புடன் தானாக இணைக்கப்பட்டது!" : "Auto-paired with laptop!");
+                }
+            } finally {
+                autoReconnecting = false;
             }
         });
     }
@@ -1968,6 +2091,9 @@ public class MainActivity extends AppCompatActivity {
         }
         io.execute(() -> {
             try {
+                if ("START_JARVIS".equals(kind)) {
+                    ui.post(() -> tvRelayStatus.setText(isTamil ? "ஜார்விஸ் தொடங்கப்படுகிறது..." : "Relay: Starting JARVIS..."));
+                }
                 JSONObject res = client.relayPostJson("/api/relay/commands",
                         new JSONObject().put("kind", kind).put("payload", payload));
                 String st = res.optString("status", "queued");
@@ -1975,6 +2101,7 @@ public class MainActivity extends AppCompatActivity {
                         ? "Sent live to laptop: " + kind
                         : "Laptop offline — queued (" + kind + ") for reconnect!");
                 refreshRelayStatus();
+                ui.postDelayed(this::refreshRelayStatus, 2500);
             } catch (Exception e) {
                 toast("Relay command failed: " + e.getMessage());
             }
@@ -2022,6 +2149,8 @@ public class MainActivity extends AppCompatActivity {
         chipSnap.setText(isTamil ? "திரைப்படம்" : "Screenshot");
         chipLocate.setText(isTamil ? "இடம் தேடு" : "Find Laptop");
         btnSnapScreen.setText(isTamil ? "படம் எடு" : "Snap");
+        btnFullscreenScreen.setText(isTamil ? "முழு திரை" : "Fullscreen");
+        btnExitFullscreen.setText(isTamil ? "வெளியேறு" : "Exit Full");
         tvQuickControlsTitle.setText(isTamil ? "திரை & ஒலி கட்டுப்பாடு" : "Display & Audio");
         tvVolumeLabel.setText((isTamil ? "ஒலி அளவு: " : "Volume: ") + sbVolume.getProgress() + "%");
         tvBrightnessLabel.setText((isTamil ? "திரை வெளிச்சம்: " : "Brightness: ") + sbBrightness.getProgress() + "%");
@@ -2043,6 +2172,44 @@ public class MainActivity extends AppCompatActivity {
         if (btnStartJ != null) btnStartJ.setText(isTamil ? "ஜார்விஸ் தொடங்கு" : "Start JARVIS");
         Button btnQ = findViewById(R.id.btnQueueCloudCmd);
         if (btnQ != null) btnQ.setText(isTamil ? "கட்டளை சேர்" : "Queue Command");
+    }
+
+    private void setScreenFullscreen(boolean full) {
+        screenFullscreen = full;
+        int vis = full ? View.GONE : View.VISIBLE;
+        topAppBar.setVisibility(vis);
+        topUtilityBar.setVisibility(vis);
+        screenToolbar.setVisibility(vis);
+        bottomNavView.setVisibility(vis);
+        if (full) {
+            updateBanner.setVisibility(View.GONE);
+            tabScreen.setPadding(0, 0, 0, 0);
+            btnExitFullscreen.setVisibility(View.VISIBLE);
+        } else {
+            int pad = (int) (12 * getResources().getDisplayMetrics().density);
+            tabScreen.setPadding(pad, pad, pad, pad);
+            btnExitFullscreen.setVisibility(View.GONE);
+            if (updateAvailable) updateBanner.setVisibility(View.VISIBLE);
+        }
+        WindowInsetsControllerCompat ctrl = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (ctrl != null) {
+            if (full) {
+                ctrl.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                ctrl.hide(WindowInsetsCompat.Type.systemBars());
+            } else {
+                ctrl.show(WindowInsetsCompat.Type.systemBars());
+            }
+        }
+        View root = findViewById(R.id.rootLayout);
+        if (root != null) ViewCompat.requestApplyInsets(root);
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        if (tabScreen.getVisibility() == View.VISIBLE) {
+            setScreenFullscreen(newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE);
+        }
     }
 
     private void captureAndSaveScreenshot() {

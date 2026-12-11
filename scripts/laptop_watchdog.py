@@ -33,7 +33,7 @@ CONFIG_PATH = BASE_DIR / "config" / "cloud_relay.json"
 def load_relay_config() -> dict[str, str]:
     try:
         if CONFIG_PATH.exists():
-            data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+            data = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
             if isinstance(data, dict):
                 return {
                     "relay_url": str(data.get("relay_url") or "").strip().rstrip("/"),
@@ -51,10 +51,10 @@ def is_jarvis_running() -> bool:
     """Return True if a Python process is currently running JARVIS main.py."""
     for p in psutil.process_iter(["pid", "name", "cmdline"]):
         try:
-            cmd = " ".join(p.info.get("cmdline") or []).lower()
-            if "main.py" in cmd and "jarvis" in cmd:
-                return True
-            if p.info.get("pid") != os.getpid() and cmd.endswith("main.py"):
+            if p.info.get("pid") == os.getpid():
+                continue
+            args = [str(a).lower() for a in (p.info.get("cmdline") or [])]
+            if any(a == "main.py" or a.endswith("\\main.py") or a.endswith("/main.py") for a in args):
                 return True
         except Exception:
             continue
@@ -62,24 +62,26 @@ def is_jarvis_running() -> bool:
 
 
 def start_jarvis_process() -> dict[str, Any]:
-    """Launch JARVIS (main.py) in the project directory if not already running."""
+    """Launch JARVIS (main.py) silently in the background (no blank terminal window)."""
     if is_jarvis_running():
         return {"ok": True, "already_running": True, "message": "JARVIS is already running."}
 
+    venv_pyw = BASE_DIR / ".venv" / "Scripts" / "pythonw.exe"
     venv_py = BASE_DIR / ".venv" / "Scripts" / "python.exe"
-    py_exe = str(venv_py if venv_py.exists() else Path(sys.executable))
+    py_exe = str(venv_pyw if venv_pyw.exists() else (venv_py if venv_py.exists() else Path(sys.executable)))
     log_path = BASE_DIR / "reports" / "jarvis_watchdog_launch.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log_fh = open(log_path, "a", encoding="utf-8")
-    flags = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
     proc = subprocess.Popen(
         [py_exe, str(BASE_DIR / "main.py")],
         cwd=str(BASE_DIR),
+        stdin=subprocess.DEVNULL,
         stdout=log_fh,
         stderr=log_fh,
         creationflags=flags,
     )
-    return {"ok": True, "started": True, "pid": proc.pid}
+    return {"ok": True, "started": True, "pid": proc.pid, "stealth": True}
 
 
 def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
@@ -147,11 +149,20 @@ def execute_relay_command(cmd: dict[str, Any]) -> tuple[bool, Any]:
 def _build_heartbeat_payload(include_location: bool = False) -> dict[str, Any]:
     from dashboard.laptop_security import get_wifi_info
     wifi = get_wifi_info()
+    lan_url = ""
+    try:
+        from dashboard.server import _local_ip, SECURE_PORT
+        ip = _local_ip()
+        if ip and not ip.startswith("127."):
+            lan_url = f"https://{ip}:{SECURE_PORT}"
+    except Exception:
+        pass
     hb: dict[str, Any] = {
         "type": "heartbeat",
         "jarvis_running": is_jarvis_running(),
         "hostname": socket.gethostname(),
         "wifi_ssid": wifi.get("ssid", ""),
+        "lan_url": lan_url,
     }
     if include_location:
         try:
@@ -160,6 +171,17 @@ def _build_heartbeat_payload(include_location: bool = False) -> dict[str, Any]:
         except Exception:
             pass
     return hb
+
+
+def _log(msg: str) -> None:
+    try:
+        log_file = BASE_DIR / "reports" / "watchdog.log"
+        log_file.parent.mkdir(parents=True, exist_ok=True)
+        ts = time.strftime("%Y-%m-%d %H:%M:%S")
+        with open(log_file, "a", encoding="utf-8") as fh:
+            fh.write(f"[{ts}] {msg}\n")
+    except Exception:
+        pass
 
 
 async def run_watchdog_loop() -> None:
@@ -180,15 +202,19 @@ async def run_watchdog_loop() -> None:
         try:
             async with websockets.connect(ws_url, additional_headers=headers, ping_interval=20, ping_timeout=10) as ws:
                 backoff = 5
+                _log(f"Connected to Cloud Relay: {url}")
                 print(f"[Watchdog] Connected to Cloud Relay: {url}")
-                await ws.send(json.dumps(_build_heartbeat_payload(include_location=True)))
+                await ws.send(json.dumps(_build_heartbeat_payload(include_location=False)))
 
                 async def _hb_task():
                     tick = 0
                     while True:
                         await asyncio.sleep(25)
                         tick += 1
-                        await ws.send(json.dumps(_build_heartbeat_payload(include_location=(tick % 12 == 0))))
+                        hb = await asyncio.get_running_loop().run_in_executor(
+                            None, _build_heartbeat_payload, (tick == 1 or tick % 12 == 0)
+                        )
+                        await ws.send(json.dumps(hb))
 
                 hb_runner = asyncio.create_task(_hb_task())
                 try:
@@ -206,6 +232,8 @@ async def run_watchdog_loop() -> None:
                                 "ok": ok,
                                 "result": res,
                             }))
+                            # Immediately push updated state (e.g. jarvis_running=True after START_JARVIS)
+                            await ws.send(json.dumps(_build_heartbeat_payload(include_location=False)))
                 finally:
                     hb_runner.cancel()
         except Exception as exc:

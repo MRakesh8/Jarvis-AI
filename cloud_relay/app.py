@@ -14,6 +14,7 @@ Provides:
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import os
 import secrets
@@ -75,10 +76,15 @@ def _init_db() -> None:
                 last_seen REAL NOT NULL DEFAULT 0,
                 hostname TEXT NOT NULL DEFAULT '',
                 wifi_ssid TEXT NOT NULL DEFAULT '',
+                lan_url TEXT NOT NULL DEFAULT '',
                 location_json TEXT NOT NULL DEFAULT '{}'
             )
             """
         )
+        try:
+            conn.execute("ALTER TABLE laptop_state ADD COLUMN lan_url TEXT NOT NULL DEFAULT ''")
+        except sqlite3.OperationalError:
+            pass
         conn.execute(
             "INSERT OR IGNORE INTO laptop_state (id, online, jarvis_running, last_seen) VALUES (1, 0, 0, 0)"
         )
@@ -157,6 +163,7 @@ def _get_laptop_state() -> dict[str, Any]:
             "last_seen": float(row["last_seen"]),
             "hostname": row["hostname"],
             "wifi_ssid": row["wifi_ssid"],
+            "lan_url": row["lan_url"] if "lan_url" in row.keys() else "",
             "location": json.loads(row["location_json"] or "{}"),
         }
 
@@ -167,6 +174,7 @@ def _update_laptop_state(
     jarvis_running: bool | None = None,
     hostname: str | None = None,
     wifi_ssid: str | None = None,
+    lan_url: str | None = None,
     location: dict[str, Any] | None = None,
 ) -> bool:
     """Update laptop state and return True if laptop transitioned offline -> online."""
@@ -185,6 +193,9 @@ def _update_laptop_state(
         if wifi_ssid is not None:
             fields.append("wifi_ssid = ?")
             vals.append(wifi_ssid[:120])
+        if lan_url is not None:
+            fields.append("lan_url = ?")
+            vals.append(lan_url[:180])
         if location is not None:
             fields.append("location_json = ?")
             vals.append(json.dumps(location))
@@ -377,6 +388,7 @@ async def laptop_heartbeat(req: Request):
         jarvis_running=bool(body.get("jarvis_running", False)),
         hostname=str(body.get("hostname") or ""),
         wifi_ssid=str(body.get("wifi_ssid") or ""),
+        lan_url=str(body.get("lan_url") or ""),
         location=body.get("location") if isinstance(body.get("location"), dict) else None,
     )
     pending = _pending_commands()
@@ -440,6 +452,7 @@ async def ws_laptop(websocket: WebSocket, token: str = ""):
                     jarvis_running=bool(msg.get("jarvis_running", False)),
                     hostname=str(msg.get("hostname") or ""),
                     wifi_ssid=str(msg.get("wifi_ssid") or ""),
+                    lan_url=str(msg.get("lan_url") or ""),
                     location=msg.get("location") if isinstance(msg.get("location"), dict) else None,
                 )
                 if became:
@@ -492,3 +505,109 @@ async def ws_mobile(websocket: WebSocket, token: str = ""):
         pass
     finally:
         _MOBILE_CLIENTS.discard(websocket)
+
+
+_GITHUB_RAW_BASE = os.environ.get(
+    "GITHUB_RAW_BASE",
+    "https://raw.githubusercontent.com/MRakesh8/Jarvis-AI/main/mobile_app",
+).rstrip("/")
+_RELAY_APK_CACHE: dict[str, Any] = {"ts": 0.0, "info": None, "apk_bytes": None}
+
+
+async def _fetch_relay_apk_info(force: bool = False) -> dict[str, Any]:
+    now = time.time()
+    if not force and _RELAY_APK_CACHE["info"] is not None and (now - _RELAY_APK_CACHE["ts"]) < 60.0:
+        return dict(_RELAY_APK_CACHE["info"])
+
+    # 1. Local repo fallback (dev/test)
+    local_apk = Path(__file__).resolve().parent.parent / "mobile_app" / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"
+    local_meta = Path(__file__).resolve().parent.parent / "mobile_app" / "app" / "build" / "outputs" / "apk" / "debug" / "output-metadata.json"
+    local_notes = Path(__file__).resolve().parent.parent / "mobile_app" / "release_notes.json"
+    if local_apk.exists() and local_apk.is_file():
+        apk_bytes = local_apk.read_bytes()
+        meta = json.loads(local_meta.read_text(encoding="utf-8")) if local_meta.exists() else {}
+        notes_data = json.loads(local_notes.read_text(encoding="utf-8")) if local_notes.exists() else {}
+        el = (meta.get("elements") or [{}])[0]
+        info = {
+            "available": True,
+            "sha256": hashlib.sha256(apk_bytes).hexdigest(),
+            "size": len(apk_bytes),
+            "mtime_ms": int(local_apk.stat().st_mtime * 1000),
+            "version_code": int(el.get("versionCode") or 1),
+            "version_name": str(el.get("versionName") or "1.0.0"),
+            "release_notes": notes_data.get("notes") or [],
+            "download_url": "/api/relay/app-apk",
+            "source": "local",
+        }
+        _RELAY_APK_CACHE["ts"] = now
+        _RELAY_APK_CACHE["info"] = info
+        _RELAY_APK_CACHE["apk_bytes"] = apk_bytes
+        return dict(info)
+
+    # 2. Fetch latest APK & metadata from GitHub raw (for Render)
+    async with httpx.AsyncClient(timeout=25.0, follow_redirects=True) as client:
+        r_meta = await client.get(f"{_GITHUB_RAW_BASE}/app/build/outputs/apk/debug/output-metadata.json")
+        if r_meta.status_code != 200:
+            return {"available": False, "error": f"Metadata HTTP {r_meta.status_code}"}
+        meta = r_meta.json()
+        el = (meta.get("elements") or [{}])[0]
+        ver_code = int(el.get("versionCode") or 1)
+        ver_name = str(el.get("versionName") or "1.0.0")
+
+        notes: list[str] = []
+        try:
+            r_notes = await client.get(f"{_GITHUB_RAW_BASE}/release_notes.json")
+            if r_notes.status_code == 200:
+                notes = r_notes.json().get("notes") or []
+        except Exception:
+            pass
+
+        r_apk = await client.get(f"{_GITHUB_RAW_BASE}/app/build/outputs/apk/debug/app-debug.apk")
+        if r_apk.status_code != 200:
+            return {"available": False, "error": f"APK HTTP {r_apk.status_code}"}
+        apk_bytes = r_apk.content
+        info = {
+            "available": True,
+            "sha256": hashlib.sha256(apk_bytes).hexdigest(),
+            "size": len(apk_bytes),
+            "mtime_ms": int(now * 1000),
+            "version_code": ver_code,
+            "version_name": ver_name,
+            "release_notes": notes,
+            "download_url": "/api/relay/app-apk",
+            "source": "github",
+        }
+        _RELAY_APK_CACHE["ts"] = now
+        _RELAY_APK_CACHE["info"] = info
+        _RELAY_APK_CACHE["apk_bytes"] = apk_bytes
+        return dict(info)
+
+
+@app.get("/api/relay/app-version")
+async def relay_app_version(req: Request, force: int = 0):
+    ok, code = _auth_request(req)
+    if not ok:
+        return JSONResponse({"error": "Unauthorized"}, status_code=code)
+    try:
+        info = await _fetch_relay_apk_info(force=bool(force))
+        return JSONResponse(info)
+    except Exception as exc:
+        return JSONResponse({"available": False, "error": str(exc)}, status_code=500)
+
+
+@app.get("/api/relay/app-apk")
+async def relay_app_apk(req: Request, token: str = ""):
+    ok, code = _auth_request(req)
+    if not ok and not _valid_token(token):
+        return JSONResponse({"error": "Unauthorized"}, status_code=code)
+    if _RELAY_APK_CACHE["apk_bytes"] is None:
+        await _fetch_relay_apk_info(force=True)
+    apk_bytes = _RELAY_APK_CACHE.get("apk_bytes")
+    if not apk_bytes:
+        return JSONResponse({"error": "APK unavailable"}, status_code=404)
+    from fastapi.responses import Response
+    return Response(
+        content=apk_bytes,
+        media_type="application/vnd.android.package-archive",
+        headers={"Content-Disposition": 'attachment; filename="JarvisAI-Update.apk"'},
+    )

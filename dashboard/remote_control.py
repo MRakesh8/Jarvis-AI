@@ -468,7 +468,7 @@ def register_remote_routes(
         has_secret = False
         try:
             if cfg_path.exists():
-                d = json.loads(cfg_path.read_text(encoding="utf-8"))
+                d = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
                 url = str(d.get("relay_url") or "")
                 has_secret = bool(d.get("relay_secret"))
         except Exception:

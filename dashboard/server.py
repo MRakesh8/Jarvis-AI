@@ -792,6 +792,8 @@ class DashboardServer:
         self._pending_keys: dict[str, float] = {}
         self._throttle                    = _Throttle()
         self._device_sessions: dict[str, dict] = {}  # device_token → {session_key}
+        self._trusted_devices_file = BASE_DIR / "config" / "trusted_devices.json"
+        self._trusted_hashes: dict[str, dict] = self._load_trusted_devices()
         self._phone_audio_queue: asyncio.Queue    = asyncio.Queue(maxsize=200)
         self._uploads_dir                 = UPLOADS_DIR
         # Set by serve() when the port could not be taken, so the UI can say
@@ -804,6 +806,45 @@ class DashboardServer:
             self._bind_error = "FastAPI or Uvicorn not installed — run: pip install fastapi 'uvicorn[standard]' cryptography"
 
     # ── dynamic network IP and status ─────────────────────────────────────
+
+    def _load_trusted_devices(self) -> dict[str, dict]:
+        import json as _json
+        try:
+            if self._trusted_devices_file.exists():
+                data = _json.loads(self._trusted_devices_file.read_text(encoding="utf-8-sig"))
+                if isinstance(data, dict):
+                    return data
+        except Exception:
+            pass
+        return {}
+
+    def _save_trusted_devices(self) -> None:
+        import json as _json
+        try:
+            self._trusted_devices_file.parent.mkdir(parents=True, exist_ok=True)
+            self._trusted_devices_file.write_text(_json.dumps(self._trusted_hashes, indent=2), encoding="utf-8")
+        except Exception:
+            pass
+
+    def _register_trusted_device(self, dev_tok: str, session_key: str) -> None:
+        self._device_sessions[dev_tok] = {"session_key": session_key}
+        h = hashlib.sha256(dev_tok.encode("utf-8")).hexdigest()
+        self._trusted_hashes[h] = {"session_key": session_key, "created_at": time.time()}
+        self._save_trusted_devices()
+
+    def _lookup_trusted_device(self, dev_tok: str) -> str | None:
+        if dev_tok in self._device_sessions:
+            return self._device_sessions[dev_tok]["session_key"]
+        h = hashlib.sha256(dev_tok.encode("utf-8")).hexdigest()
+        rec = self._trusted_hashes.get(h)
+        if isinstance(rec, dict) and rec.get("session_key"):
+            return str(rec["session_key"])
+        return None
+
+    def _clear_trusted_devices(self) -> None:
+        self._device_sessions.clear()
+        self._trusted_hashes.clear()
+        self._save_trusted_devices()
 
     def refresh_ip(self) -> str:
         """Re-check network interfaces and update self._ip dynamically if changed."""
@@ -981,16 +1022,18 @@ class DashboardServer:
                     pass
                 del self._pending_keys[entered]          # one-time use
                 tok = secrets.token_urlsafe(32)
+                dev_tok = secrets.token_urlsafe(32)
                 self._tokens[tok] = time.time()
                 self._token_keys[tok] = entered
                 self._aes_key(entered)                   # pre-derive & cache
+                self._register_trusted_device(dev_tok, entered)
                 if self._connect_callback:
                     self._connect_callback()
                 asyncio.create_task(self.broadcast(
                     {"type": "sys", "text": "Remote connection established."}
                 ))
-                # Bearer token in response body — no cookies needed (works on any browser/HTTP)
-                return JSONResponse({"ok": True, "token": tok})
+                # Bearer token + persistent device_token for zero-QR auto-reconnect
+                return JSONResponse({"ok": True, "token": tok, "device_token": dev_tok})
             self._throttle.record_failure(who)
             try:
                 from dashboard.laptop_security import record_failed_attempt
@@ -1027,7 +1070,7 @@ class DashboardServer:
                 self._tokens[tok] = now
                 self._token_keys[tok] = clean_key
                 self._aes_key(clean_key)
-                self._device_sessions[dev_tok] = {"session_key": clean_key}
+                self._register_trusted_device(dev_tok, clean_key)
                 # Keep a 60-second grace window so camera prefetch + browser redirect / network retry works seamlessly
                 self._key_sessions[clean_key] = {
                     "token": tok,
@@ -1071,14 +1114,19 @@ class DashboardServer:
         @app.post("/api/device-login")
         async def device_login_ep(req: Request):
             """Return a fresh auth token for a previously paired device token."""
+            who = _who(req)
+            if self._throttle.blocked_for(who) > 0:
+                return JSONResponse({"ok": False, "error": "Too many attempts"}, status_code=429)
             try:
                 body = await req.json()
             except Exception:
                 return JSONResponse({"ok": False}, status_code=400)
             dev_tok = (body.get("device_token") or "").strip()
-            if not dev_tok or dev_tok not in self._device_sessions:
+            session_key = self._lookup_trusted_device(dev_tok) if dev_tok else None
+            if not session_key:
+                self._throttle.record_failure(who)
                 return JSONResponse({"ok": False}, status_code=401)
-            session_key = self._device_sessions[dev_tok]["session_key"]
+            self._throttle.clear(who)
             tok = secrets.token_urlsafe(32)
             self._tokens[tok] = time.time()
             self._token_keys[tok] = session_key
@@ -1105,9 +1153,9 @@ class DashboardServer:
             # The caller's own token is kept, or pressing the button would log
             # out the person who pressed it.
             mine  = req.headers.get("authorization", "").removeprefix("Bearer ").strip()
-            count = len(self._device_sessions)
+            count = max(len(self._device_sessions), len(self._trusted_hashes))
             live  = len(self._tokens) - (1 if mine in self._tokens else 0)
-            self._device_sessions.clear()
+            self._clear_trusted_devices()
             keep = self._tokens.get(mine)
             self._tokens.clear()
             self._token_keys = {k: v for k, v in self._token_keys.items() if k == mine}

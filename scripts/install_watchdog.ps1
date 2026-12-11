@@ -7,10 +7,20 @@ if (-not (Test-Path $Pythonw)) {
 }
 $Script = Join-Path $Root "scripts\laptop_watchdog.py"
 
-$Action = New-ScheduledTaskAction -Execute $Pythonw -Argument "`"$Script`"" -WorkingDirectory $Root
-$Trigger = New-ScheduledTaskTrigger -AtLogOn
-$Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 5 -RestartInterval (New-TimeSpan -Minutes 1)
-
-Register-ScheduledTask -TaskName "JarvisLaptopWatchdog" -Action $Action -Trigger $Trigger -Settings $Settings -Description "Keeps JARVIS laptop connected to Render Cloud Relay and handles remote wake/start commands." -Force | Out-Null
-Start-ScheduledTask -TaskName "JarvisLaptopWatchdog"
-Write-Host "JarvisLaptopWatchdog installed and started!"
+$RegisteredTask = $false
+try {
+    $Action = New-ScheduledTaskAction -Execute $Pythonw -Argument "`"$Script`"" -WorkingDirectory $Root
+    $Trigger = New-ScheduledTaskTrigger -AtLogOn
+    $Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 5 -RestartInterval (New-TimeSpan -Minutes 1)
+    Register-ScheduledTask -TaskName "JarvisLaptopWatchdog" -Action $Action -Trigger $Trigger -Settings $Settings -Description "Keeps JARVIS laptop connected to Render Cloud Relay and handles remote wake/start commands." -Force -ErrorAction Stop | Out-Null
+    Start-ScheduledTask -TaskName "JarvisLaptopWatchdog" -ErrorAction Stop
+    $RegisteredTask = $true
+    Write-Host "JarvisLaptopWatchdog registered via Task Scheduler and started!"
+} catch {
+    # Non-admin fallback: HKCU Run key + start background process immediately
+    $RunKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
+    $Cmd = "`"$Pythonw`" `"$Script`""
+    Set-ItemProperty -Path $RunKey -Name "JarvisLaptopWatchdog" -Value $Cmd
+    Start-Process -FilePath $Pythonw -ArgumentList "`"$Script`"" -WorkingDirectory $Root -WindowStyle Hidden
+    Write-Host "JarvisLaptopWatchdog registered in user Startup (HKCU Run) and started in background!"
+}
